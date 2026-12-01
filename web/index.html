@@ -113,7 +113,7 @@ button.hold span{position:relative}
   <div class="side"><div class="laptop"><div class="lid"><div class="scr" id="scr">
     <aside class="nav"><div id="projs"></div><div id="sess"></div></aside>
     <section class="main"><div class="bar"><span class="pill" id="pill">카드 없음</span><span class="name" id="pname"></span></div>
-    <div class="sub" id="st">카드를 꽂고 앞판을 밀어 올리면 그 프로젝트 폴더가 열려요</div>
+    <div class="sub" id="st">카드를 꽂고 앞판을 살짝 누르면 그 프로젝트 폴더가 열려요</div>
     <div class="body" id="body"><div class="empty">슬롯에 카드를 꽂아 주세요</div></div></section>
   </div></div><div class="base"></div></div></div>
 </main>
@@ -121,7 +121,7 @@ button.hold span{position:relative}
 <nav class="controls" aria-label="디바이스 동작">
   <button id="bTui">TUI 과제 카드 꽂기</button>
   <button id="bPf">포트폴리오 카드 꽂기</button>
-  <button id="bOpen">앞판 밀어 올리기</button>
+  <button id="bOpen">앞판 살짝 누르기</button>
   <button id="bTalk">말 걸기</button>
   <button id="bNew">새 세션</button>
   <button id="bShort">앞판 짧게 누르기</button>
@@ -302,7 +302,7 @@ function render(typing){drawNav();
     body.innerHTML='<ul class="shelf">'+Ls.map(([n,d],i)=>`<li${i?'':' class="new"'}><b>${n}</b><span>${d}</span></li>`).join('')+'</ul>';return;}
   $('scr').classList.toggle('wide',!!(G.hung&&G.view===G.ended));
   if(G.hung&&G.view===G.ended){bar('기록 보기','closed',DATA[G.view].name,'이번 학기 실제 기록. 버린 갈래와 끝까지 이어진 판단');if(G.view==='tui'){if(!body.querySelector('.rec'))body.innerHTML='<iframe class="rec" src="real.html?embed" title="TUI 과제 실제 기록 지도"></iframe>';}else drawGraph(G.view);return;}
-  if(!G.view){bar('카드 없음','','',G.slot?'앞판을 밀어 올리면 폴더가 열려요':'카드를 꽂고 앞판을 밀어 올리면 그 프로젝트 폴더가 열려요');body.innerHTML=`<div class="empty">${G.slot?'카드가 꽂혔어요<br>앞판을 밀어 올려 주세요':'슬롯에 카드를 꽂아 주세요'}</div>`;return;}
+  if(!G.view){bar('카드 없음','','',G.slot?'앞판을 살짝 누르면 위로 튕겨 오르며 폴더가 열려요':'카드를 꽂고 앞판을 살짝 누르면 그 프로젝트 폴더가 열려요');body.innerHTML=`<div class="empty">${G.slot?'카드가 꽂혔어요<br>앞판을 살짝 눌러 주세요':'슬롯에 카드를 꽂아 주세요'}</div>`;return;}
   const p=G.view,st=G.st[p];
   if(st==='closed'){bar('닫힘','closed',DATA[p].name,'길게 눌러 끝냈어요. AI는 이 맥락을 더 쓰지 않아요');body.innerHTML='<div class="empty">이 프로젝트는 끝났어요<br>뚫린 카드를 앞판 걸이에 걸면 갈래를 볼 수 있어요</div>';return;}
   bar(st==='open'?'열림':'멈춤',st==='open'?'open':'',DATA[p].name,st==='open'?(G.cur[p]?`${sess(G.cur[p]).title} 세션`:'새 폴더'):'카드가 깨끗하게 나왔어요. 폴더는 그대로 남아 있어요');
@@ -317,7 +317,11 @@ async function insert(p){
 }
 async function openPlate(){
   const p=G.slot;G.open=true;G.view=p;G.st[p]='open';
-  plateTo(true);glow(true);$('led').querySelector('span').textContent='열림';render();refresh();await wait(900);
+  // 푸시 래치: 살짝 들어갔다가 스프링으로 튕겨 오름
+  if(P.plate){const p0=P.plate.userData.p0,b0=P.bar.userData.p0;
+    tween(160,k=>{P.plate.position.copy(p0).addScaledVector(UP,-0.08*k);P.bar.position.copy(b0).addScaledVector(UP,-0.08*k);});await wait(190);
+    tween(520,k=>{const e=1-Math.pow(1-k,3)*Math.cos(k*7.5);P.plate.position.copy(p0).addScaledVector(UP,-0.08+1.08*e);P.bar.position.copy(b0).addScaledVector(UP,-0.08+1.08*e);});}
+  glow(true);$('led').querySelector('span').textContent='열림';render();refresh();await wait(900);
 }
 async function talk(){
   const p=G.slot;if(!G.cur[p]){const n=nextSess(p);startSess(p,n);}
@@ -386,7 +390,7 @@ B.bFlow.onclick=async()=>{
   reset();auto=true;refresh();const cap=t=>{$('cap').textContent=t;};
   const steps=[
    ['카드를 꽂아요. 어느 프로젝트를 할지 내가 정해요',()=>insert('tui')],
-   ['앞판을 밀어 올리면 그 폴더가 열리고, 드러난 창이 하얗게 켜져요',()=>openPlate()],
+   ['앞판을 살짝 누르면 위로 튕겨 오르며 그 폴더가 열리고, 드러난 창이 하얗게 켜져요',()=>openPlate()],
    ['첫 세션에서 형태를 정해요. AI가 답하는 동안 창이 밝게 숨 쉬어요',async()=>{await talk();await talk();}],
    ['같은 프로젝트 안에서 새 세션을 열어요. 앞 세션의 결정에서 갈라져 나와요',async()=>{await newSess();await talk();}],
    ['다른 일을 하려면 앞판을 짧게 눌러요. 카드는 깨끗하게 나오고 폴더는 멈춘 채로 남아요',()=>shortPress()],
