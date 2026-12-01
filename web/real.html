@@ -10,7 +10,7 @@
 :root{color-scheme:light dark;
 --page:light-dark(#e9e7e2,#151412);--stage:light-dark(#f6f5f1,#1e1d1a);
 --ink:light-dark(#1a1916,#ebe7de);--mute:light-dark(#6e6a61,#8c877c);--line:light-dark(#d3cfc6,#33312c);
---amber:#f2a114;--glass:light-dark(#ffffff,#22211e)}
+--amber:light-dark(#4f86cf,#8fb7ea);--glass:light-dark(#ffffff,#22211e)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.6 "IBM Plex Sans KR",system-ui,sans-serif}
 header{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding:28px max(4vw,16px) 14px}
@@ -43,7 +43,7 @@ svg#map{display:block;margin:auto;flex:none}
 .meta .dec em{display:block;font-style:normal;color:var(--mute);font-size:12px}
 .chat{display:flex;flex-direction:column;gap:10px;max-width:760px}
 .b{max-width:78%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.55;white-space:pre-line}
-.b.u{align-self:flex-end;background:var(--amber);color:#1a1205;border-bottom-right-radius:4px}
+.b.u{align-self:flex-end;background:var(--amber);color:#fff;border-bottom-right-radius:4px}
 .b.a{align-self:flex-start;background:var(--glass);border:1px solid var(--line);border-bottom-left-radius:4px}
 .note{color:var(--mute);font-size:13px}
 .wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;margin:0 max(4vw,16px) 48px}
@@ -85,9 +85,9 @@ svg#map{display:block;margin:auto;flex:none}
   <a href="./">프로토타입으로</a>
 </header>
 <div class="legend">
-  <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#f2a114"/></svg>내가 낸 것</span>
+  <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#5b8fd6"/></svg>내가 낸 것</span>
   <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2"/></svg>AI가 낸 것</span>
-  <span><svg width="30" height="8"><path d="M0 4H30" stroke="#f2a114" stroke-width="3"/></svg>이어진 판단</span>
+  <span><svg width="30" height="8"><path d="M0 4H30" stroke="#5b8fd6" stroke-width="3"/></svg>이어진 판단</span>
   <span><svg width="30" height="8"><path d="M0 4H30" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/></svg>버린 갈래</span>
 </div>
 <p class="count" id="count"></p>
@@ -170,7 +170,7 @@ const N=[
 const CHATS=[{id:'c4',t:'블렌더 컨셉 렌더링'},{id:'c5',t:'생각을해봅시다'},{id:'c3',t:'Figma 디자인 수정'},{id:'c2',t:'중간발표 주제'},{id:'c1',t:'AI context TUI concept'},{id:'c7',t:'발로 스크래칭 TUI 디바이스',out:1},{id:'c6',t:'TUI tearing 개념 활용',out:1}];
 const by={};N.forEach(n=>{by[n.id]=n;n.kids=[]});N.forEach(n=>{if(n.p)by[n.p].kids.push(n)});
 // ---- organic layout
-const HUE={c6:'#8a9bb0',c7:'#a8a08a',c1:'#6fa3c7',c2:'#8fb46a',c3:'#c48fd0',c4:'#d6926a',c5:'#cbb25c'};
+const HUE={c6:'#8a9bb0',c7:'#a8a08a',c1:'#6fa3c7',c2:'#8fb46a',c3:'#c48fd0',c4:'#7fb8b0',c5:'#a3a9d6'};
 const trunk=[];(function walk(n){trunk.push(n);const nx=n.kids.find(k=>!k.dead);if(nx)walk(nx);})(by.t0);
 const tr=N.filter(n=>!n.dead),dd=N.filter(n=>n.dead),myD=dd.filter(n=>n.who==='me').length,lf=dd.filter(n=>n.left).length;
 document.getElementById('count').innerHTML=`갈래 ${dd.length}개 중 <b>${myD}개</b>는 내가 낸 것, ${dd.length-myD}개는 AI가 낸 것. 전부 버렸고, 그중 ${lf}개가 notch.에 무언가를 남김. 끝까지 이어진 판단 ${tr.length}개는 <b>전부 내 말</b>.`;
@@ -195,7 +195,7 @@ let bg='',e='',th='',g='';
   bg+=`<rect x="${x0}" y="24" width="${x1-x0}" height="${H-48}" rx="28" fill="${HUE[g.s]}" opacity=".06"/><text x="${x0+22}" y="56" font-size="13" font-weight="600" fill="${HUE[g.s]}">${esc(c.t)}</text>`;});}
 // trunk as smooth curve
 let d=`M${trunk[0].px-60} ${trunk[0].py}`;trunk.forEach((n,i)=>{const p=trunk[i-1];if(!p){d+=` L${n.px} ${n.py}`;return;}const mx=(p.px+n.px)/2;d+=` C${mx} ${p.py},${mx} ${n.py},${n.px} ${n.py}`;});
-e+=`<path d="${d}" fill="none" stroke="#f2a114" stroke-width="4" stroke-linecap="round"/>`;
+e+=`<path d="${d}" fill="none" stroke="#5b8fd6" stroke-width="4" stroke-linecap="round"/>`;
 trunk.forEach((n,i)=>{if(i)e+=`<path class="edge" data-s="${n.s}" d="M0 0" />`;});
 // branches
 for(const n of dd){const c=HUE[n.s],qx=n.fx+(n.px-n.fx)*0.1,qy=n.py;
@@ -203,17 +203,17 @@ for(const n of dd){const c=HUE[n.s],qx=n.fx+(n.px-n.fx)*0.1,qy=n.py;
 // threads from "left" nodes into the final knot
 const fin=trunk[trunk.length-1];
 for(const n of dd.filter(n=>n.left)){const mx=(n.px+fin.px)/2;
-  th+=`<path class="edge thread" data-s="${n.s}" d="M${n.px} ${n.py}C${mx} ${n.py},${mx} ${fin.py},${fin.px} ${fin.py}" fill="none" stroke="#f2a114" stroke-width="1.2" opacity=".28"/>`;}
-for(const n of N){const x=n.px,y=n.py,mine=n.who==='me',c=n.dead?HUE[n.s]:'#f2a114';
+  th+=`<path class="edge thread" data-s="${n.s}" d="M${n.px} ${n.py}C${mx} ${n.py},${mx} ${fin.py},${fin.px} ${fin.py}" fill="none" stroke="#5b8fd6" stroke-width="1.2" opacity=".28"/>`;}
+for(const n of N){const x=n.px,y=n.py,mine=n.who==='me',c=n.dead?HUE[n.s]:'#5b8fd6';
   const r=n.dead?(n.left?7:5):(n===fin?13:9);
-  const dot=n===fin?`<circle cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="#f2a114" stroke-width="1.5" opacity=".5"/><circle cx="${x}" cy="${y}" r="${r}" fill="#f2a114"/>`
+  const dot=n===fin?`<circle cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="#5b8fd6" stroke-width="1.5" opacity=".5"/><circle cx="${x}" cy="${y}" r="${r}" fill="#5b8fd6"/>`
     :mine?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--stage)" stroke="${c}" stroke-width="2"/>`;
   const above=n.dead?n.py<n.fy:(trunk.indexOf(n)%2===1);
   const lines=n.dead?[]:wrap(n.dec,14);
   const tx=x+(n.dead?12:-4),ty=n.dead?(y+5):(above?y-48-lines.length*16:y+30);
   let label='';
-  if(n.dead){label=`<text x="${tx}" y="${ty}" font-size="13" fill="var(--ink)" opacity=".82">${esc(n.title)}</text>${n.left?`<text x="${tx}" y="${ty+17}" font-size="11.5" font-weight="600" fill="#f2a114">남김: ${esc(n.left)}</text>`:''}`;}
-  else{label=`<text x="${tx}" y="${ty}" font-size="11" fill="var(--mute)">${n.date||''}</text><text x="${tx}" y="${ty+19}" font-size="${n===fin?20:15}" font-weight="600" fill="var(--ink)">${esc(n.title)}</text><text y="${ty+38}" font-size="12" fill="#f2a114">${lines.map((l,i)=>`<tspan x="${tx}" dy="${i?16:0}">${esc(l)}</tspan>`).join('')}</text>`;}
+  if(n.dead){label=`<text x="${tx}" y="${ty}" font-size="13" fill="var(--ink)" opacity=".82">${esc(n.title)}</text>${n.left?`<text x="${tx}" y="${ty+17}" font-size="11.5" font-weight="600" fill="#5b8fd6">남김: ${esc(n.left)}</text>`:''}`;}
+  else{label=`<text x="${tx}" y="${ty}" font-size="11" fill="var(--mute)">${n.date||''}</text><text x="${tx}" y="${ty+19}" font-size="${n===fin?20:15}" font-weight="600" fill="var(--ink)">${esc(n.title)}</text><text y="${ty+38}" font-size="12" fill="#5b8fd6">${lines.map((l,i)=>`<tspan x="${tx}" dy="${i?16:0}">${esc(l)}</tspan>`).join('')}</text>`;}
   const bw=n.dead?Math.max(120,n.title.length*13+20):200,bh=n.dead?(n.left?44:28):(70+lines.length*16);
   const by_=n.dead?y-16:ty-14;
   g+=`<g class="node" data-s="${n.s}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.title)}">
