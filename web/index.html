@@ -131,7 +131,7 @@ button.hold span{position:relative}
   <button id="bFlow" class="flowb">흐름 쭉 보기</button>
   <button id="bReset">처음으로</button>
 </nav>
-<p class="note">대화 내용은 이 과제를 진행하며 실제로 있었던 흐름을 예시로 줄여 넣었어요. 앞판 길게 누르기는 버튼을 1초쯤 누르고 있어야 끝나요.</p>
+<p class="note">대화 내용은 이 과제를 진행하며 실제로 있었던 흐름을 예시로 줄여 넣었어요. 앞판 길게 누르기는 버튼을 1초쯤 누르고 있어야 끝나요. 카드 없이 길게 누르면 앞판이 닫히며 꺼져요.</p>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -344,6 +344,7 @@ async function shortPress(){
   o.visible=false;o.position.copy(p0);G.busy=false;refresh();
 }
 async function longPress(){
+  if(!G.slot){G.open=false;G.busy=true;refresh();plateTo(false,900);glow(false);$('led').querySelector('span').textContent='꺼짐';G.view=null;await wait(950);G.busy=false;render();refresh();return;}
   const p=G.slot;G.ended=p;G.st[p]='closed';G.slot=null;G.open=false;G.busy=true;refresh();
   plateTo(false,900);glow(false);$('led').querySelector('span').textContent='대기 중';await wait(950);
   // 펀치: 카드가 안에서 한 번 멈칫한 뒤 칼집이 난 채로 나옴
@@ -374,7 +375,7 @@ let auto=false;
 function can(){const p=G.slot,o=G.open,c=p&&G.cur[p],s=c&&G.ss[c];
   return{bTui:!G.slot&&!G.ejected&&G.st.tui!=='closed'&&!G.busy,bPf:!G.slot&&!G.ejected&&G.st.pf!=='closed'&&!G.busy,
     bTalk:!!p&&o&&!G.busy&&(c?!s.done:!!nextSess(p)),bNew:!!p&&o&&!G.busy&&!!c&&s.done&&!!nextSess(p),
-    bShort:!!p&&o&&!G.busy,bLong:!!p&&o&&!G.busy&&G.log.some(e=>e.p===p&&e.t==='dec')&&!G.ended,
+    bShort:!!p&&o&&!G.busy,bLong:(!!p&&o&&!G.busy&&G.log.some(e=>e.p===p&&e.t==='dec')&&!G.ended)||(!p&&o&&!G.busy&&!G.ejected),
     bHang:G.ejected&&!G.hung&&!G.busy,bStore:!!G.hung&&!G.stored&&!G.busy};}
 function refresh(){const c=can();for(const k in c){B[k].disabled=auto||!c[k];}B.bFlow.disabled=auto;B.bFlow.textContent=auto?'재생 중':'흐름 쭉 보기';}
 B.bTui.onclick=()=>insert('tui');B.bPf.onclick=()=>insert('pf');B.bTalk.onclick=talk;B.bNew.onclick=newSess;
