@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>knot. 이번 학기 기록</title>
+<title>notch. 이번 학기 기록</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -80,7 +80,7 @@ svg#map{display:block;margin:auto;flex:none}
 </head>
 <body>
 <header>
-  <h1>knot.</h1>
+  <h1>notch.</h1>
   <p>이번 학기 TUI 과제를 AI와 진행한 실제 기록</p>
   <a href="./">프로토타입으로</a>
 </header>
@@ -173,7 +173,7 @@ const by={};N.forEach(n=>{by[n.id]=n;n.kids=[]});N.forEach(n=>{if(n.p)by[n.p].ki
 const HUE={c6:'#8a9bb0',c7:'#a8a08a',c1:'#6fa3c7',c2:'#8fb46a',c3:'#c48fd0',c4:'#d6926a',c5:'#cbb25c'};
 const trunk=[];(function walk(n){trunk.push(n);const nx=n.kids.find(k=>!k.dead);if(nx)walk(nx);})(by.t0);
 const tr=N.filter(n=>!n.dead),dd=N.filter(n=>n.dead),myD=dd.filter(n=>n.who==='me').length,lf=dd.filter(n=>n.left).length;
-document.getElementById('count').innerHTML=`갈래 ${dd.length}개 중 <b>${myD}개</b>는 내가 낸 것, ${dd.length-myD}개는 AI가 낸 것. 전부 버렸고, 그중 ${lf}개가 knot.에 무언가를 남김. 끝까지 이어진 판단 ${tr.length}개는 <b>전부 내 말</b>.`;
+document.getElementById('count').innerHTML=`갈래 ${dd.length}개 중 <b>${myD}개</b>는 내가 낸 것, ${dd.length-myD}개는 AI가 낸 것. 전부 버렸고, 그중 ${lf}개가 notch.에 무언가를 남김. 끝까지 이어진 판단 ${tr.length}개는 <b>전부 내 말</b>.`;
 const sv=document.getElementById('map');
 const H=900,MID=H/2;let x=120;
 trunk.forEach((n,i)=>{const k=n.kids.filter(c=>c.dead).length;n.px=x;n.py=MID+Math.sin(i*0.9)*46;x+=Math.max(250,170+k*62);});
@@ -247,7 +247,7 @@ const det=document.getElementById('detail');
 function show(id,keep){const n=by[id];if(!keep&&typeof focusChat==='function')focusChat(n.s);
   det.innerHTML=`<div class="meta"><div class="date">${n.date||''}</div><h2>${esc(n.title)}</h2>
   <span class="note">${(CHATS.find(c=>c.id===n.s)||{}).t||''}</span><br><span class="who ${n.who==='me'?'me':''}">${n.who==='me'?'내가 낸 것':'AI가 낸 것'}</span>
-  <p class="dec"><em>${n.dead?'버린 이유':'판단'}</em>${esc(n.dec)}</p>${n.left?`<p class="dec"><em>knot.에 남긴 것</em>${esc(n.left)}</p>`:''}${n.note?`<p class="note">대화 원문이 남아 있지 않아 기록을 요약함</p>`:''}</div>
+  <p class="dec"><em>${n.dead?'버린 이유':'판단'}</em>${esc(n.dec)}</p>${n.left?`<p class="dec"><em>notch.에 남긴 것</em>${esc(n.left)}</p>`:''}${n.note?`<p class="note">대화 원문이 남아 있지 않아 기록을 요약함</p>`:''}</div>
   <div class="chat">${n.chat.map(([w,t])=>w==='n'?`<p class="note">${esc(t)}</p>`:`<div class="b ${w}">${esc(t)}</div>`).join('')}</div>`;
   sv.querySelectorAll('.node .hit').forEach(r=>r.setAttribute('stroke','none'));
   const h=sv.querySelector(`.node[data-id="${id}"] .hit`);if(!keep)h.setAttribute('stroke','var(--line)');}
