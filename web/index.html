@@ -6,6 +6,8 @@
 <title>notch.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,1,0&icon_names=person,smart_toy&display=block" rel="stylesheet">
 <style>
 /* White page, one accent. The green is the button on the device, so on screen it only marks
    what the button did: the open project, the kept line, the hold in progress. */
@@ -44,55 +46,12 @@ h1 i{font-style:normal;color:var(--green)}
 .tag b{font-weight:400;font-size:13px;line-height:16px;color:var(--ink)}
 .tag small{font-size:12px;line-height:16px;color:var(--mute)}
 .tag.l div{align-items:flex-end}
+.tag.c{transform:translate(-50%,0)}.tag.c::before{display:none}.tag.c div{align-items:center}
 .ring{position:absolute;left:0;top:0;width:72px;height:72px;transform:translate(-50%,-50%) rotate(-90deg);pointer-events:none;display:none}
 .ring circle{fill:none;stroke:rgba(31,31,30,.18);stroke-width:4}
 .ring #ringArc{stroke:var(--ink);stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176}
 .tag::before{content:"";width:var(--len,28px);height:1px;background:var(--ink);opacity:.5}
 .tag.l{flex-direction:row-reverse;transform:translate(-100%,-50%)}
-.scr{display:grid;grid-template-columns:144px minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
-.nav{background:#ebebe8;padding:20px 8px;overflow:auto;font-size:12px}
-.nav h4{margin:0 8px 6px;font-size:10px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.pj{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 4px;padding:6px 8px;border-radius:8px;line-height:1.3}
-.pj.cur{background:var(--card)}
-.pj em{font-style:normal;font-size:10.5px;color:var(--mute)}
-.pj em.open{color:var(--ink);background:var(--green);padding:0 6px;border-radius:8px}
-#sess{margin-top:16px}
-.ss{padding:5px 8px;border-radius:8px;line-height:1.35}
-.ss small{display:block;color:var(--mute);font-size:10.5px}
-.ss.cur{background:var(--card)}
-.ss.dead{color:var(--mute)}
-.ss.k1{margin-left:8px}
-.main{display:flex;flex-direction:column;min-height:0}
-.bar{display:flex;align-items:center;gap:8px;padding:20px 24px 4px;font-size:15px}
-.bar .name{font-weight:400}
-.pill{padding:1px 8px;border-radius:10px;background:var(--soft);color:var(--mute);font-size:11px;white-space:nowrap}
-.pill.open{background:var(--green);color:var(--ink)}
-.sub{padding:0 24px 8px;font-size:12px;color:var(--mute);min-height:28px}
-.body{flex:1;position:relative;overflow:auto;padding:8px 24px 24px}
-.empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13px}
-.msg{max-width:86%;margin:0 0 10px;padding:8px 12px;border-radius:12px;font-size:12.5px;line-height:1.5}
-.me{margin-left:auto;background:var(--soft)}
-.ai{padding-left:0}
-.fork,.note2{font-size:11.5px;color:var(--mute);margin:0 0 12px}
-.dec{font-size:12px;margin:4px 0 12px}
-.dec::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px}
-.typing{display:inline-flex;gap:4px}.typing b{width:5px;height:5px;border-radius:50%;background:var(--mute);animation:t 1s infinite}.typing b:nth-child(2){animation-delay:.15s}.typing b:nth-child(3){animation-delay:.3s}
-@keyframes t{50%{opacity:.25}}
-/* map popup: opens over the chat while the punched card hangs on the bar */
-.dim{position:absolute;inset:0;background:rgba(120,120,116,.38);display:none}
-.pop{position:absolute;inset:32px 24px;background:var(--card);border-radius:14px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(60,60,56,.18)}
-.scr.map .dim{display:block}.scr.map .pop{display:flex}
-.pop header{padding:14px 18px 8px;text-align:left;display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.pop h3{margin:0;font-size:17px;font-weight:400;line-height:1.2}
-.pop h3 small{display:block;font-size:11px;font-weight:300;color:var(--mute);margin-top:2px}
-.legend{margin-left:auto;display:flex;gap:12px;font-size:10.5px;color:var(--mute)}
-.legend span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle;background:var(--green)}
-.legend span.d::before{height:1px;background:var(--mute)}
-.graph{flex:1;margin:0 10px;border-radius:10px;background:#ebebe8;min-height:0;position:relative}
-.graph p{position:absolute;inset:0;margin:0;display:grid;place-items:center;color:var(--mute);font-size:13px}
-.graph svg{width:100%;height:100%;display:block}
-.pop footer{display:flex;justify-content:space-between;gap:12px;padding:10px 18px 12px;font-size:12px}
-.pop footer span{color:var(--mute);font-size:11px;white-space:nowrap}
 button{font:400 14px Jost,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:48px;padding:8px 14px;cursor:pointer;transition:border-color .2s,background .2s}
 button:hover:not(:disabled){border-color:var(--mute)}
 button:disabled{color:var(--mute);opacity:.5;cursor:default}
@@ -106,14 +65,73 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .stage{height:auto;min-height:0;row-gap:8px}
   .view,.scr{grid-column:1/-1}
   .view{height:62vh;min-height:400px}
-  .scr{grid-template-columns:112px minmax(0,1fr);height:360px}
-  .bar{padding:16px 16px 4px}.sub{padding:0 16px 8px}.body{padding:8px 16px 16px}
-  .pop{inset:16px 12px}
+  .scr{--side:112px;height:420px}.look .scr{height:580px}
   .say{font-size:16px;line-height:20px;left:16px;right:16px;top:64px}.run{left:16px;right:auto;top:12px}
   .note{grid-column:1/-1}
-  .legend{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){.typing b{animation:none}}
+
+/* ---------- the laptop screen: map UI v1 (ui revision, 4px grid, Pretendard) ---------- */
+.look .view{grid-column:span 3}.look .scr{grid-column:span 9}
+.look .say{right:24px;top:72px}
+.look .stage{min-height:580px}
+.scr{--side:144px;--s:#FAFAF8;--sc:#F2F2EF;--sch:#ECECE8;--sl:#fff;--on:#1F1F1D;--onv:#5A5A56;--ond:#8A8A85;--ov:#E6E6E2;
+  display:grid;grid-template-columns:var(--side) minmax(0,1fr);background:var(--s);border:1px solid var(--ov);color:var(--on);font-family:Pretendard,system-ui,sans-serif}
+.look .scr{--side:264px}
+.nav{background:var(--sc);padding:16px 12px;overflow:auto}
+.nav h4{margin:8px 12px;font:400 12px/16px Pretendard,sans-serif;color:var(--onv)}
+.pj{height:40px;padding:0 12px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 14px/20px Pretendard,sans-serif;white-space:nowrap}
+.pj span{overflow:hidden;text-overflow:ellipsis}
+.pj em{font:400 12px/16px Pretendard,sans-serif;color:var(--onv)}
+.pj.cur,.ss.cur{background:var(--sl)}
+#sess{margin-top:16px}
+.ss{height:36px;padding:0 12px;border-radius:8px;font:400 14px/36px Pretendard,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.main{display:flex;flex-direction:column;min-height:0}
+.bar{height:64px;flex:none;padding:0 24px;display:flex;align-items:center;gap:12px}
+.bar .name{font:500 16px/24px Pretendard,sans-serif}
+.pill{padding:4px 8px;border-radius:999px;background:var(--sch);color:var(--onv);font:500 12px/16px Pretendard,sans-serif;white-space:nowrap}
+.body{flex:1;overflow:auto;padding:8px 24px 16px}
+.empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--ond);font:400 14px/20px Pretendard,sans-serif}
+.msg{width:fit-content;max-width:88%;margin:0 0 12px;padding:12px 16px;border-radius:16px;font:400 16px/24px Pretendard,sans-serif}
+.me{margin-left:auto;background:var(--sch)}
+.ai{background:var(--sl)}
+.typing{display:inline-flex;gap:4px;height:24px;align-items:center}.typing b{width:6px;height:6px;border-radius:50%;background:var(--ond);animation:t 1s infinite}.typing b:nth-child(2){animation-delay:.15s}.typing b:nth-child(3){animation-delay:.3s}
+@keyframes t{50%{opacity:.25}}
+.inp{flex:none;height:56px;margin:0 24px 24px;padding:0 24px;max-width:760px;width:calc(100% - 48px);align-self:center;border-radius:28px;border:1px solid var(--ov);background:var(--sl);color:var(--ond);font:400 16px/54px Pretendard,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dim{position:absolute;inset:0;background:rgba(31,31,29,.32);display:none}
+.pop{position:absolute;left:24px;right:24px;top:50%;height:516px;max-width:1120px;margin:-258px auto 0;background:var(--sl);border-radius:28px;box-shadow:0 24px 64px rgba(0,0,0,.16);display:none;flex-direction:column;overflow:hidden}
+.scr.map .dim{display:block}.scr.map .pop{display:flex}
+.ph{height:72px;flex:none;padding:24px 32px 20px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.ph h3{margin:0;font:500 22px/28px Pretendard,sans-serif;white-space:nowrap}
+.sum{display:flex;align-items:center;gap:24px;font:400 12px/16px Pretendard,sans-serif;color:var(--onv);white-space:nowrap}
+.sum span{display:flex;align-items:baseline;gap:8px}
+.sum i{font-family:"Material Symbols Outlined";font-style:normal;font-size:16px;line-height:1;width:16px;color:var(--on);align-self:center;overflow:hidden}
+.sum b{font:500 22px/28px Pretendard,sans-serif;color:var(--on)}
+.sum u{text-decoration:none;font:400 14px/20px Pretendard,sans-serif;margin-left:-4px}
+.mv{height:320px;flex:none;position:relative;background:var(--s);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;touch-action:pan-x}
+.mv::-webkit-scrollbar{display:none}
+.mv.drag{cursor:grabbing}
+.mv svg{display:block;height:320px}
+.mv p{position:absolute;inset:0;margin:0;display:grid;place-items:center;color:var(--onv);font:400 14px/20px Pretendard,sans-serif}
+.sb{height:60px;flex:none;position:relative;border-top:1px solid var(--ov);user-select:none}
+.sb .tr{position:absolute;left:32px;right:32px;top:18px;height:4px;border-radius:2px;background:var(--ov)}
+.sb .th{position:absolute;top:16px;height:8px;border-radius:4px;background:var(--ond);cursor:grab;touch-action:none}
+.sb .tk{position:absolute;top:26px;width:1px;height:6px;background:var(--ond)}
+.sb .dt{position:absolute;top:36px;font:400 12px/16px Pretendard,sans-serif;color:var(--onv);white-space:nowrap;cursor:pointer}
+.sb .dt.in{font-weight:500;color:var(--on)}
+.pf{height:64px;flex:none;padding:0 32px;border-top:1px solid var(--ov);display:flex;align-items:center;justify-content:space-between;gap:16px;font:400 12px/16px Pretendard,sans-serif;color:var(--onv);white-space:nowrap}
+.lg{display:flex;gap:20px}
+.lg span{display:flex;align-items:center;gap:8px}
+.lg i{flex:none;box-sizing:border-box}
+.lg .a{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.lg .b{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ond)}
+.lg .c{width:24px;height:4px;border-radius:2px;background:var(--green)}
+.lg .d{width:24px;height:2px;background:rgba(138,138,133,.5)}
+@media(max-width:900px){
+  .look .view,.look .scr{grid-column:1/-1}.look .scr{--side:0px}.look .nav{display:none}
+  .pop{left:12px;right:12px}.ph{padding:24px 20px 20px}.pf{padding:0 20px}.lg{gap:12px}.pf>span{display:none}.sum>span:first-child{display:none}
+  .msg{font-size:15px;line-height:22px}
+}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -130,13 +148,14 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   <div class="scr" id="scr">
     <aside class="nav"><div id="projs"></div><div id="sess"></div></aside>
     <section class="main"><div class="bar"><span class="name" id="pname"></span><span class="pill" id="pill"></span></div>
-      <div class="sub" id="st"></div>
-      <div class="body" id="body"></div></section>
+      <div class="body" id="body"></div><div class="inp" id="inp"></div></section>
     <div class="dim"></div>
-    <div class="pop" role="dialog" aria-label="Map of this project"><header><h3><span id="mname"></span><small>Stays open while the card hangs on the bar</small></h3>
-      <div class="legend"><span>Kept decision</span><span class="d">Dropped branch</span></div></header>
-      <div class="graph"><svg id="gsv"></svg></div>
-      <footer><b id="msum" style="font-weight:400"></b><span>Take the card off to close</span></footer></div>
+    <div class="pop" role="dialog" aria-label="Map of this project">
+      <header class="ph"><h3 id="mname"></h3><div class="sum" id="msum"></div></header>
+      <div class="mv" id="mv"><svg id="gsv"></svg></div>
+      <div class="sb" id="sb"></div>
+      <footer class="pf"><div class="lg"><span><i class="a"></i>Your idea</span><span><i class="b"></i>AI's idea</span><span><i class="c"></i>Kept decision</span><span><i class="d"></i>Dropped branch</span></div><span>Take the card off to close</span></footer>
+    </div>
   </div>
 </main>
 <p class="note">Tap a card to put it in. Tap the green button to take it out, or hold the button to punch it. Tap a punched card to hang it on the bar, and tap it again to take it off. The chats are a shortened version of how this project actually went. The wall shelf is still being built.</p>
@@ -271,80 +290,103 @@ function fresh(){sorted=false;{const w=document.getElementById('gwait');w&&w.rem
 fresh();
 const sess=id=>{for(const p in DATA)for(const x of DATA[p].sessions)if(x.id===id)return x;};
 const nextSess=p=>DATA[p].sessions.find(x=>!G.ss[x.id].started);
-const STW={idle:'',open:'Open',paused:'Paused',closed:'Ended'};
 
-/* ---------- laptop screen (placeholder until the new chat and map UI lands) ---------- */
+/* ---------- laptop screen: chat behind, map popup in front (ui revision v1) ---------- */
 const body=$('body');
-function bar(name,pill,cls,st){$('pname').textContent=name||'';const p=$('pill');p.textContent=pill||'';p.className='pill '+(cls||'');p.hidden=!pill;$('st').textContent=st||'';}
+const STW={idle:'',open:'In progress',paused:'Paused',closed:'Ended'};
+const stat=p=>G.bar===p?'Looking back':STW[G.st[p]];
+function bar(name,pill){$('pname').textContent=name||'';const p=$('pill');p.textContent=pill||'';p.hidden=!pill;}
 function drawNav(){
-  $('projs').innerHTML='<h4>Projects</h4>'+Object.keys(DATA).map(p=>{const w=G.bar===p?'Looking back':STW[G.st[p]];return `<div class="pj${G.view===p?' cur':''}"><span>${DATA[p].name}</span><em class="${G.st[p]}">${w}</em></div>`;}).join('');
+  $('projs').innerHTML='<h4>Projects</h4>'+Object.keys(DATA).map(p=>`<div class="pj${G.view===p?' cur':''}"><span>${DATA[p].name}</span><em>${stat(p)}</em></div>`).join('');
   const p=G.view;if(!p){$('sess').innerHTML='';return;}
   const list=DATA[p].sessions.filter(x=>G.ss[x.id].started);
-  $('sess').innerHTML='<h4>Chats</h4>'+(list.length?list.map(x=>`<div class="ss${G.cur[p]===x.id?' cur':''}">${x.title}</div>`).join(''):'<div class="ss" style="color:var(--mute)">None yet</div>');
+  $('sess').innerHTML=list.length?'<h4>Chats</h4>'+list.map(x=>`<div class="ss${G.cur[p]===x.id?' cur':''}">${x.title}</div>`).join(''):'';
 }
 function drawChat(typing){
   const p=G.view,id=G.cur[p];
-  if(!id){body.innerHTML=`<div class="empty">${DATA[p].name} folder</div>`;return;}
+  if(!id){body.innerHTML=`<div class="empty">${DATA[p].name}</div>`;return;}
   const x=sess(id),s=G.ss[id];let h='';
-  if(p==='pf')h+='<p class="note2">Nothing from the TUI assignment comes into this folder</p>';
   for(let i=0;i<s.step;i++)h+=`<p class="msg me">${x.ex[i][0]}</p><p class="msg ai">${x.ex[i][1]}</p>`;
   if(typing)h+=`<p class="msg me">${x.ex[s.step][0]}</p><p class="msg ai"><span class="typing"><b></b><b></b><b></b></span></p>`;
   body.innerHTML=h;body.scrollTop=body.scrollHeight;
 }
-let ro=null;
+
+/* The record of this project. Decisions on the main line, what was dropped after each one above it.
+   w: who proposed it (m = you, a = AI). k: what was kept from a dropped idea. */
+const MAP={tui:{d:[
+ ['Mid Oct','Handle AI context piling up',[['Cassette','a'],['Strata, dough, seed','a'],['Block that gets heavier, thermal paper','a']]],
+ ['Mid Oct','You can\'t feel it filling up',[['Enter key that gets heavier','a'],['Wrist rest, sticky mouse','a']]],
+ ['Mid Oct','Something to see and touch',[['Rising pins, growing pillar','a'],['Shark scales','m','kept the hand stroke'],['Wave plate, hex ring','m','kept the hard press']]],
+ ['Oct 21','Press to compress',[['Folding water cup','m','kept a card per layer'],['How to split the layers','a']]],
+ ['Oct 21','Cut what\'s useless',[['Side press, ring turn','a'],['Slide click','m','kept the side slider'],['Kresling paper tower','m','kept the face that lights'],['Paint cup, moon jar','m']]],
+ ['Oct 22','Midterm: crease',[['Vacuum origami, pneumatics','a'],['Wrist rest, floor film, tube','a'],['Tearing, MagSafe tag','m'],['Back scratcher that calls home','m'],['Foot-scratch fan','m']]],
+ ['Nov 16','Keep the interaction',[['Clam, sail, horn, ray','a'],['17 sketches','m'],['Blade fan, tape measure','a'],['Thermal paper, paper stack tap','a'],['Sequins, zipper, doodle board','a'],['Sinking ship, U frames','m'],['Hemisphere, tilting block','m'],['Vase, Z body','m'],['Half-moon disc box','m','kept the glow on the curve']]],
+ ['Nov 18','Piling up isn\'t bad',[['Device that holds my context','a'],['Tensegrity object','m'],['Sycophancy object','m'],['Triangular prism, square prism','m']]],
+ ['Nov 23','AI as personal data',[]],
+ ['Nov 23','End it by hand',[['White cord','m'],['Carving a card pocket','a'],['A card per chat','m']]],
+ ['Nov 23','The card is the project folder',[['Bring into the current project','m']]],
+ ['Nov 24','notch.',[]]]}};
+// a project with no written record gets a short line made from its chats
+function mapData(p){if(MAP[p])return MAP[p];const done=DATA[p].sessions.filter(x=>G.ss[x.id].done);
+  return {d:[['Today',DATA[p].name,[]],...done.map(x=>['Today',x.decision,[]]),['Today','notch.',[]]]};}
+const meas=(()=>{const c=document.createElement('canvas').getContext('2d');return (t,f)=>{c.font=f;return c.measureText(t).width;};})();
+const up4=v=>Math.ceil(v/4)*4,F12='400 12px Pretendard, system-ui, sans-serif',F12M='500 12px Pretendard, system-ui, sans-serif';
+let mapX=[],mapW=0,ro=null;
+function drawMap(p){
+  const D=mapData(p).d,Y=160,GREY='rgba(138,138,133,.5)';let x=48,g='',t='';mapX=[];
+  const wrap=(txt,w,f)=>{const o=[];let c='';for(const k of txt.split(' ')){const n=c?c+' '+k:k;if(c&&meas(n,f)>w){o.push(c);c=k;}else c=n;}if(c)o.push(c);return o;};
+  D.forEach(([date,title,drops],i)=>{const last=i===D.length-1;mapX.push(x);
+    // dropped ideas: pillars to the right of the decision, at most five to a pillar, stacked upward 24 apart
+    let end=x;const cols=Math.ceil(drops.length/5)||0,per=cols?Math.ceil(drops.length/cols):0;let px=x+32;
+    for(let c=0;c<cols;c++){const items=drops.slice(c*per,(c+1)*per);let far=px;
+      const top=Y-28-(items.length-1)*24;g+=`<rect x="${px-1}" y="${top-1}" width="2" height="${Y-top+1}" fill="${GREY}"/>`;
+      items.forEach(([txt,w,k],n)=>{const cy=Y-28-n*24;
+        g+=`<rect x="${px}" y="${cy-1}" width="12" height="2" fill="${GREY}"/>`;
+        g+=w==='m'?`<circle cx="${px+16}" cy="${cy}" r="4" fill="#B0FF38"/>`:`<circle cx="${px+16}" cy="${cy}" r="3.25" fill="#FAFAF8" stroke="#8A8A85" stroke-width="1.5"/>`;
+        let e=px+28+meas(txt,F12);t+=`<text x="${px+28}" y="${cy+4}" font-size="12" fill="#5A5A56">${txt}</text>`;
+        if(k){t+=`<text x="${e+8}" y="${cy+4}" font-size="12" font-weight="500" fill="#1F1F1D">${k}</text>`;e+=8+meas(k,F12M);}
+        far=Math.max(far,e);});
+      end=far;px=up4(far+24);}
+    const lines=wrap(title,176,last?'500 16px Pretendard, sans-serif':'500 14px Pretendard, sans-serif');
+    t+=`<text x="${x-6}" y="${Y+32}" font-size="12" fill="#5A5A56">${date}</text>`;
+    t+=`<text y="${Y+(last?53:50)}" font-size="${last?16:14}" font-weight="500" fill="#1F1F1D">${lines.map((l,n)=>`<tspan x="${x-6}" dy="${n?(last?24:20):0}">${l}</tspan>`).join('')}</text>`;
+    if(!last)x+=up4(Math.max(200,end-x+32));});
+  const x0=mapX[0],xN=mapX[mapX.length-1];mapW=xN+176+48;
+  let h=`<rect x="${x0}" y="${Y-3}" width="${xN-x0}" height="6" rx="3" fill="#B0FF38"/>`+g;
+  mapX.forEach((cx,i)=>{const r=i===mapX.length-1?10:6;h+=`<circle cx="${cx}" cy="${Y}" r="${r+2}" fill="#FAFAF8"/><circle cx="${cx}" cy="${Y}" r="${r}" fill="#B0FF38"/>`;});
+  const sv=$('gsv');sv.setAttribute('width',mapW);sv.setAttribute('viewBox',`0 0 ${mapW} 320`);sv.style.fontFamily='Pretendard, system-ui, sans-serif';sv.innerHTML=h+t;
+  // header numbers: kept / proposed, yours and AI's
+  const all=D.flatMap(d=>d[2]),mine=all.filter(a=>a[1]==='m').length,ai=all.length-mine,kept=D.length;
+  $('mname').textContent=DATA[p].name;
+  $('msum').innerHTML=`<span>Kept / Proposed</span><span><i>person</i><b>${kept}</b><u>/ ${kept+mine}</u></span><span><i>smart_toy</i><b>0</b><u>/ ${ai}</u></span>`;
+  const mv=$('mv');mv.scrollLeft=mapW;drawBar(D);
+}
+// scrollbar under the map: track, thumb, a tick and a date for every decision
+function drawBar(D){const sb=$('sb'),mv=$('mv'),W=sb.clientWidth;if(!W)return;const k=(W-64)/mapW;
+  if(D){sb.innerHTML='<div class="tr"></div><div class="th" id="th"></div>'+mapX.map((x,i)=>`<i class="tk" style="left:${32+x*k}px"></i><span class="dt" data-i="${i}" style="left:${32+x*k}px">${D[i][0]}</span>`).join('');
+    sb.querySelectorAll('.dt').forEach(el=>el.onclick=()=>mv.scrollTo({left:mapX[+el.dataset.i]-mv.clientWidth/2,behavior:'smooth'}));
+    const th=$('th');th.onpointerdown=e=>{th.setPointerCapture(e.pointerId);const x0=e.clientX,s0=mv.scrollLeft;th.onpointermove=v=>{mv.scrollLeft=s0+(v.clientX-x0)/k;};th.onpointerup=()=>{th.onpointermove=null;};};}
+  const th=$('th');if(!th)return;const a=32+mv.scrollLeft*k,w=Math.min(W-64,mv.clientWidth*k);th.style.left=a+'px';th.style.width=w+'px';
+  sb.querySelectorAll('.dt').forEach(el=>{const x=32+mapX[+el.dataset.i]*k;el.classList.toggle('in',x>=a-1&&x<=a+w+1);});}
+{const mv=$('mv');mv.addEventListener('scroll',()=>drawBar());
+ mv.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;mv.setPointerCapture(e.pointerId);mv.classList.add('drag');const x0=e.clientX,s0=mv.scrollLeft;
+   const mvv=v=>{mv.scrollLeft=s0-(v.clientX-x0);},upp=()=>{mv.classList.remove('drag');mv.removeEventListener('pointermove',mvv);mv.removeEventListener('pointerup',upp);};
+   mv.addEventListener('pointermove',mvv);mv.addEventListener('pointerup',upp);});
+ new ResizeObserver(()=>{if(G&&G.bar&&sorted===G.bar&&!document.getElementById('gwait'))drawMap(G.bar);}).observe($('sb'));
+ document.fonts&&document.fonts.ready.then(()=>{if(G&&G.bar&&sorted===G.bar&&!document.getElementById('gwait'))drawMap(G.bar);});}
 // Nothing is judged while the work is going on. Only when the card hangs on the bar are all the chats read at once and laid out.
 async function sortThenMap(p){sorted=p;const n=DATA[p].sessions.filter(x=>G.ss[x.id].started).length;
-  $('mname').textContent=DATA[p].name;$('msum').textContent='';ro&&ro.disconnect();
-  $('gsv').innerHTML='';$('gsv').insertAdjacentHTML('beforebegin',`<p id="gwait">Reading ${n} chat${n>1?'s':''} from this project…</p>`);
-  await wait(1600);const w=$('gwait');w&&w.remove();if(G.bar===p)drawMap(p);refresh();}
-function drawMap(p){
-  const evs=G.log.filter(e=>e.p===p),dead=id=>!!(id&&G.ss[id].dead);
-  const root={label:DATA[p].name,sub:'Card inserted',kind:'root',kids:[]},by={};
-  for(const e of evs){const x=sess(e.id);
-    if(e.t==='start'){const n={label:x.title,id:e.id,kids:[]};by[e.id]=n;(x.parent?by[x.parent]:root).kids.push(n);}
-    else by[e.id].dec=x.decision;}
-  const last=evs.filter(e=>!dead(e.id)).pop();(last?by[last.id]:root).kids.push({label:'notch.',sub:'Held to end, card punched',kind:'end',kids:[]});
-  const all=[];let side=0;
-  const place=(n,d,row)=>{n.d=d;n.row=row;all.push(n);
-    const main=[...n.kids].reverse().find(k=>!dead(k.id))||null;
-    for(const k of n.kids){if(k===main)continue;side++;place(k,d+1,row-Math.ceil(side/1));}
-    if(main)place(main,d+1,row);};
-  place(root,0,0);
-  const maxD=Math.max(...all.map(n=>n.d)),minR=Math.min(...all.map(n=>n.row));
-  const kept=all.filter(n=>n.dec&&!dead(n.id)).length,total=all.filter(n=>n.id).length;
-  $('mname').textContent=DATA[p].name;
-  const drop=all.filter(n=>n.id&&dead(n.id)).length;
-  $('msum').textContent=`${total} chat${total>1?'s':''} read. ${kept} decision${kept===1?'':'s'} kept, ${drop} dropped.`;
-  const sv=$('gsv');
-  const wrap=(t,w,fs)=>{const n=Math.max(6,Math.floor(w/(fs*0.5))),o=[];let c='';for(const k of t.split(' ')){if(c&&(c+' '+k).length>n){o.push(c);c=k;}else c=c?c+' '+k:k;}if(c)o.push(c);return o;};
-  const draw=()=>{
-    const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
-    const cw=(W-48)/(maxD+0.7),X=n=>28+n.d*cw,yMain=H*0.5,rh=Math.min(54,(yMain-34)/Math.max(1,-minR)),Y=n=>yMain+n.row*rh;
-    let e='',t='';
-    const walk=n=>{for(const k of n.kids){const x1=X(n),y1=Y(n),x2=X(k),y2=Y(k),dk=dead(k.id);
-        // straight segments only: along the main line, then a right-angle step up to a dropped branch
-        e+=y1===y2?`<path d="M${x1} ${y1}H${x2}" stroke="#B0FF38" stroke-width="5" stroke-linecap="round" fill="none"/>`
-          :`<path d="M${x1+cw*0.45} ${y1}V${y2}H${x2}" stroke="${dk?'#9a9a95':'#B0FF38'}" stroke-width="1.5" fill="none"/>`;
-        walk(k);}};
-    walk(root);
-    for(const n of all){const cx=X(n),cy=Y(n),dn=dead(n.id),on=Y(n)===yMain;
-      t+=n.kind==='end'?`<circle cx="${cx}" cy="${cy}" r="8" fill="#B0FF38"/>`
-        :`<circle cx="${cx}" cy="${cy}" r="${on?5:3.5}" fill="${dn?'#fff':'#B0FF38'}" stroke="${dn?'#9a9a95':'#B0FF38'}" stroke-width="1.5"/>`;
-      const ty=on?cy+24:cy+4,tx=on?cx-5:cx+10,col=dn?'#6b6b67':'#333';
-      const A=wrap(n.label,cw-14,12),sub=n.dec||n.sub,Bs=sub?wrap((dn?'Dropped: ':'')+sub,cw-14,10.5):[];
-      t+=`<text y="${ty}" font-size="12" font-weight="${n.kind==='end'?500:400}" fill="${col}">${A.map((l,i)=>`<tspan x="${tx}" dy="${i?15:0}">${l}</tspan>`).join('')}</text>`;
-      t+=`<text y="${ty+A.length*15+1}" font-size="10.5" fill="#6b6b67">${Bs.map((l,i)=>`<tspan x="${tx}" dy="${i?13:0}">${l}</tspan>`).join('')}</text>`;}
-    sv.innerHTML=e+t;};
-  draw();ro&&ro.disconnect();ro=new ResizeObserver(draw);ro.observe(sv);
-}
-function render(typing){drawNav();
-  const map=!!G.bar;$('scr').classList.toggle('map',map);if(map&&sorted!==G.bar)sortThenMap(G.bar);
-  if(!G.view){bar('','','','Insert a card and that project\'s folder opens');body.innerHTML='<div class="empty">Slide a card into the slot</div>';return;}
-  const p=G.view,st=G.st[p];
-  if(st==='closed'){bar(DATA[p].name,G.bar===p?'Looking back':'Ended','','Ended with a long press. This project is marked finished in AI\'s memory');
-    body.innerHTML='<div class="empty">This project has ended<br>Hang the punched card on the bar to look back</div>';return;}
-  bar(DATA[p].name,STW[st],st==='open'?'open':'',st==='open'?(G.cur[p]?sess(G.cur[p]).title:'New folder'):'The card came out clean. The folder stays as it was');
-  drawChat(typing);
+  $('mname').textContent=DATA[p].name;$('msum').innerHTML='';$('sb').innerHTML='';
+  $('gsv').innerHTML='';$('gsv').insertAdjacentHTML('beforebegin',`<p id="gwait">Reading the chats in this project…</p>`);
+  await wait(1400);const w=$('gwait');w&&w.remove();if(G.bar===p)drawMap(p);refresh();}
+function render(typing){
+  const map=!!G.bar;document.body.classList.toggle('look',map);$('scr').classList.toggle('map',map);
+  if(map){G.view=G.bar;if(sorted!==G.bar)sortThenMap(G.bar);}
+  drawNav();const p=G.view;
+  if(!p){bar('','');body.innerHTML='<div class="empty">Insert a card to open its project</div>';$('inp').textContent='Insert a card to start';return;}
+  const st=G.st[p];bar(DATA[p].name,stat(p));
+  $('inp').textContent=st==='open'?'Reply':st==='closed'?'This project has ended':'Insert the card to continue';
+  drawChat(typing&&st==='open');
 }
 
 /* ---------- actions ---------- */
@@ -482,13 +524,15 @@ function tags(){if(!ready)return;const W=view.clientWidth,H=view.clientHeight,sh
       if(st==='desk')items[id]={o:K[p],ey:0.0004,side:out,a:n,b:'Tap to put it in'};
       else if(st==='pdesk')items[id]={o:Hm[p],ey:0,side:out,a:n+', ended',b:'Tap to hang it on the bar'};
       else if(st==='out')items[id]={o:Hm[p],ey:0,side:'r',a:n+', ended',b:'Tap to hang it on the bar'};
-      else if(st==='hung')items[id]={o:Hm[p],ey:0,side:'l',a:n,b:'Tap to take it off',len:64};}
+      else if(st==='hung')items[id]={o:Hm[p],ey:0,side:'l',a:n,b:'Tap to take it off',len:64,under:true};}
     if(G.slot)items.tBtn={o:P.pad,ey:0,side:'r',a:'Tap: take the card out',b:'Hold: end this project',btn:true};}
   for(const id in items){const el=$(id),it=items[id];if(!it){el.style.display='none';continue;}
     const key=it.a+'|'+it.b;if(el.dataset.k!==key){el.dataset.k=key;el.innerHTML=`<div><b>${it.a}</b><small>${it.b}</small></div>`;}
     el.style.setProperty('--len',(it.len||28)+'px');el.style.display='flex';const w=el.offsetWidth,left=it.side==='l';
-    if(it.btn)v3.set(0.012,0.004,0).add(it.o.position);else{v3.set(left?-0.0428:0.0428,it.ey,0);it.o.localToWorld(v3);}
-    v3.project(cam);let x=(v3.x+1)/2*W,y=(1-v3.y)/2*H;
+    const under=it.under&&W<440;
+    if(under)v3.set(0,0,0.03);else if(it.btn)v3.set(0.012,0.004,0).add(it.o.position);else{v3.set(left?-0.0428:0.0428,it.ey,0);it.o.localToWorld(v3);}
+    v3.project(cam);let x=(v3.x+1)/2*W,y=(1-v3.y)/2*H;el.classList.toggle('c',!!under);
+    if(under){el.style.left=x+'px';el.style.top=(y+28)+'px';continue;}
     if(left&&x-w<8)x=w+8;if(!left&&x+w>W-8)x=W-8-w;
     el.classList.toggle('l',left);el.style.left=x+'px';el.style.top=y+'px';}}
 function size(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?46:26;cam.updateProjectionMatrix();}
