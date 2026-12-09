@@ -21,9 +21,10 @@ body{margin:0;background:var(--page);color:var(--ink);font:400 15px/1.6 Jost,sys
 h1{margin:0;font-weight:500;font-size:64px;line-height:1;letter-spacing:-.02em;color:#262625}
 h1 i{font-style:normal;color:var(--green)}
 .top p{margin:16px 0 0;font-size:16px;line-height:24px}
-.stage{grid-column:1/-1;display:grid;grid-template-columns:subgrid;height:min(68vh,660px);min-height:480px}
-.view{grid-column:span 7}.scr{grid-column:span 5}
-.view,.scr{position:relative;border-radius:20px;overflow:hidden;height:100%}
+.stage{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:16px}
+.view,.scr{grid-column:1/-1}
+.view{height:min(62vh,600px);min-height:440px}.scr{height:660px}
+.view,.scr{position:relative;border-radius:20px;overflow:hidden}
 .view{background:var(--stage)}
 .view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .view canvas.btn{cursor:pointer}
@@ -42,7 +43,7 @@ h1 i{font-style:normal;color:var(--green)}
 .zoom button{width:40px;height:40px;min-height:0;padding:0;border-radius:12px;border:0;background:var(--card);font-size:20px;line-height:1}
 .zoom button:hover{background:#fff}
 .tag{position:absolute;left:0;top:0;display:none;align-items:center;gap:8px;pointer-events:none;white-space:nowrap;transform:translate(0,-50%)}
-.tag div{display:flex;flex-direction:column}
+.tag div{display:flex;flex-direction:column;padding:4px 8px;border-radius:8px;background:rgba(239,239,236,.88)}
 .tag b{font-weight:400;font-size:13px;line-height:16px;color:var(--ink)}
 .tag small{font-size:12px;line-height:16px;color:var(--mute)}
 .tag.l div{align-items:flex-end}
@@ -62,22 +63,18 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   /* 4 columns on a phone: panels take all four, action cells two each */
   .page{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:8px;padding:0 16px}
   .top{grid-column:1/-1;padding:24px 0 16px}h1{font-size:52px}
-  .stage{height:auto;min-height:0;row-gap:8px}
+  .stage{row-gap:8px}
   .view,.scr{grid-column:1/-1}
   .view{height:62vh;min-height:400px}
-  .scr{--side:112px;height:420px}.look .scr{height:580px}
+  .scr{--side:112px;height:460px}.scr.map{height:580px}
   .say{font-size:16px;line-height:20px;left:16px;right:16px;top:64px}.run{left:16px;right:auto;top:12px}
   .note{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){.typing b{animation:none}}
 
 /* ---------- the laptop screen: map UI v1 (ui revision, 4px grid, Pretendard) ---------- */
-.look .view{grid-column:span 3}.look .scr{grid-column:span 9}
-.look .say{right:24px;top:72px}
-.look .stage{min-height:580px}
-.scr{--side:144px;--s:#FAFAF8;--sc:#F2F2EF;--sch:#ECECE8;--sl:#fff;--on:#1F1F1D;--onv:#5A5A56;--ond:#8A8A85;--ov:#E6E6E2;
+.scr{--side:264px;--s:#FAFAF8;--sc:#F2F2EF;--sch:#ECECE8;--sl:#fff;--on:#1F1F1D;--onv:#5A5A56;--ond:#8A8A85;--ov:#E6E6E2;
   display:grid;grid-template-columns:var(--side) minmax(0,1fr);background:var(--s);border:1px solid var(--ov);color:var(--on);font-family:Pretendard,system-ui,sans-serif}
-.look .scr{--side:264px}
 .nav{background:var(--sc);padding:16px 12px;overflow:auto}
 .nav h4{margin:8px 12px;font:400 12px/16px Pretendard,sans-serif;color:var(--onv)}
 .pj{height:40px;padding:0 12px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 14px/20px Pretendard,sans-serif;white-space:nowrap}
@@ -128,9 +125,10 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .lg .c{width:24px;height:4px;border-radius:2px;background:var(--green)}
 .lg .d{width:24px;height:2px;background:rgba(138,138,133,.5)}
 @media(max-width:900px){
-  .look .view,.look .scr{grid-column:1/-1}.look .scr{--side:0px}.look .nav{display:none}
+  .scr.map{--side:0px}.scr.map .nav{display:none}
   .pop{left:12px;right:12px}.ph{padding:24px 20px 20px}.pf{padding:0 20px}.lg{gap:12px}.pf>span{display:none}.sum>span:first-child{display:none}
   .msg{font-size:15px;line-height:22px}
+  .scr{--side:112px;height:460px}.scr.map{--side:0px;height:580px}.bar{padding:0 16px}.body{padding:8px 16px 16px}.inp{margin:0 16px 16px;width:calc(100% - 32px)}.pj{padding:0 8px}.pj em{display:none}
 }
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -154,11 +152,11 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
       <header class="ph"><h3 id="mname"></h3><div class="sum" id="msum"></div></header>
       <div class="mv" id="mv"><svg id="gsv"></svg></div>
       <div class="sb" id="sb"></div>
-      <footer class="pf"><div class="lg"><span><i class="a"></i>Your idea</span><span><i class="b"></i>AI's idea</span><span><i class="c"></i>Kept decision</span><span><i class="d"></i>Dropped branch</span></div><span>Take the card off to close</span></footer>
+      <footer class="pf"><div class="lg"><span><i class="a"></i>Your idea</span><span><i class="b"></i>AI's idea</span><span><i class="c"></i>Kept decision</span><span><i class="d"></i>Dropped branch</span></div><span id="mclose" role="button" tabindex="0" style="cursor:pointer;text-decoration:underline;text-underline-offset:3px">Take the card off to close</span></footer>
     </div>
   </div>
 </main>
-<p class="note">Tap a card to put it in. Tap the green button to take it out, or hold the button to punch it. Tap a punched card to hang it on the bar, and tap it again to take it off. Tap the cabinet to keep an ended card there. The chats are a shortened version of how this project actually went.</p>
+<p class="note">Tap a card to put it in. Tap the green button to take it out, or hold the button to punch it. Tap a punched card to hang it on the bar, and tap it again to take it off. Tap the cabinet to keep an ended card there. The panel under the scene is the laptop's screen at full size. The chats are a shortened version of how this project actually went.</p>
 </div>
 <script type="module">
 import * as THREE from 'three';
@@ -176,8 +174,8 @@ const scene=new THREE.Scene();
 scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.03).texture;
 scene.environmentIntensity=0.5;
 const cam=new THREE.PerspectiveCamera(26,1,0.01,10);
-cam.position.set(-0.20,0.255,0.47);
-const ctl=new OrbitControls(cam,canvas);ctl.target.set(0.02,0.012,0.052);ctl.enableDamping=true;ctl.minDistance=0.12;ctl.maxDistance=1.1;ctl.maxPolarAngle=Math.PI*0.49;ctl.enablePan=false;
+cam.position.set(-0.24,0.36,0.86);
+const ctl=new OrbitControls(cam,canvas);ctl.target.set(0.13,0.085,-0.02);ctl.enableDamping=true;ctl.minDistance=0.12;ctl.maxDistance=1.6;ctl.maxPolarAngle=Math.PI*0.49;ctl.enablePan=false;
 view.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
 // zoom: wheel and two-finger pinch come from OrbitControls; Safari's trackpad pinch and the + / − buttons go through dolly()
 function dolly(f){const o=cam.position.clone().sub(ctl.target),d=THREE.MathUtils.clamp(o.length()*f,ctl.minDistance,ctl.maxDistance);cam.position.copy(ctl.target).add(o.setLength(d));ctl.update();}
@@ -186,14 +184,17 @@ view.addEventListener('gesturechange',e=>{e.preventDefault();dolly(gs/e.scale);g
 view.addEventListener('gestureend',e=>e.preventDefault(),{passive:false});
 ctl.zoomSpeed=1.4;
 const cam0=cam.position.clone(),tgt0=ctl.target.clone();
+if(view.clientWidth<view.clientHeight*1.1){cam0.set(-0.2,0.28,0.5);tgt0.set(0.02,0.03,0.03);cam.position.copy(cam0);ctl.target.copy(tgt0);}
 const resetView=()=>{cam.position.copy(cam0);ctl.target.copy(tgt0);ctl.update();};
 canvas.addEventListener('dblclick',resetView);
 const zoomBy=f=>{const a=cam.position.clone().sub(ctl.target).length(),b=THREE.MathUtils.clamp(a*f,ctl.minDistance,ctl.maxDistance);tween(220,k=>dolly((a+(b-a)*k)/cam.position.clone().sub(ctl.target).length()));};
 $('zIn').onclick=()=>zoomBy(0.72);$('zOut').onclick=()=>zoomBy(1.38);
-const key=new THREE.DirectionalLight(0xffffff,3.0);key.position.set(-0.3,0.5,0.22);key.castShadow=true;
-key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-0.25,right:0.4,top:0.3,bottom:-0.25,near:0.05,far:2});key.shadow.radius=10;key.shadow.blurSamples=20;key.shadow.bias=-0.0003;key.shadow.normalBias=0.0006;
+const key=new THREE.DirectionalLight(0xffffff,3.0);key.position.set(-0.3,0.6,0.4);key.castShadow=true;
+key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-0.35,right:0.6,top:0.45,bottom:-0.3,near:0.05,far:2.5});key.shadow.radius=10;key.shadow.blurSamples=20;key.shadow.bias=-0.0003;key.shadow.normalBias=0.0006;
 scene.add(key);
 const fill=new THREE.DirectionalLight(0xffffff,0.5);fill.position.set(0.3,0.25,0.6);scene.add(fill);
+const WALL_Z=-0.21;
+{const w=new THREE.Mesh(new THREE.PlaneGeometry(4,2),new THREE.MeshStandardMaterial({color:0xeeeeeb,roughness:1,metalness:0}));w.position.set(0.2,1,WALL_Z);w.receiveShadow=true;scene.add(w);}
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(3,3),new THREE.ShadowMaterial({opacity:0.34}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
 
 /* ---------- materials: values from the Blender handoff (A, bead-blasted silver) ---------- */
@@ -209,7 +210,26 @@ const M={
 const pick=n=>/fluo_green/.test(n)?M.green:/aluminum_bar/.test(n)?M.bar:/aluminum/.test(n)?M.alu:/plate/.test(n)?M.plate:/card/.test(n)?M.card:M.cable;
 
 /* ---------- parts ---------- */
-const P={},K={},Hm={};let ready=false,cab=null,CAB=[];
+const P={},K={},Hm={};let ready=false,cab=null,CAB=[];const LAPM=[];
+// the laptop's display is a small live picture of the screen panel below
+const LAP=(()=>{const c=document.createElement('canvas');c.width=1024;c.height=640;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.flipY=false;
+  return {c,t,mat:new THREE.MeshBasicMaterial({map:t,toneMapped:false}),alu:new THREE.MeshStandardMaterial({color:0xc9cbcd,metalness:1,roughness:0.45}),
+    dark:new THREE.MeshStandardMaterial({color:0x3a3a3a,roughness:0.6}),pad:new THREE.MeshStandardMaterial({color:0xc4c6c8,metalness:0.6,roughness:0.5})};})();
+function drawLaptop(){const x=LAP.c.getContext('2d'),W=1024,H=640,rr=(a,b,w,h,r,f)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,w,h,r);x.fill();};
+  x.fillStyle='#FAFAF8';x.fillRect(0,0,W,H);x.fillStyle='#F2F2EF';x.fillRect(0,0,188,H);
+  x.textBaseline='middle';x.font='500 15px Pretendard, sans-serif';
+  Object.keys(DATA).forEach((p,i)=>{if(G&&G.view===p)rr(10,44+i*34,168,30,6,'#fff');x.fillStyle='#1F1F1D';x.fillText(DATA[p].name,22,60+i*34);});
+  const p=G&&G.view;
+  if(p){x.font='500 18px Pretendard, sans-serif';x.fillStyle='#1F1F1D';x.fillText(DATA[p].name,216,36);
+    const st=stat(p);if(st){x.font='500 12px Pretendard, sans-serif';const w=x.measureText(st).width+16;rr(216+x.measureText(DATA[p].name).width*1.5+14,25,w,22,11,'#ECECE8');x.fillStyle='#5A5A56';x.fillText(st,216+x.measureText(DATA[p].name).width*1.5+22,36);}
+    const id=G.cur[p],n=id?G.ss[id].step:0;for(let i=0;i<Math.min(n,3);i++){rr(620,80+i*150,360,56,14,'#ECECE8');rr(216,150+i*150,420,56,14,'#fff');}
+    rr(300,H-78,560,44,22,'#fff');x.strokeStyle='#E6E6E2';x.lineWidth=1.5;x.beginPath();x.roundRect(300,H-78,560,44,22);x.stroke();}
+  else{x.font='400 16px Pretendard, sans-serif';x.fillStyle='#8A8A85';x.fillText('Insert a card to open its project',430,H/2);}
+  if(G&&G.bar){x.fillStyle='rgba(31,31,29,.32)';x.fillRect(0,0,W,H);rr(112,136,800,368,22,'#fff');x.fillStyle='#FAFAF8';x.fillRect(112,188,800,228);
+    x.font='500 20px Pretendard, sans-serif';x.fillStyle='#1F1F1D';x.fillText(DATA[G.bar].name,136,164);
+    rr(112,299,740,6,3,'#B0FF38');for(let i=0;i<5;i++){x.fillStyle='#B0FF38';x.beginPath();x.arc(170+i*170,302,i===4?10:6,0,7);x.fill();}
+    x.fillStyle='rgba(138,138,133,.6)';for(const [a,k] of [[200,3],[370,2],[540,4]]){x.fillRect(a,302-18-k*16,2,18+k*16);for(let j=0;j<k;j++)x.fillRect(a,302-22-j*16,60,2);}}
+  LAP.t.needsUpdate=true;}
 // where the punched card sits on the cabinet's own bar (top right bay), in the cabinet's frame
 const SHELF=new THREE.Vector3(0.0505,0.0797,-0.0002),SHELF_RX=-0.792;
 // The front panel leans back; its normal and in-plane "up" come from the model.
@@ -239,16 +259,24 @@ new GLTFLoader().load('./notch_device.glb',g=>{
   // The button is a thin L around the corner. An unseen box over the whole corner makes it easy to hit with a finger.
   {const bx=new THREE.Box3().setFromObject(P.button).expandByScalar(0.003),sz=bx.getSize(new THREE.Vector3());
    P.pad=new THREE.Mesh(new THREE.BoxGeometry(sz.x,sz.y,sz.z),new THREE.MeshBasicMaterial({visible:false}));P.pad.position.copy(bx.getCenter(new THREE.Vector3()));scene.add(P.pad);}
-  // The modelled cable stops where the laptop used to be. Carry it on along the desk and out of frame.
-  {const a=new THREE.Vector3(0.0785,0.0062,-0.0983),t=new THREE.Vector3(0.953,0.14,0.268),r=0.00125;
-   const pts=[a.clone().addScaledVector(t,-0.004),a,new THREE.Vector3(0.105,0.0048,-0.092),new THREE.Vector3(0.15,r,-0.088),new THREE.Vector3(0.26,r,-0.10),new THREE.Vector3(0.5,r,-0.16),new THREE.Vector3(1.4,r,-0.42)];
-   const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),160,CABLE_R,10),M.cable);m.castShadow=true;m.receiveShadow=true;scene.add(m);}
+  // the modelled cable ends just short of the laptop's side: a short plug carries it in
+  {const a=new THREE.Vector3(0.0785,0.0062,-0.0983),b=new THREE.Vector3(0.0935,0.0066,-0.0983);
+   const m=new THREE.Mesh(new THREE.BoxGeometry(0.014,0.0036,0.0094),M.cable);m.position.copy(a).lerp(b,0.4);m.castShadow=true;scene.add(m);
+   const gback=new THREE.Mesh(new THREE.BoxGeometry(0.0012,0.0036,0.0094),M.green);gback.position.set(0.0722,0.0062,-0.0983);scene.add(gback);}
   // the cabinet for finished projects stands to the right of the device
   new GLTFLoader().load('./notch_cabinet.glb',c=>{cab=c.scene;
     cab.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=pick(o.material.name);CAB.push(o);}});
     const spare=cab.getObjectByName('C_Card_on_shelf');spare.visible=false;CAB.splice(CAB.indexOf(spare),1);   // that place is for the card you end
-    cab.position.set(0.185,0,-0.05);cab.rotation.y=-0.22;scene.add(cab);cab.updateMatrixWorld(true);
-    ready=true;setScene();refresh();},undefined,e=>console.error(e));
+    cab.position.set(-0.045,0,WALL_Z+0.03);scene.add(cab);cab.updateMatrixWorld(true);       // stands on the desk, its back against the wall
+    // the laptop the device is plugged into: the device sits just left of its keyboard
+    new GLTFLoader().load('./notch_laptop.glb',l=>{const lap=l.scene;
+      lap.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;const n=o.material.name;
+        if(/^display$/.test(n))o.material=LAP.mat;else if(/glass/.test(n))o.visible=false;
+        else if(/alumin|apple/.test(n))o.material=LAP.alu;else if(/display_frame|rubber/.test(n))o.material=LAP.dark;
+        else if(/touchpad|white|metal|screw/.test(n))o.material=LAP.pad;
+        LAPM.push(o);});
+      lap.position.set(0.2725,0,-0.009);scene.add(lap);drawLaptop();
+      ready=true;setScene();refresh();},undefined,e=>console.error(e));},undefined,e=>console.error(e));
 },undefined,e=>console.error(e));
 
 /* ---------- sound and touch: small, dry, mechanical ---------- */
@@ -278,8 +306,8 @@ const press=k=>{if(P.button){P.button.position.copy(P.button.userData.p0).addSca
 let pressed=0;
 const pressTo=(to,ms)=>{const a=pressed;return tween(ms,k=>{pressed=a+(to-a)*k;press(pressed);});};
 const camTo=(p,t,ms)=>{const p0=cam.position.clone(),t0=ctl.target.clone();return tween(ms,k=>{cam.position.lerpVectors(p0,p,k);ctl.target.lerpVectors(t0,t,k);});};
-const CAB_CAM=[new THREE.Vector3(-0.06,0.33,0.52),new THREE.Vector3(0.15,0.03,0.0)];
-const HOLE_CAM=[new THREE.Vector3(-0.16,0.34,0.40),new THREE.Vector3(0.0,0.035,0.03)];
+const CAB_CAM=[new THREE.Vector3(-0.22,0.24,0.3),new THREE.Vector3(-0.03,0.05,-0.15)];
+const HOLE_CAM=[new THREE.Vector3(-0.14,0.33,0.42),new THREE.Vector3(0.03,0.03,0.03)];
 const toHome=(p)=>{const m=K[p],h=HOME[p];m.position.set(h.x,Y_DESK+h.dy,h.z);m.rotation.set(0,h.r,0);};
 function setScene(){if(!ready)return;for(const p in K){toHome(p);K[p].visible=true;Hm[p].visible=false;}pressed=0;press(0);}
 function led(){}
@@ -339,7 +367,7 @@ function mapData(p){if(MAP[p])return MAP[p];const done=DATA[p].sessions.filter(x
   return {d:[['Today',DATA[p].name,[]],...done.map(x=>['Today',x.decision,[]]),['Today','notch.',[]]]};}
 const meas=(()=>{const c=document.createElement('canvas').getContext('2d');return (t,f)=>{c.font=f;return c.measureText(t).width;};})();
 const up4=v=>Math.ceil(v/4)*4,F12='400 12px Pretendard, system-ui, sans-serif',F12M='500 12px Pretendard, system-ui, sans-serif';
-let mapX=[],mapW=0,ro=null;
+let mapX=[],mapW=0,ro=null,wasMap=false;
 function drawMap(p){
   const D=mapData(p).d,Y=160,GREY='rgba(138,138,133,.5)';let x=48,g='',t='';mapX=[];
   const wrap=(txt,w,f)=>{const o=[];let c='';for(const k of txt.split(' ')){const n=c?c+' '+k:k;if(c&&meas(n,f)>w){o.push(c);c=k;}else c=n;}if(c)o.push(c);return o;};
@@ -388,7 +416,8 @@ async function sortThenMap(p){sorted=p;const n=DATA[p].sessions.filter(x=>G.ss[x
   $('gsv').innerHTML='';$('gsv').insertAdjacentHTML('beforebegin',`<p id="gwait">Reading the chats in this project…</p>`);
   await wait(1400);const w=$('gwait');w&&w.remove();if(G.bar===p)drawMap(p);refresh();}
 function render(typing){
-  const map=!!G.bar;document.body.classList.toggle('look',map);$('scr').classList.toggle('map',map);
+  const map=!!G.bar;$('scr').classList.toggle('map',map);
+  if(map!==wasMap){wasMap=map;if(!auto||map)(map?$('scr'):view).scrollIntoView({behavior:'smooth',block:map?'center':'start'});}
   if(map){G.view=G.bar;if(sorted!==G.bar)sortThenMap(G.bar);}
   drawNav();const p=G.view;
   if(!p){bar('','');body.innerHTML='<div class="empty">Insert a card to open its project</div>';$('inp').textContent='Insert a card to start';return;}
@@ -396,6 +425,8 @@ function render(typing){
   $('inp').textContent=st==='open'?'Reply':st==='closed'?'This project has ended':'Insert the card to continue';
   drawChat(typing&&st==='open');
 }
+{const r0=render;render=function(t){r0(t);if(LAPM.length)drawLaptop();};}
+{const c=$('mclose'),f=()=>{if(G.bar)hang(G.bar);};c.onclick=f;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}};}
 
 /* ---------- actions ---------- */
 const arc=(o,a,b,k,lift)=>{o.position.lerpVectors(a,b,k);o.position.y+=Math.sin(k*Math.PI)*lift;};

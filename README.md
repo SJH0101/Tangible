@@ -23,7 +23,8 @@ DES204 Tangible Interaction & Interfaces (2026 가을) 프로젝트. 송준혁, 
 - `web/index.html` : 웹 프로토타입 (three.js, 영문). Vercel이 `web/`을 그대로 배포
 - `web/notch_device.glb` : 웹용 모델. `notch_scene_A_final` 씬에서 부품 9개만 뽑아 가볍게 줄임
   (`N_body`, `N_plate`, `N_button`, `N_bar`, `N_card`, `N_cardpunched`, `N_cardhung`, `N_cable`, `N_boot`)
-- `web/notch_cabinet.glb` : 카드 캐비넷. `notch_card_cabinet.blend`에서 내보냄 (오브젝트 이름 앞에 `C_`)
+- `web/notch_cabinet.glb` : 카드 캐비넷. `notch_card_cabinet.blend`에서 내보냄 (오브젝트 이름 앞에 `C_`). 책상 위, 벽에 등을 붙여 세움
+- `web/notch_laptop.glb` : 맥북 프로 15 모델 (model+model, OBJ에서 실제 폭 359mm로 맞춰 내보냄). 화면은 아래 화면 패널을 작게 그린 그림
 - `web/real.html` : 이번 학기 실제 기록 지도 옛 버전 (한글, 곡선). 지금 지도는 `index.html`이 ui revision v1 기준으로 직접 그림
 - `blender/`, `renders/` : knot. 시절 작업 파일과 렌더. 최신 블렌더 씬과 렌더는 레포 밖에서 관리
 
