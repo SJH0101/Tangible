@@ -20,7 +20,7 @@ h1{margin:0;font-weight:500;font-size:64px;line-height:1;letter-spacing:-.02em;c
 h1 i{font-style:normal;color:var(--green)}
 .top p{margin:16px 0 0;font-size:16px;line-height:24px}
 .stage{grid-column:1/-1;display:grid;grid-template-columns:subgrid;height:min(68vh,660px);min-height:480px}
-.view,.scr{grid-column:span 6}
+.view{grid-column:span 7}.scr{grid-column:span 5}
 .view,.scr{position:relative;border-radius:20px;overflow:hidden;height:100%}
 .view{background:var(--stage)}
 .view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
@@ -30,8 +30,8 @@ h1 i{font-style:normal;color:var(--green)}
 .state i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s}
 .state.on i{background:var(--green)}
 .state.on{color:var(--ink)}
-.say{position:absolute;left:24px;right:24px;top:84px;margin:0;font-size:18px;line-height:24px;max-width:24em;pointer-events:none;text-shadow:0 0 6px var(--stage),0 0 2px var(--stage)}
-.run{position:absolute;left:16px;bottom:16px;display:flex;gap:4px}
+.say{position:absolute;left:24px;right:24px;top:24px;margin:0;font-size:18px;line-height:24px;max-width:22em;right:260px;pointer-events:none;text-shadow:0 0 6px var(--stage),0 0 2px var(--stage)}
+.run{position:absolute;right:16px;top:16px;display:flex;gap:4px}
 .run span{height:40px;padding:0 16px;border-radius:12px;background:var(--card);font-size:14px;line-height:40px;cursor:pointer;white-space:nowrap}
 .run span:hover{background:#fff}
 .run span.play,.run span.play:hover{background:var(--green)}
@@ -39,10 +39,17 @@ h1 i{font-style:normal;color:var(--green)}
 .zoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:4px}
 .zoom button{width:40px;height:40px;min-height:0;padding:0;border-radius:12px;border:0;background:var(--card);font-size:20px;line-height:1}
 .zoom button:hover{background:#fff}
-.tag{position:absolute;left:0;top:0;display:none;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--ink);pointer-events:none;white-space:nowrap;transform:translate(0,-50%)}
-.tag::before{content:"";width:24px;height:1px;background:var(--mute)}
+.tag{position:absolute;left:0;top:0;display:none;align-items:center;gap:8px;pointer-events:none;white-space:nowrap;transform:translate(0,-50%)}
+.tag div{display:flex;flex-direction:column}
+.tag b{font-weight:400;font-size:13px;line-height:16px;color:var(--ink)}
+.tag small{font-size:12px;line-height:16px;color:var(--mute)}
+.tag.l div{align-items:flex-end}
+.ring{position:absolute;left:0;top:0;width:72px;height:72px;transform:translate(-50%,-50%) rotate(-90deg);pointer-events:none;display:none}
+.ring circle{fill:none;stroke:rgba(31,31,30,.18);stroke-width:4}
+.ring #ringArc{stroke:var(--ink);stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176}
+.tag::before{content:"";width:var(--len,28px);height:1px;background:var(--ink);opacity:.5}
 .tag.l{flex-direction:row-reverse;transform:translate(-100%,-50%)}
-.scr{display:grid;grid-template-columns:168px minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.scr{display:grid;grid-template-columns:144px minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
 .nav{background:#ebebe8;padding:20px 8px;overflow:auto;font-size:12px}
 .nav h4{margin:0 8px 6px;font-size:10px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .pj{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 4px;padding:6px 8px;border-radius:8px;line-height:1.3}
@@ -98,11 +105,11 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .top{grid-column:1/-1;padding:24px 0 16px}h1{font-size:52px}
   .stage{height:auto;min-height:0;row-gap:8px}
   .view,.scr{grid-column:1/-1}
-  .view{height:48vh;min-height:296px}
+  .view{height:62vh;min-height:400px}
   .scr{grid-template-columns:112px minmax(0,1fr);height:360px}
   .bar{padding:16px 16px 4px}.sub{padding:0 16px 8px}.body{padding:8px 16px 16px}
   .pop{inset:16px 12px}
-  .say{font-size:16px;line-height:20px;left:16px;right:16px;top:68px}.state{left:16px;top:12px}.state+.state{top:36px}
+  .say{font-size:16px;line-height:20px;left:16px;right:16px;top:64px}.run{left:16px;right:auto;top:12px}
   .note{grid-column:1/-1}
   .legend{margin-left:0}
 }
@@ -115,8 +122,8 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 <header class="top"><h1>notch<i>.</i></h1><p>A device for closing and reflecting on AI-assisted projects by punching a hole in a card</p></header>
 <main class="stage">
   <div class="view" id="view"><canvas id="c" aria-label="3D model of the notch. device"></canvas>
-    <div class="state" id="led"><i></i><span></span></div><div class="state" id="led2"><i></i><span></span></div>
-    <span class="tag l" id="tagTui">TUI assignment</span><span class="tag" id="tagPf">Portfolio</span>
+    <span class="tag" id="tTui"></span><span class="tag" id="tPf"></span><span class="tag" id="tBtn"></span>
+    <svg class="ring" id="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="28" id="ringArc"/></svg>
     <p class="say" id="say" aria-live="polite"></p>
     <div class="run"><span id="bFlow" class="play" role="button" tabindex="0">Play it through</span><span id="bReset" role="button" tabindex="0">Start over</span></div>
     <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&minus;</button></div></div>
@@ -150,8 +157,8 @@ const scene=new THREE.Scene();
 scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.03).texture;
 scene.environmentIntensity=0.5;
 const cam=new THREE.PerspectiveCamera(26,1,0.01,10);
-cam.position.set(-0.26,0.3,0.575);
-const ctl=new OrbitControls(cam,canvas);ctl.target.set(0.012,0.012,0.045);ctl.enableDamping=true;ctl.minDistance=0.12;ctl.maxDistance=1.1;ctl.maxPolarAngle=Math.PI*0.49;ctl.enablePan=false;
+cam.position.set(-0.20,0.255,0.47);
+const ctl=new OrbitControls(cam,canvas);ctl.target.set(0.02,0.012,0.052);ctl.enableDamping=true;ctl.minDistance=0.12;ctl.maxDistance=1.1;ctl.maxPolarAngle=Math.PI*0.49;ctl.enablePan=false;
 view.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
 // zoom: wheel and two-finger pinch come from OrbitControls; Safari's trackpad pinch and the + / − buttons go through dolly()
 function dolly(f){const o=cam.position.clone().sub(ctl.target),d=THREE.MathUtils.clamp(o.length()*f,ctl.minDistance,ctl.maxDistance);cam.position.copy(ctl.target).add(o.setLength(d));ctl.update();}
@@ -187,12 +194,13 @@ const P={},K={},Hm={};let ready=false;
 // The front panel leans back; its normal and in-plane "up" come from the model.
 const PN=new THREE.Vector3(0,0.45,0.893).normalize(),PU=new THREE.Vector3(0,0.893,-0.45).normalize();
 // The button sits on the top-right corner and travels diagonally toward the middle of the panel.
-const PRESS=new THREE.Vector3(-1,0,0).addScaledVector(PU,-1).normalize().multiplyScalar(0.0014);
+const PRESS=new THREE.Vector3(-1,0,0).addScaledVector(PU,-1).normalize().multiplyScalar(0.0030);
 const CABLE_R=0.00129;
 const Z_IN=0.0086,Z_OUT=0.058,Z_PULLED=0.0548;   // card centre along the slot, metres
 const Y_SLOT=0.00217,Y_DESK=0.0002;
 // where each card lies on the desk when it is out of the device
-const HOME={tui:{x:-0.05,z:0.112,r:0.05},pf:{x:0.046,z:0.122,r:-0.06}};
+// the two cards lie fanned, one corner over the other, so they take less room than the device
+const HOME={tui:{x:-0.034,z:0.110,r:0.10,dy:0},pf:{x:0.040,z:0.120,r:-0.07,dy:0.0011}};
 const FLAT=-Math.acos(PN.y);                      // turns the hanging card flat on the desk
 new GLTFLoader().load('./notch_device.glb',g=>{
   g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=pick(o.material.name);}});
@@ -216,20 +224,37 @@ new GLTFLoader().load('./notch_device.glb',g=>{
   ready=true;setScene();refresh();
 },undefined,e=>console.error(e));
 
+/* ---------- sound and touch: small, dry, mechanical ---------- */
+let AC=null;
+function snd(kind){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  const t=AC.currentTime,g=AC.createGain();g.connect(AC.destination);
+  const tone=(f0,f1,d,v,type='sine')=>{const o=AC.createOscillator(),e=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);e.gain.setValueAtTime(v,t);e.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(e).connect(g);o.start(t);o.stop(t+d+0.02);};
+  const noise=(d,v,hp)=>{const n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const sN=AC.createBufferSource(),f=AC.createBiquadFilter(),e=AC.createGain();sN.buffer=b;f.type='highpass';f.frequency.value=hp;e.gain.value=v;sN.connect(f).connect(e).connect(g);sN.start(t);};
+  if(kind==='down'){tone(1800,900,0.035,0.12,'triangle');noise(0.02,0.10,2500);}
+  if(kind==='up'){tone(1300,1700,0.03,0.07,'triangle');noise(0.015,0.06,3000);}
+  if(kind==='punch'){tone(160,55,0.16,0.5);noise(0.05,0.3,900);}
+  if(kind==='seat'){tone(520,300,0.05,0.12,'triangle');noise(0.03,0.08,1800);}
+  if(kind==='slide'){noise(0.22,0.05,3500);}
+  if(kind==='hang'){tone(2400,1900,0.06,0.07,'triangle');noise(0.02,0.05,4000);}
+}catch(e){}}
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}};
+// the whole device gives a little when something happens inside it
+function jolt(mm,ms){const parts=[P.body,P.plate,P.bar];for(const o of parts)o.userData.y0??=o.position.y;return tween(ms,k=>{const d=-mm/1000*Math.sin(k*Math.PI);for(const o of parts)o.position.y=o.userData.y0+d;});}
+
 /* ---------- motion ---------- */
 const anims=[];
 const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
 function tween(dur,fn){return new Promise(r=>anims.push({t0:performance.now(),dur,fn,done:r}));}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const press=k=>{if(P.button)P.button.position.copy(P.button.userData.p0).addScaledVector(PRESS,k);};
+const G0=new THREE.Color(0xB0FF38),G1=new THREE.Color(0x86d11c);
+const press=k=>{if(P.button){P.button.position.copy(P.button.userData.p0).addScaledVector(PRESS,k);M.green.color.copy(G0).lerp(G1,k);}};
 let pressed=0;
 const pressTo=(to,ms)=>{const a=pressed;return tween(ms,k=>{pressed=a+(to-a)*k;press(pressed);});};
 const camTo=(p,t,ms)=>{const p0=cam.position.clone(),t0=ctl.target.clone();return tween(ms,k=>{cam.position.lerpVectors(p0,p,k);ctl.target.lerpVectors(t0,t,k);});};
 const HOLE_CAM=[new THREE.Vector3(-0.16,0.34,0.40),new THREE.Vector3(0.0,0.035,0.03)];
-const toHome=(p)=>{const m=K[p],h=HOME[p];m.position.set(h.x,Y_DESK,h.z);m.rotation.set(0,h.r,0);};
+const toHome=(p)=>{const m=K[p],h=HOME[p];m.position.set(h.x,Y_DESK+h.dy,h.z);m.rotation.set(0,h.r,0);};
 function setScene(){if(!ready)return;for(const p in K){toHome(p);K[p].visible=true;Hm[p].visible=false;}pressed=0;press(0);}
-function led(){const a=G.slot,b=G.bar;$('led').classList.toggle('on',!!a);$('led').querySelector('span').textContent=a?'In the slot: '+DATA[a].name:'Slot empty';
-  $('led2').classList.toggle('on',!!b);$('led2').querySelector('span').textContent=b?'On the bar: '+DATA[b].name:'Bar empty';}
+function led(){}
 
 /* ---------- projects and chats ---------- */
 const DATA={
@@ -324,7 +349,7 @@ function render(typing){drawNav();
 /* ---------- actions ---------- */
 const arc=(o,a,b,k,lift)=>{o.position.lerpVectors(a,b,k);o.position.y+=Math.sin(k*Math.PI)*lift;};
 // a punched card lying flat somewhere → its place on the desk
-async function toDesk(p){const m=Hm[p],h=HOME[p],a=m.position.clone(),b=new THREE.Vector3(h.x,m.userData.y-Y_SLOT+Y_DESK+0.0004,h.z),rx=m.rotation.x,ry=m.rotation.y;
+async function toDesk(p){const m=Hm[p],h=HOME[p],a=m.position.clone(),b=new THREE.Vector3(h.x,m.userData.y-Y_SLOT+Y_DESK+0.0004+h.dy,h.z),rx=m.rotation.x,ry=m.rotation.y;
   await tween(700,k=>{arc(m,a,b,k,0.014);m.rotation.x=rx+(FLAT-rx)*k;m.rotation.y=ry+(h.r-ry)*k;});G.card[p]='pdesk';}
 async function insert(p){
   if(G.busy||G.card[p]!=='desk')return;G.busy=true;
@@ -334,9 +359,9 @@ async function insert(p){
   const o=K[p],a=o.position.clone(),r0=o.rotation.y,b=new THREE.Vector3(0,Y_SLOT,Z_OUT);
   // lift off the desk, line up with the slot, slide in, settle back a millimetre like a card reader
   await tween(650,k=>{arc(o,a,b,k,0.012);o.rotation.y=r0*(1-k);});
-  await tween(700,k=>{o.position.z=Z_OUT+(Z_IN-0.001-Z_OUT)*k;});
-  await tween(160,k=>{o.position.z=Z_IN-0.001+0.001*k;});
-  G.view=p;G.st[p]='open';G.busy=false;render();refresh();work(p);
+  snd('slide');await tween(700,k=>{o.position.z=Z_OUT+(Z_IN-0.001-Z_OUT)*k;});
+  snd('seat');buzz(8);await tween(160,k=>{o.position.z=Z_IN-0.001+0.001*k;});
+  G.view=p;G.st[p]='open';msg(`${DATA[p].name} is open. Work with AI now lands in this project's folder.`);G.busy=false;render();refresh();work(p);
 }
 // While a card is in, the chat on the laptop moves on by itself. Pull the card and it stops where it was.
 let run=0;
@@ -353,28 +378,28 @@ async function work(p){const my=++run,live=()=>my===run&&G.slot===p;
 async function eject(){
   const p=G.slot;run++;G.st[p]='paused';G.slot=null;led();render();
   const o=K[p],h=HOME[p];
-  await tween(600,k=>{o.position.z=Z_IN+(Z_OUT-Z_IN)*k;});
-  const a=o.position.clone(),b=new THREE.Vector3(h.x,Y_DESK,h.z);
+  snd('slide');await tween(600,k=>{o.position.z=Z_IN+(Z_OUT-Z_IN)*k;});
+  const a=o.position.clone(),b=new THREE.Vector3(h.x,Y_DESK+h.dy,h.z);
   await tween(650,k=>{arc(o,a,b,k,0.012);o.rotation.y=h.r*k;});
   G.card[p]='desk';
 }
 async function shortPress(tap=true){
   if(G.busy||!G.slot)return;G.busy=true;refresh();
-  if(tap){await pressTo(1,110);}await pressTo(0,180);
-  await eject();G.busy=false;refresh();
+  if(tap){snd('down');buzz(8);await pressTo(1,90);}snd('up');await pressTo(0,160);
+  await eject();msg(`${DATA[G.view].name} is paused. The card is clean, so it can go back in any time.`);G.busy=false;refresh();
 }
 async function longPress(){
   if(G.busy||!G.slot)return;const p=G.slot;run++;G.st[p]='closed';G.slot=null;G.card[p]='out';G.mouth=p;G.busy=true;led();refresh();
   // the punch works inside the body: the card dips once, then comes out with the hole on its far end
-  const o=K[p];await tween(260,k=>{o.position.y=Y_SLOT-0.0005*Math.sin(k*Math.PI);});
+  const o=K[p];snd('punch');buzz([30,40,20]);jolt(1.2,200);await tween(240,k=>{o.position.y=Y_SLOT-0.0008*Math.sin(k*Math.PI);});
   o.visible=false;const h=Hm[p];h.rotation.set(FLAT,0,0);h.position.set(0,h.userData.y,Z_IN);h.visible=true;
-  pressTo(0,220);render();
-  camTo(HOLE_CAM[0],HOLE_CAM[1],1100);
+  snd('up');pressTo(0,220);render();msg(`${DATA[p].name} is ended. A hole is punched through the card, and AI stops bringing this project back.`);
+  snd('slide');camTo(HOLE_CAM[0],HOLE_CAM[1],1100);
   await tween(1100,k=>{h.position.z=Z_IN+(Z_PULLED-Z_IN)*k;});
   G.busy=false;refresh();
 }
-async function unhang(p){const m=Hm[p];G.bar=null;sorted=false;led();render();
-  const h=HOME[p],a=m.position.clone(),b=new THREE.Vector3(h.x,m.userData.y-Y_SLOT+Y_DESK+0.0004,h.z);
+async function unhang(p){const m=Hm[p];G.bar=null;sorted=false;msg('The card is off the bar, and the map is put away.');render();
+  const h=HOME[p],a=m.position.clone(),b=new THREE.Vector3(h.x,m.userData.y-Y_SLOT+Y_DESK+0.0004+h.dy,h.z);
   await tween(1200,k=>{m.position.lerpVectors(a,b,k);m.position.addScaledVector(PN,Math.sin(k*Math.PI)*0.03);m.rotation.x=FLAT*k;m.rotation.y=h.r*k;});G.card[p]='pdesk';}
 // a punched card: on the desk or at the slot → onto the bar; on the bar → back to the desk
 async function hang(p){
@@ -384,25 +409,27 @@ async function hang(p){
   if(G.mouth===p){G.mouth=null;camTo(cam0,tgt0,1500);}
   const h=Hm[p],a=h.position.clone(),b=h.userData.hang,rx=h.rotation.x,ry=h.rotation.y;
   await tween(1500,k=>{h.position.lerpVectors(a,b,k);h.position.addScaledVector(PN,Math.sin(k*Math.PI)*0.035);h.rotation.x=rx*(1-k);h.rotation.y=ry*(1-k);});
-  G.card[p]='hung';G.bar=p;led();G.busy=false;render();refresh();
+  snd('hang');G.card[p]='hung';G.bar=p;msg(`Looking back at ${DATA[p].name}: what you chose and what you dropped, laid out on the laptop.`);G.busy=false;render();refresh();
 }
 
 /* ---------- controls: no fixed order, every part does its one thing when touched ---------- */
 const bFlow=$('bFlow'),bReset=$('bReset');
 let auto=false,flowCap='';
-function refresh(){bFlow.setAttribute('aria-disabled',auto);bFlow.textContent=auto?'Playing':'Play it through';$('say').textContent=auto?flowCap:'';led();}
+const INTRO='Each card is one project you do with AI.';let note=INTRO;
+function msg(t){note=t;if(!auto)$('say').textContent=t;}
+function refresh(){bFlow.setAttribute('aria-disabled',auto);bFlow.textContent=auto?'Playing':'Play it through';$('say').textContent=auto?flowCap:note;}
 // The green button: let go early and the card just comes out, keep holding and the project ends.
 const HOLD=1200,TAP=350;let hold=null;
 function holdStart(){if(hold||auto||G.busy||!G.slot)return false;
-  hold={t0:performance.now()};
+  hold={t0:performance.now()};snd('down');buzz(8);
   const tick=()=>{if(!hold)return;const dt=performance.now()-hold.t0,k=Math.min(1,dt/HOLD);
     pressed=Math.min(1,dt/110);press(pressed);
-    $('say').textContent=dt>TAP?'Keep holding to end this project.':'';
-    if(k>=1){hold=null;$('say').textContent='';longPress();return;}
+    ring(dt>TAP?k:-1);if(dt>TAP)$('say').textContent='Keep holding to end this project.';
+    if(k>=1){hold=null;ring(-1);longPress();return;}
     hold.raf=requestAnimationFrame(tick);};
   hold.raf=requestAnimationFrame(tick);return true;}
-function holdEnd(){if(!hold)return;const dt=performance.now()-hold.t0;cancelAnimationFrame(hold.raf);hold=null;$('say').textContent='';
-  if(dt<TAP)shortPress(false);else pressTo(0,180);}
+function holdEnd(){if(!hold)return;const dt=performance.now()-hold.t0;cancelAnimationFrame(hold.raf);hold=null;ring(-1);$('say').textContent=note;
+  if(dt<TAP)shortPress(false);else{snd('up');pressTo(0,160);}}
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
 function hit(e){if(!ready||G.busy)return null;const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
   const list=[P.pad,P.button,P.plate,P.body,K.tui,K.pf,Hm.tui,Hm.pf].filter(o=>o.visible),h=ray.intersectObjects(list,false)[0];if(!h)return null;
@@ -420,7 +447,7 @@ canvas.addEventListener('pointerdown',e=>{if(auto)return;const h=hit(e);
   if(down&&ev==='pointerup'&&!auto&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<8&&performance.now()-down.t<600){const [k,p]=down.h;
     if(k==='insert')insert(p);else if(k==='hang')hang(p);}
   down=null;}));
-function reset(){run++;resetView();fresh();setScene();flowCap='';render();refresh();}
+function reset(){run++;resetView();fresh();setScene();flowCap='';note=INTRO;render();refresh();}
 const key2=(el,f)=>{el.onclick=f;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}};};
 key2(bReset,()=>{auto=false;anims.length=0;reset();});
 key2(bFlow,async()=>{
@@ -443,15 +470,25 @@ reset();
 
 /* ---------- loop ---------- */
 const v3=new THREE.Vector3();
-function tags(){if(!ready)return;const W=view.clientWidth,H=view.clientHeight,px=(sx)=>{v3.project(cam);return [(v3.x+1)/2*W,(1-v3.y)/2*H];};
-  for(const [p,id] of [['tui','tagTui'],['pf','tagPf']]){const st=G.card[p],el=$(id),m=st==='pdesk'?Hm[p]:K[p],on=(st==='desk'||st==='pdesk')&&!G.busy,ey=st==='pdesk'?0:0.0004;
-    if(!on){el.style.display='none';continue;}el.style.display='flex';const w=el.offsetWidth;
-    let left=p==='tui';v3.set(left?-0.0428:0.0428,ey,0);m.localToWorld(v3);let [x,y]=px();
-    // no room on the outer side: a lone card takes its label on the other side, otherwise the label is held inside the panel
-    if(left&&x-w<8){if(G.card.pf!=='desk'&&G.card.pf!=='pdesk'){left=false;v3.set(0.0428,ey,0);m.localToWorld(v3);[x,y]=px();}else x=w+8;}
-    if(!left&&x+w>W-8)x=W-8-w;
+const padC=new THREE.Vector3();
+function ring(k){const el=$('ring');if(k<0){el.style.display='none';return;}v3.copy(P.pad.position).project(cam);
+  el.style.display='block';el.style.left=((v3.x+1)/2*view.clientWidth)+'px';el.style.top=((1-v3.y)/2*view.clientHeight)+'px';$('ringArc').style.strokeDashoffset=176*(1-k);}
+// every part you can touch says what touching it does
+function tags(){if(!ready)return;const W=view.clientWidth,H=view.clientHeight,show=!G.busy&&!auto&&!hold,items={tTui:null,tPf:null,tBtn:null};
+  if(show){for(const [p,id] of [['tui','tTui'],['pf','tPf']]){const st=G.card[p],n=DATA[p].name,out=p==='tui'?'l':'r';
+      if(st==='desk')items[id]={o:K[p],ey:0.0004,side:out,a:n,b:'Tap to put it in'};
+      else if(st==='pdesk')items[id]={o:Hm[p],ey:0,side:out,a:n+', ended',b:'Tap to hang it on the bar'};
+      else if(st==='out')items[id]={o:Hm[p],ey:0,side:'r',a:n+', ended',b:'Tap to hang it on the bar'};
+      else if(st==='hung')items[id]={o:Hm[p],ey:0,side:'l',a:n,b:'Tap to take it off',len:64};}
+    if(G.slot)items.tBtn={o:P.pad,ey:0,side:'r',a:'Tap: take the card out',b:'Hold: end this project',btn:true};}
+  for(const id in items){const el=$(id),it=items[id];if(!it){el.style.display='none';continue;}
+    const key=it.a+'|'+it.b;if(el.dataset.k!==key){el.dataset.k=key;el.innerHTML=`<div><b>${it.a}</b><small>${it.b}</small></div>`;}
+    el.style.setProperty('--len',(it.len||28)+'px');el.style.display='flex';const w=el.offsetWidth,left=it.side==='l';
+    if(it.btn)v3.set(0.012,0.004,0).add(it.o.position);else{v3.set(left?-0.0428:0.0428,it.ey,0);it.o.localToWorld(v3);}
+    v3.project(cam);let x=(v3.x+1)/2*W,y=(1-v3.y)/2*H;
+    if(left&&x-w<8)x=w+8;if(!left&&x+w>W-8)x=W-8-w;
     el.classList.toggle('l',left);el.style.left=x+'px';el.style.top=y+'px';}}
-function size(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?30:26;cam.updateProjectionMatrix();}
+function size(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?46:26;cam.updateProjectionMatrix();}
 new ResizeObserver(size).observe(view);size();
 renderer.setAnimationLoop(()=>{const now=performance.now();
   for(let i=anims.length-1;i>=0;i--){const a=anims[i];const k=Math.min(1,(now-a.t0)/a.dur);a.fn(ease(k));if(k>=1){anims.splice(i,1);a.done();}}
