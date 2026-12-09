@@ -16,7 +16,7 @@
 body{margin:0;background:var(--page);color:var(--ink);font:400 15px/1.6 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 /* 12 columns, 16px gutter, 24px margin, 8px baseline. Every row sits on the same columns:
    panels 6+6, action cells 2 each, so three cells line up under each panel. */
-.page{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:16px;max-width:1248px;margin:0 auto;padding:0 24px}
+.page{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:16px;max-width:1248px;margin:0 auto;padding:0 24px 160px}
 .top{grid-column:1/-1;padding:40px 0 24px}
 h1{margin:0;font-weight:500;font-size:64px;line-height:1;letter-spacing:-.02em;color:#262625}
 h1 i{font-style:normal;color:var(--green)}
@@ -42,8 +42,12 @@ h1 i{font-style:normal;color:var(--green)}
 .zoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:4px}
 .zoom button{width:40px;height:40px;min-height:0;padding:0;border-radius:12px;border:0;background:var(--card);font-size:20px;line-height:1}
 .zoom button:hover{background:#fff}
-.navhint{position:absolute;left:16px;bottom:16px;padding:4px 8px;border-radius:8px;background:rgba(239,239,236,.88);font-size:12px;line-height:16px;color:var(--mute);pointer-events:none}
-.navhint .nt{display:none}@media (pointer:coarse){.navhint .nm{display:none}.navhint .nt{display:inline}}
+.run span#bHelp{width:40px;padding:0;text-align:center}
+.help{position:absolute;right:16px;top:64px;z-index:5;width:320px;padding:16px;border-radius:12px;background:rgba(248,248,246,.97);font-size:13px;line-height:20px;color:var(--ink)}
+.help b{display:block;font-weight:500;font-size:14px;margin:0 0 4px}.help b+p{margin-top:0}
+.help p{margin:0 0 12px;color:var(--mute)}.help ol{margin:0 0 16px;padding-left:18px;color:var(--mute)}.help li{margin-bottom:4px}
+.help .nt{display:none}@media (pointer:coarse){.help .nm{display:none}.help .nt{display:block}}
+@media (max-width:640px){.help{left:16px;right:16px;width:auto;top:56px}}
 .tag{position:absolute;left:0;top:0;display:none;align-items:center;gap:8px;pointer-events:none;white-space:nowrap;transform:translate(0,-50%)}
 .tag div{display:flex;flex-direction:column;padding:4px 8px;border-radius:8px;background:rgba(239,239,236,.88)}
 .tag b{font-weight:400;font-size:13px;line-height:16px;color:var(--ink)}
@@ -63,7 +67,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .note{grid-column:1/9;margin:24px 0 48px;color:var(--mute);font-size:12px;line-height:16px}
 @media(max-width:900px){
   /* 4 columns on a phone: panels take all four, action cells two each */
-  .page{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:8px;padding:0 16px}
+  .page{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:8px;padding:0 16px 120px}
   .top{grid-column:1/-1;padding:24px 0 16px}h1{font-size:52px}
   .stage{row-gap:8px}
   .view,.scr{grid-column:1/-1}
@@ -143,8 +147,8 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
     <span class="tag" id="tTui"></span><span class="tag" id="tPf"></span><span class="tag" id="tBtn"></span><span class="tag" id="tCab"></span><span class="tag" id="tCabL"></span>
     <svg class="ring" id="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="28" id="ringArc"/></svg>
     <p class="say" id="say" aria-live="polite"></p>
-    <div class="run"><span id="bFlow" class="play" role="button" tabindex="0">Play it through</span><span id="bReset" role="button" tabindex="0">Start over</span></div>
-    <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&minus;</button><button id="zFit" aria-label="Fit view (F)" style="font-size:15px">&#x2922;</button></div><div class="navhint"><span class="nm">Drag to orbit · Right-drag or Shift-drag to pan · Scroll to zoom · F to fit</span><span class="nt">One finger to orbit · Two fingers to pan and zoom</span></div></div>
+    <div class="run"><span id="bFlow" class="play" role="button" tabindex="0">Play it through</span><span id="bReset" role="button" tabindex="0">Start over</span><span id="bHelp" role="button" tabindex="0" aria-label="Help" aria-expanded="false">?</span></div><div class="help" id="help" hidden><b>How it works</b><p>Each card is one project you do with AI.</p><ol><li>Tap the cabinet's left drawer to take a new card.</li><li>Tap a card to put it in. Its project opens on the laptop.</li><li>Tap the green button to take the card out. Hold it to end the project: a hole is punched in the card.</li><li>Tap the punched card to hang it on the bar. The laptop shows what was chosen and what was dropped.</li><li>Tap it again to move it to the cabinet, then tap it there to file it in the right drawer.</li></ol><b>Moving around</b><p class="nm">Drag to orbit. Right-drag or Shift-drag to pan. Scroll to zoom. F or double-click to fit.</p><p class="nt">One finger to orbit. Two fingers to pan and zoom. Double-tap to fit.</p></div>
+    <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&minus;</button><button id="zFit" aria-label="Fit view (F)" style="font-size:15px">&#x2922;</button></div></div>
   <div class="scr" id="scr">
     <aside class="nav"><div id="projs"></div><div id="sess"></div></aside>
     <section class="main"><div class="bar"><span class="name" id="pname"></span><span class="pill" id="pill"></span></div>
@@ -197,6 +201,7 @@ canvas.addEventListener('dblclick',resetView);
 const fit=()=>{const a=cam.position.clone(),b=ctl.target.clone();tween(500,k=>{cam.position.lerpVectors(a,cam0,k);ctl.target.lerpVectors(b,tgt0,k);ctl.update();});};
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='f'||e.key==='F'){fit();}});
 const zoomBy=f=>{const a=cam.position.clone().sub(ctl.target).length(),b=THREE.MathUtils.clamp(a*f,ctl.minDistance,ctl.maxDistance);tween(220,k=>dolly((a+(b-a)*k)/cam.position.clone().sub(ctl.target).length()));};
+{const b=$('bHelp'),h=$('help'),t=o=>{h.hidden=!o;b.setAttribute('aria-expanded',o);};b.onclick=()=>t(h.hidden);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t(h.hidden);}};addEventListener('keydown',e=>{if(e.key==='Escape')t(false);});addEventListener('pointerdown',e=>{if(!h.hidden&&!h.contains(e.target)&&e.target!==b)t(false);});}
 $('zIn').onclick=()=>zoomBy(0.72);$('zOut').onclick=()=>zoomBy(1.38);$('zFit').onclick=fit;
 const key=new THREE.DirectionalLight(0xffffff,3.0);key.position.set(-0.3,0.6,0.4);key.castShadow=true;
 key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-0.35,right:0.6,top:0.45,bottom:-0.3,near:0.05,far:2.5});key.shadow.radius=10;key.shadow.blurSamples=20;key.shadow.bias=-0.0003;key.shadow.normalBias=0.0006;
@@ -447,7 +452,7 @@ async function sortThenMap(p){sorted=p;const n=DATA[p].sessions.filter(x=>G.ss[x
   await wait(1400);const w=$('gwait');w&&w.remove();if(G.bar===p)drawMap(p);refresh();}
 function render(typing){
   const map=!!G.bar;$('scr').classList.toggle('map',map);
-  if(map!==wasMap){wasMap=map;if(!auto||map)(map?$('scr'):view).scrollIntoView({behavior:'smooth',block:map?'center':'start'});}
+  if(map!==wasMap){wasMap=map;(map?$('scr'):view).scrollIntoView({behavior:'smooth',block:map?'center':'start'});}
   if(map){G.view=G.bar;if(sorted!==G.bar)sortThenMap(G.bar);}
   drawNav();const p=G.view;
   if(!p){bar('','');body.innerHTML='<div class="empty">Insert a card to open its project</div>';$('inp').textContent='Insert a card to start';return;}
