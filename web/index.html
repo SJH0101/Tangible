@@ -324,6 +324,7 @@ let pressed=0;
 const pressTo=(to,ms)=>{const a=pressed;return tween(ms,k=>{pressed=a+(to-a)*k;press(pressed);});};
 const camTo=(p,t,ms)=>{const p0=cam.position.clone(),t0=ctl.target.clone();return tween(ms,k=>{cam.position.lerpVectors(p0,p,k);ctl.target.lerpVectors(t0,t,k);});};
 const CAB_CAM=[new THREE.Vector3(0.44,0.26,0.30),new THREE.Vector3(0.60,0.04,-0.14)];
+const SHELF_CAM=[new THREE.Vector3(0.50,0.21,0.06),new THREE.Vector3(0.62,0.055,-0.17)];   // close on the cabinet top
 const HOLE_CAM=[new THREE.Vector3(-0.14,0.33,0.42),new THREE.Vector3(0.03,0.03,0.03)];
 const toHome=(p)=>{const m=K[p],h=HOME[p];m.position.set(h.x,Y_DESK+h.dy,h.z);m.rotation.set(0,h.r,0);};
 const drawer=(side,to,ms)=>{const d=DR[side],a=d.k;return tween(ms,k=>{d.k=a+(to-a)*k;for(const o of [...d.parts,...d.cards])o.position.z=o.userData.z0+OPEN*d.k;});};
@@ -506,7 +507,7 @@ async function unhang(p){const m=Hm[p];G.bar=null;sorted=false;msg('The card is 
   await tween(1200,k=>{m.position.lerpVectors(a,b,k);m.position.addScaledVector(PN,Math.sin(k*Math.PI)*0.03);m.rotation.x=FLAT*k;m.rotation.y=h.r*k;});G.card[p]='pdesk';}
 // the ended card that the cabinet would take: the one on the bar, else the one at the slot, else one on the desk
 let atCab=false;const home=ms=>{if(atCab){atCab=false;camTo(cam0,tgt0,ms);}};
-const spareCard=()=>G.bar||G.mouth||Object.keys(Hm).find(p=>G.card[p]==='pdesk')||null;
+const spareCard=()=>G.shelf||G.bar||G.mouth||Object.keys(Hm).find(p=>G.card[p]==='pdesk')||null;
 // 05: the ended card goes onto the cabinet's bar, next to the projects finished before
 // 01 begins at the cabinet: the left drawer opens and a new card comes out onto the desk
 const nextNew=()=>Object.keys(K).find(p=>G.card[p]==='drawer')||null;
@@ -527,7 +528,7 @@ async function shelve(){
   const p=spareCard();if(G.busy||!p)return;G.busy=true;refresh();
   if(G.bar===p){G.bar=null;sorted=false;render();}
   if(G.mouth===p)G.mouth=null;
-  camTo(CAB_CAM[0],CAB_CAM[1],1200);atCab=true;
+  if(G.shelf===p)G.shelf=null;else camTo(CAB_CAM[0],CAB_CAM[1],1200);atCab=true;
   snd('slide');await drawer('R',1,650);
   const m=Hm[p],slot=SLOTS[G.filed%SLOTS.length],t=new THREE.Vector3(0.0505,0.034,slot+OPEN),above=t.clone();above.y+=0.075;
   cab.localToWorld(t);cab.localToWorld(above);
@@ -543,10 +544,18 @@ async function shelve(){
   msg(`${DATA[p].name} is filed away with the projects you finished before. The drawer is shut.`);
   await wait(400);home(1300);G.busy=false;render();refresh();
 }
+// the hung card moves from the device's bar to the bar on the cabinet top, and the view closes in on the cabinet
+const SHELF_C=new THREE.Vector3(0.0505,0.0803,-0.0040),SHELF_RX=FLAT+Math.atan2(0.309,0.951);
+async function toCab(p){const m=Hm[p];G.bar=null;sorted=false;render();
+  camTo(SHELF_CAM[0],SHELF_CAM[1],1600);atCab=true;
+  const a=m.position.clone(),b=cab.localToWorld(SHELF_C.clone()),rx=m.rotation.x,ry=m.rotation.y;
+  await tween(1600,k=>{arc(m,a,b,k,0.08);m.rotation.x=rx+(SHELF_RX-rx)*k;m.rotation.y=ry*(1-k);});
+  snd('hang');G.card[p]='shelf';G.shelf=p;
+  msg(`${DATA[p].name} hangs on the cabinet. Tap it to file it in the drawer.`);}
 // a punched card: on the desk or at the slot → onto the bar; on the bar → back to the desk
 async function hang(p){
   if(G.busy)return;const st=G.card[p];if(st!=='out'&&st!=='pdesk'&&st!=='hung')return;G.busy=true;refresh();home(1500);
-  if(st==='hung'){await unhang(p);G.busy=false;refresh();return;}
+  if(st==='hung'){await toCab(p);G.busy=false;refresh();return;}
   if(G.bar)await unhang(G.bar);                  // one bar: the card that hangs there comes off first
   if(G.slot)await eject();                       // slot and bar are never in use together: the card in the slot comes out
   if(G.mouth===p){G.mouth=null;camTo(cam0,tgt0,1500);}
@@ -579,7 +588,7 @@ function hit(e){if(!ready||G.busy)return null;const r=canvas.getBoundingClientRe
   const o=h.object;
   if(CAB.includes(o)){const l=cab.worldToLocal(h.point.clone());return l.x<0?(nextNew()?['take']:null):(spareCard()?['shelve']:null);}
   if(o===P.button||o===P.pad)return G.slot?['button']:null;
-  for(const p in K){if(o===K[p])return G.card[p]==='desk'?['insert',p]:null;if(o===Hm[p])return G.card[p]==='filed'?null:['hang',p];}
+  for(const p in K){if(o===K[p])return G.card[p]==='desk'?['insert',p]:null;if(o===Hm[p])return G.card[p]==='filed'?null:G.card[p]==='shelf'?['shelve']:['hang',p];}
   return null;}
 let down=null;
 canvas.addEventListener('pointermove',e=>{if(!down)canvas.classList.toggle('btn',!auto&&!!hit(e));});
@@ -608,7 +617,8 @@ key2(bFlow,async()=>{
    ['The work goes on, and changes direction along the way.',()=>until(()=>G.ss.s3.done)],
    ['Press and hold to end. A hole is punched inside, and AI\'s memory records the project as finished.',held],
    ['Hang the punched card on the bar. Only now are the chats read through, and the laptop lays out what was chosen and what was dropped.',async()=>{await hang('tui');await wait(3600);}],
-   ['File the card in the right drawer with the projects you finished before. The drawer shuts.',()=>shelve()]];
+   ['Tap the hung card and it moves onto the cabinet.',async()=>{await hang('tui');await wait(600);}],
+   ['Tap it there: the right drawer opens, takes the card in with the projects you finished before, and shuts.',()=>shelve()]];
   for(const [t,f] of steps){if(!auto)return;cap(t);await f();await wait(800);}
   auto=false;flowCap='';refresh();
 });
@@ -625,8 +635,9 @@ function tags(){if(!ready)return;const W=view.clientWidth,H=view.clientHeight,sh
       if(st==='desk')items[id]={o:K[p],ey:0.0004,side:out,a:n,b:'Tap to put it in'};
       else if(st==='pdesk')items[id]={o:Hm[p],ey:0,side:out,a:n+', ended',b:'Tap to hang it on the bar'};
       else if(st==='out')items[id]={o:Hm[p],ey:0,side:'r',a:n+', ended',b:'Tap to hang it on the bar'};
-      else if(st==='hung')items[id]={o:Hm[p],ey:0,side:'l',a:n,b:'Tap to take it off',len:64,under:true};}
-    if(spareCard())items.tCab={o:cab,side:'r',a:'Right drawer',b:'Tap to file the ended card',cab:0.101};
+      else if(st==='hung')items[id]={o:Hm[p],ey:0,side:'l',a:n,b:'Tap to move it to the cabinet',len:64,under:true};
+      else if(st==='shelf')items[id]={o:Hm[p],ey:0,side:'l',a:n+', on the cabinet',b:'Tap to file it in the drawer'};}
+    if(spareCard()&&!G.shelf)items.tCab={o:cab,side:'r',a:'Right drawer',b:'Tap to file the ended card',cab:0.101};
     if(nextNew())items.tCabL={o:cab,side:'l',a:'Left drawer',b:'Tap to take a new card',cab:-0.101};
     if(G.slot)items.tBtn={o:P.pad,ey:0,side:'r',a:'Tap: take the card out',b:'Hold: end this project',btn:true};}
   for(const id in items){const el=$(id),it=items[id];if(!it){el.style.display='none';continue;}
