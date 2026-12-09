@@ -9,14 +9,14 @@
 <style>
 /* White page, one accent. The green is the button on the device, so on screen it only marks
    what the button did: the open project, the kept line, the hold in progress. */
-:root{--page:#fff;--stage:#f3f3f1;--ink:#333;--mute:#8d8d89;--line:#e4e4e0;--soft:#efefec;--green:#B0FF38;--frame:#dfe2e3}
+:root{--page:#efefec;--card:#f8f8f6;--stage:#dfe0dd;--ink:#1f1f1e;--mute:#6b6b67;--line:#d0d1cd;--soft:#e6e6e2;--green:#B0FF38}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--page);color:var(--ink);font:300 15px/1.6 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--page);color:var(--ink);font:400 15px/1.6 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 /* 12 columns, 16px gutter, 24px margin, 8px baseline. Every row sits on the same columns:
    panels 6+6, action cells 2 each, so three cells line up under each panel. */
 .page{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:16px;max-width:1248px;margin:0 auto;padding:0 24px}
 .top{grid-column:1/-1;padding:40px 0 24px}
-h1{margin:0;font-weight:500;font-size:64px;line-height:1;letter-spacing:-.02em;color:#3a3a3a}
+h1{margin:0;font-weight:500;font-size:64px;line-height:1;letter-spacing:-.02em;color:#262625}
 h1 i{font-style:normal;color:var(--green)}
 .top p{margin:16px 0 0;font-size:16px;line-height:24px}
 .steps .cards span.play,.steps .cards span.play:not([aria-disabled=true]):hover{background:var(--green)}
@@ -31,17 +31,17 @@ h1 i{font-style:normal;color:var(--green)}
 .state.on i{background:var(--green)}
 .state.on{color:var(--ink)}
 .hint{position:absolute;left:24px;right:24px;bottom:20px;color:var(--mute);font-size:12px}
-.scr{display:grid;grid-template-columns:168px minmax(0,1fr);background:#fff;border:1px solid var(--line)}
-.nav{background:var(--stage);padding:20px 8px;overflow:auto;font-size:12px}
+.scr{display:grid;grid-template-columns:168px minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.nav{background:#ebebe8;padding:20px 8px;overflow:auto;font-size:12px}
 .nav h4{margin:0 8px 6px;font-size:10px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .pj{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 4px;padding:6px 8px;border-radius:8px;line-height:1.3}
-.pj.cur{background:#fff}
+.pj.cur{background:var(--card)}
 .pj em{font-style:normal;font-size:10.5px;color:var(--mute)}
 .pj em.open{color:var(--ink);background:var(--green);padding:0 6px;border-radius:8px}
 #sess{margin-top:16px}
 .ss{padding:5px 8px;border-radius:8px;line-height:1.35}
 .ss small{display:block;color:var(--mute);font-size:10.5px}
-.ss.cur{background:#fff}
+.ss.cur{background:var(--card)}
 .ss.dead{color:var(--mute)}
 .ss.k1{margin-left:8px}
 .main{display:flex;flex-direction:column;min-height:0}
@@ -62,7 +62,7 @@ h1 i{font-style:normal;color:var(--green)}
 @keyframes t{50%{opacity:.25}}
 /* map popup: opens over the chat while the punched card hangs on the bar */
 .dim{position:absolute;inset:0;background:rgba(120,120,116,.38);display:none}
-.pop{position:absolute;inset:32px 24px;background:#fff;border-radius:14px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(60,60,56,.18)}
+.pop{position:absolute;inset:32px 24px;background:var(--card);border-radius:14px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(60,60,56,.18)}
 .scr.map .dim{display:block}.scr.map .pop{display:flex}
 .pop header{padding:14px 18px 8px;text-align:left;display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
 .pop h3{margin:0;font-size:17px;font-weight:400;line-height:1.2}
@@ -70,7 +70,8 @@ h1 i{font-style:normal;color:var(--green)}
 .legend{margin-left:auto;display:flex;gap:12px;font-size:10.5px;color:var(--mute)}
 .legend span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle;background:var(--green)}
 .legend span.d::before{height:1px;background:var(--mute)}
-.graph{flex:1;margin:0 10px;border-radius:10px;background:var(--stage);min-height:0}
+.graph{flex:1;margin:0 10px;border-radius:10px;background:#ebebe8;min-height:0;position:relative}
+.graph p{position:absolute;inset:0;margin:0;display:grid;place-items:center;color:var(--mute);font-size:13px}
 .graph svg{width:100%;height:100%;display:block}
 .pop footer{display:flex;justify-content:space-between;gap:12px;padding:10px 18px 12px;font-size:12px}
 .pop footer span{color:var(--mute);font-size:11px;white-space:nowrap}
@@ -79,7 +80,7 @@ h1 i{font-style:normal;color:var(--green)}
 .steps>*{grid-column:span 2}
 .steps>*,.steps>button{font:400 15px/24px Jost,sans-serif;padding:16px;gap:4px;border-radius:16px;min-height:96px}
 .steps small{line-height:16px;display:block}
-button{font:400 14px Jost,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;min-height:48px;padding:8px 14px;cursor:pointer;transition:border-color .2s,background .2s}
+button{font:400 14px Jost,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:48px;padding:8px 14px;cursor:pointer;transition:border-color .2s,background .2s}
 button:hover:not(:disabled){border-color:var(--mute)}
 button:disabled{color:var(--mute);opacity:.5;cursor:default}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -90,11 +91,11 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .steps button>*{position:relative;z-index:1}
 .steps .cards{display:flex;flex-direction:column;gap:4px;margin-top:8px}
 .steps .cards span{flex:1;border:0;border-radius:8px;padding:4px 8px;font-size:13px;line-height:24px;background:var(--soft);white-space:nowrap;outline:0;transition:background .2s}
-.steps .cards span:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--line)}
+.steps .cards span:focus-visible{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--mute)}
 .steps .cards span[aria-disabled=true]{opacity:.45;cursor:default}
 .steps .cards span:not([aria-disabled=true]){cursor:pointer}
 .steps .cards span:not([aria-disabled=true]):hover{background:var(--line)}
-.steps div.step{border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:400}
+.steps div.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:400}
 .steps div.step small{font-size:11px;letter-spacing:.06em;color:var(--mute);font-weight:300}
 .steps div.step small::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
 .steps div.lap small::before{background:var(--line)}
@@ -159,11 +160,11 @@ const $=id=>document.getElementById(id);
 const view=$('view'),canvas=$('c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=0.82;
+renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=0.8;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
 scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.03).texture;
-scene.environmentIntensity=0.85;
+scene.environmentIntensity=0.5;
 const cam=new THREE.PerspectiveCamera(26,1,0.01,10);
 cam.position.set(-0.18,0.13,0.32);
 const ctl=new OrbitControls(cam,canvas);ctl.target.set(0.004,0.03,0.016);ctl.enableDamping=true;ctl.minDistance=0.14;ctl.maxDistance=0.8;ctl.maxPolarAngle=Math.PI*0.49;ctl.enablePan=false;
@@ -172,16 +173,16 @@ view.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
 const cam0=cam.position.clone(),tgt0=ctl.target.clone();
 const resetView=()=>{cam.position.copy(cam0);ctl.target.copy(tgt0);ctl.update();};
 canvas.addEventListener('dblclick',resetView);
-const key=new THREE.DirectionalLight(0xffffff,1.9);key.position.set(-0.25,0.5,0.35);key.castShadow=true;
+const key=new THREE.DirectionalLight(0xffffff,3.0);key.position.set(-0.3,0.5,0.22);key.castShadow=true;
 key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-0.2,right:0.2,top:0.2,bottom:-0.2,near:0.05,far:2});key.shadow.radius=10;key.shadow.blurSamples=20;key.shadow.bias=-0.0003;key.shadow.normalBias=0.0006;
 scene.add(key);
-const fill=new THREE.DirectionalLight(0xffffff,0.25);fill.position.set(0.4,0.2,0.5);scene.add(fill);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(3,3),new THREE.ShadowMaterial({opacity:0.22}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const fill=new THREE.DirectionalLight(0xffffff,0.5);fill.position.set(0.3,0.25,0.6);scene.add(fill);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(3,3),new THREE.ShadowMaterial({opacity:0.34}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
 
 /* ---------- materials: values from the Blender handoff (A, bead-blasted silver) ---------- */
 const lin=(r,g,b)=>new THREE.Color().setRGB(r,g,b,THREE.LinearSRGBColorSpace);
 const M={
-  alu:new THREE.MeshStandardMaterial({color:lin(0.80,0.81,0.82),metalness:1,roughness:0.34}),
+  alu:new THREE.MeshStandardMaterial({color:lin(0.80,0.81,0.82),metalness:1,roughness:0.4}),
   bar:new THREE.MeshStandardMaterial({color:lin(0.80,0.81,0.82),metalness:1,roughness:0.24}),
   plate:new THREE.MeshStandardMaterial({color:lin(0.92,0.92,0.915),roughness:0.5}),
   card:new THREE.MeshPhysicalMaterial({color:lin(0.92,0.92,0.915),roughness:0.32,clearcoat:0.25,clearcoatRoughness:0.3}),
@@ -196,6 +197,7 @@ const P={};let ready=false;
 const PN=new THREE.Vector3(0,0.45,0.893).normalize(),PU=new THREE.Vector3(0,0.893,-0.45).normalize();
 // The button sits on the top-right corner and travels diagonally toward the middle of the panel.
 const PRESS=new THREE.Vector3(-1,0,0).addScaledVector(PU,-1).normalize().multiplyScalar(0.0014);
+const CABLE_R=0.00129;
 const Z_IN=0.0086,Z_OUT=0.075,Z_PULLED=0.0548;   // card centre along the slot, metres
 const FLAT=-Math.acos(PN.y);                      // turns the hanging card flat on the desk
 new GLTFLoader().load('./notch_device.glb',g=>{
@@ -208,6 +210,10 @@ new GLTFLoader().load('./notch_device.glb',g=>{
   h.geometry=h.geometry.clone();h.geometry.translate(-c.x,-c.y,-c.z);h.position.copy(c);
   h.userData.hang=c.clone();h.userData.y=0.0026;
   P.button.userData.p0=P.button.position.clone();
+  // The modelled cable stops where the laptop used to be. Carry it on along the desk and out of frame.
+  {const a=new THREE.Vector3(0.0785,0.0062,-0.0983),t=new THREE.Vector3(0.953,0.14,0.268),r=0.00125;
+   const pts=[a.clone().addScaledVector(t,-0.004),a,new THREE.Vector3(0.105,0.0048,-0.092),new THREE.Vector3(0.15,r,-0.088),new THREE.Vector3(0.26,r,-0.10),new THREE.Vector3(0.5,r,-0.16),new THREE.Vector3(1.4,r,-0.42)];
+   const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),160,CABLE_R,10),M.cable);m.castShadow=true;m.receiveShadow=true;scene.add(m);}
   ready=true;setScene();refresh();
 },undefined,e=>console.error(e));
 
@@ -219,6 +225,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const press=k=>{if(P.button)P.button.position.copy(P.button.userData.p0).addScaledVector(PRESS,k);};
 let pressed=0;
 const pressTo=(to,ms)=>{const a=pressed;return tween(ms,k=>{pressed=a+(to-a)*k;press(pressed);});};
+const camTo=(p,t,ms)=>{const p0=cam.position.clone(),t0=ctl.target.clone();return tween(ms,k=>{cam.position.lerpVectors(p0,p,k);ctl.target.lerpVectors(t0,t,k);});};
+const HOLE_CAM=[new THREE.Vector3(-0.12,0.2,0.27),new THREE.Vector3(0.004,0.012,0.03)];
 function setScene(){if(!ready)return;P.card.visible=false;P.card.position.z=Z_IN;P.cardhung.visible=false;pressed=0;press(0);}
 function led(on,text){$('led').classList.toggle('on',on);$('led').querySelector('span').textContent=text;}
 
@@ -230,8 +238,8 @@ const DATA={
   {id:'s3',title:'Let\'s think this through',parent:'s1',ex:[['Piling up isn\'t a bad thing. Drop compression, let\'s find a different pain point.','Then how about the moment a context is used up, and how you end it?'],['Slot a card in like a card reader. To end, hold the button down and it punches a hole in the card.','Press and hold to end. I\'ll set the compression idea aside.']],decision:'Hold to punch a hole and end',kills:'s2'}]},
  pf:{name:'Portfolio',sessions:[
   {id:'p1',title:'First page',parent:null,ex:[['I can\'t decide what goes on the first page of my portfolio.','Open with the one project you\'re most sure of, shown large. Which ones are you choosing between?']],decision:'Open with one project'}]}};
-let G;
-function fresh(){G={slot:null,view:null,ended:null,ejected:false,hung:false,busy:false,log:[],
+let G,sorted=false;
+function fresh(){sorted=false;{const w=document.getElementById('gwait');w&&w.remove();}G={slot:null,view:null,ended:null,ejected:false,hung:false,busy:false,log:[],
   st:{tui:'idle',pf:'idle'},cur:{tui:null,pf:null},ss:{}};for(const p in DATA)for(const x of DATA[p].sessions)G.ss[x.id]={step:0,started:false,dead:false,done:false};}
 fresh();
 const sess=id=>{for(const p in DATA)for(const x of DATA[p].sessions)if(x.id===id)return x;};
@@ -245,20 +253,23 @@ function drawNav(){
   $('projs').innerHTML='<h4>Projects</h4>'+Object.keys(DATA).map(p=>{const w=G.hung&&G.ended===p?'Looking back':STW[G.st[p]];return `<div class="pj${G.view===p?' cur':''}"><span>${DATA[p].name}</span><em class="${G.st[p]}">${w}</em></div>`;}).join('');
   const p=G.view;if(!p){$('sess').innerHTML='';return;}
   const list=DATA[p].sessions.filter(x=>G.ss[x.id].started);
-  $('sess').innerHTML='<h4>Chats</h4>'+(list.length?list.map(x=>`<div class="ss${G.cur[p]===x.id?' cur':''}${G.ss[x.id].dead?' dead':''}${x.parent?' k1':''}">${x.title}${x.parent?`<small>from ${sess(x.parent).title}</small>`:''}</div>`).join(''):'<div class="ss" style="color:var(--mute)">None yet</div>');
+  $('sess').innerHTML='<h4>Chats</h4>'+(list.length?list.map(x=>`<div class="ss${G.cur[p]===x.id?' cur':''}">${x.title}</div>`).join(''):'<div class="ss" style="color:var(--mute)">None yet</div>');
 }
 function drawChat(typing){
   const p=G.view,id=G.cur[p];
   if(!id){body.innerHTML=`<div class="empty">${DATA[p].name} folder</div>`;return;}
   const x=sess(id),s=G.ss[id];let h='';
-  if(x.parent)h+=`<p class="fork">Branched from "${sess(x.parent).decision}" in ${sess(x.parent).title}</p>`;
   if(p==='pf')h+='<p class="note2">Nothing from the TUI assignment comes into this folder</p>';
   for(let i=0;i<s.step;i++)h+=`<p class="msg me">${x.ex[i][0]}</p><p class="msg ai">${x.ex[i][1]}</p>`;
   if(typing)h+=`<p class="msg me">${x.ex[s.step][0]}</p><p class="msg ai"><span class="typing"><b></b><b></b><b></b></span></p>`;
-  if(s.done)h+=`<p class="dec">Decision: ${x.decision}</p>`;
   body.innerHTML=h;body.scrollTop=body.scrollHeight;
 }
 let ro=null;
+// Nothing is judged while the work is going on. Only when the card hangs on the bar are all the chats read at once and laid out.
+async function sortThenMap(p){sorted=true;const n=DATA[p].sessions.filter(x=>G.ss[x.id].started).length;
+  $('mname').textContent=DATA[p].name;$('msum').textContent='';ro&&ro.disconnect();
+  $('gsv').innerHTML='';$('gsv').insertAdjacentHTML('beforebegin',`<p id="gwait">Reading ${n} chat${n>1?'s':''} from this project…</p>`);
+  await wait(1600);const w=$('gwait');w&&w.remove();if(G.hung&&G.ended===p)drawMap(p);}
 function drawMap(p){
   const evs=G.log.filter(e=>e.p===p),dead=id=>!!(id&&G.ss[id].dead);
   const root={label:DATA[p].name,sub:'Card inserted',kind:'root',kids:[]},by={};
@@ -275,7 +286,8 @@ function drawMap(p){
   const maxD=Math.max(...all.map(n=>n.d)),minR=Math.min(...all.map(n=>n.row));
   const kept=all.filter(n=>n.dec&&!dead(n.id)).length,total=all.filter(n=>n.id).length;
   $('mname').textContent=DATA[p].name;
-  $('msum').textContent=`${kept} of ${total} chats made it to the end. Every kept decision was yours.`;
+  const drop=all.filter(n=>n.id&&dead(n.id)).length;
+  $('msum').textContent=`${total} chat${total>1?'s':''} read. ${kept} decision${kept===1?'':'s'} kept, ${drop} dropped.`;
   const sv=$('gsv');
   const wrap=(t,w,fs)=>{const n=Math.max(6,Math.floor(w/(fs*0.5))),o=[];let c='';for(const k of t.split(' ')){if(c&&(c+' '+k).length>n){o.push(c);c=k;}else c=c?c+' '+k:k;}if(c)o.push(c);return o;};
   const draw=()=>{
@@ -285,16 +297,16 @@ function drawMap(p){
     const walk=n=>{for(const k of n.kids){const x1=X(n),y1=Y(n),x2=X(k),y2=Y(k),dk=dead(k.id);
         // straight segments only: along the main line, then a right-angle step up to a dropped branch
         e+=y1===y2?`<path d="M${x1} ${y1}H${x2}" stroke="#B0FF38" stroke-width="5" stroke-linecap="round" fill="none"/>`
-          :`<path d="M${x1+cw*0.45} ${y1}V${y2}H${x2}" stroke="${dk?'#b5b5b0':'#B0FF38'}" stroke-width="1.5" fill="none"/>`;
+          :`<path d="M${x1+cw*0.45} ${y1}V${y2}H${x2}" stroke="${dk?'#9a9a95':'#B0FF38'}" stroke-width="1.5" fill="none"/>`;
         walk(k);}};
     walk(root);
     for(const n of all){const cx=X(n),cy=Y(n),dn=dead(n.id),on=Y(n)===yMain;
       t+=n.kind==='end'?`<circle cx="${cx}" cy="${cy}" r="8" fill="#B0FF38"/>`
-        :`<circle cx="${cx}" cy="${cy}" r="${on?5:3.5}" fill="${dn?'#fff':'#B0FF38'}" stroke="${dn?'#b5b5b0':'#B0FF38'}" stroke-width="1.5"/>`;
-      const ty=on?cy+24:cy+4,tx=on?cx-5:cx+10,col=dn?'#8d8d89':'#333';
+        :`<circle cx="${cx}" cy="${cy}" r="${on?5:3.5}" fill="${dn?'#fff':'#B0FF38'}" stroke="${dn?'#9a9a95':'#B0FF38'}" stroke-width="1.5"/>`;
+      const ty=on?cy+24:cy+4,tx=on?cx-5:cx+10,col=dn?'#6b6b67':'#333';
       const A=wrap(n.label,cw-14,12),sub=n.dec||n.sub,Bs=sub?wrap((dn?'Dropped: ':'')+sub,cw-14,10.5):[];
       t+=`<text y="${ty}" font-size="12" font-weight="${n.kind==='end'?500:400}" fill="${col}">${A.map((l,i)=>`<tspan x="${tx}" dy="${i?15:0}">${l}</tspan>`).join('')}</text>`;
-      t+=`<text y="${ty+A.length*15+1}" font-size="10.5" fill="#8d8d89">${Bs.map((l,i)=>`<tspan x="${tx}" dy="${i?13:0}">${l}</tspan>`).join('')}</text>`;}
+      t+=`<text y="${ty+A.length*15+1}" font-size="10.5" fill="#6b6b67">${Bs.map((l,i)=>`<tspan x="${tx}" dy="${i?13:0}">${l}</tspan>`).join('')}</text>`;}
     sv.innerHTML=e+t;};
   draw();ro&&ro.disconnect();ro=new ResizeObserver(draw);ro.observe(sv);
 }
@@ -303,7 +315,7 @@ function render(typing){drawNav();
   if(!G.view){bar('','','','Insert a card and that project\'s folder opens');body.innerHTML='<div class="empty">Slide a card into the slot</div>';return;}
   const p=G.view,st=G.st[p];
   if(st==='closed'){bar(DATA[p].name,map?'Looking back':'Ended','',map?'':'Ended with a long press. This project is marked finished in AI\'s memory');
-    body.innerHTML='<div class="empty">This project has ended<br>Hang the punched card on the bar to look back</div>';if(map)drawMap(p);return;}
+    body.innerHTML='<div class="empty">This project has ended<br>Hang the punched card on the bar to look back</div>';if(map&&!sorted)sortThenMap(p);return;}
   bar(DATA[p].name,STW[st],st==='open'?'open':'',st==='open'?(G.cur[p]?sess(G.cur[p]).title:'New folder'):'The card came out clean. The folder stays as it was');
   drawChat(typing);
 }
@@ -340,12 +352,13 @@ async function longPress(){
   const o=P.card;await tween(260,k=>{o.position.y=0.00217-0.0005*Math.sin(k*Math.PI);});
   o.visible=false;const h=P.cardhung;h.rotation.set(FLAT,0,0);h.position.set(0,h.userData.y,Z_IN);h.visible=true;
   pressTo(0,220);led(false,'No card');render();
-  await tween(1000,k=>{h.position.z=Z_IN+(Z_PULLED-Z_IN)*k;});
+  camTo(HOLE_CAM[0],HOLE_CAM[1],1100);
+  await tween(1100,k=>{h.position.z=Z_IN+(Z_PULLED-Z_IN)*k;});
   G.ejected=true;G.busy=false;refresh();
 }
 async function hang(){
   G.busy=true;refresh();
-  const h=P.cardhung,a=h.position.clone(),b=h.userData.hang;
+  const h=P.cardhung,a=h.position.clone(),b=h.userData.hang;camTo(cam0,tgt0,1700);
   await tween(1700,k=>{h.position.lerpVectors(a,b,k);h.position.addScaledVector(PN,Math.sin(k*Math.PI)*0.035);h.rotation.x=FLAT*(1-k);});
   G.hung=true;G.view=G.ended;led(true,DATA[G.ended].name+', looking back');G.busy=false;render();refresh();
 }
@@ -355,7 +368,7 @@ const B=['bTui','bPf','bShort','bLong','bHang','bFlow','bReset'].reduce((a,k)=>(
 let auto=false;
 function can(){const p=G.slot,c=p&&G.cur[p],s=c&&G.ss[c],free=!G.busy&&ready;
   return{bTui:!p&&!G.ejected&&G.st.tui!=='closed'&&free,bPf:!p&&!G.ejected&&G.st.pf!=='closed'&&free,
-    bShort:!!p&&free,bLong:!!p&&free&&G.log.some(e=>e.p===p&&e.t==='dec')&&!G.ended,
+    bShort:!!p&&free,bLong:!!p&&free&&DATA[p].sessions.some(x=>G.ss[x.id].step>0)&&!G.ended,
     bHang:G.ejected&&!G.hung&&free};}
 function refresh(){const c=can();for(const k in c){const on=!auto&&c[k];if(B[k].tagName==='BUTTON')B[k].disabled=!on;else B[k].setAttribute('aria-disabled',!on);}
   B.bFlow.setAttribute('aria-disabled',auto);B.bFlow.textContent=auto?'Playing':'Play it through';}
@@ -394,13 +407,13 @@ key2(B.bFlow,async()=>{
   const until=async f=>{while(auto&&!f())await wait(100);};
   const steps=[
    ['Insert a card and that project\'s folder opens. The work on the laptop now lands in that folder.',async()=>{await insert('tui');await until(()=>G.ss.s1.done);}],
-   ['A new chat in the same project branches from the first decision.',()=>until(()=>G.ss.s2.done)],
+   ['A new chat starts in the same project. Everything stays in this folder.',()=>until(()=>G.ss.s2.done)],
    ['To switch work, press the button once. The card comes out clean and the folder waits.',()=>shortPress()],
    ['Insert the portfolio card. Nothing from the TUI assignment follows it in.',async()=>{await insert('pf');await until(()=>G.ss.p1.done);}],
    ['Back to the TUI card. Its chats are where they were.',async()=>{await shortPress();await insert('tui');}],
-   ['Another branch from the first decision. The compression idea is dropped.',()=>until(()=>G.ss.s3.done)],
+   ['The work goes on, and changes direction along the way.',()=>until(()=>G.ss.s3.done)],
    ['Press and hold to end. A hole is punched inside, and AI\'s memory records the project as finished.',held],
-   ['Hang the punched card on the bar and the laptop shows what was chosen and what was dropped.',()=>hang()]];
+   ['Hang the punched card on the bar. Only now are the chats read through, and the laptop lays out what was chosen and what was dropped.',()=>hang()]];
   for(const [t,f] of steps){if(!auto)return;cap(t);await f();await wait(800);}
   auto=false;refresh();
 });
