@@ -19,18 +19,23 @@ body{margin:0;background:var(--page);color:var(--ink);font:400 15px/1.6 Jost,sys
 h1{margin:0;font-weight:500;font-size:64px;line-height:1;letter-spacing:-.02em;color:#262625}
 h1 i{font-style:normal;color:var(--green)}
 .top p{margin:16px 0 0;font-size:16px;line-height:24px}
-.steps .cards span.play,.steps .cards span.play:not([aria-disabled=true]):hover{background:var(--green)}
-.stage{grid-column:1/-1;display:grid;grid-template-columns:subgrid;height:min(60vh,560px);min-height:440px}
+.stage{grid-column:1/-1;display:grid;grid-template-columns:subgrid;height:min(68vh,660px);min-height:480px}
 .view,.scr{grid-column:span 6}
 .view,.scr{position:relative;border-radius:20px;overflow:hidden;height:100%}
 .view{background:var(--stage)}
 .view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .view canvas.btn{cursor:pointer}
-.state{position:absolute;left:24px;top:20px;display:flex;align-items:center;gap:8px;font-size:13px;line-height:24px;color:var(--mute)}
+.state{position:absolute;left:24px;top:20px;display:flex;align-items:center;gap:8px;font-size:14px;line-height:24px;color:var(--mute)}
+.state+.state{top:44px}
 .state i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s}
 .state.on i{background:var(--green)}
 .state.on{color:var(--ink)}
-.say{position:absolute;left:24px;right:24px;top:52px;margin:0;font-size:18px;line-height:24px;max-width:24em;pointer-events:none;text-shadow:0 0 6px var(--stage),0 0 2px var(--stage)}
+.say{position:absolute;left:24px;right:24px;top:84px;margin:0;font-size:18px;line-height:24px;max-width:24em;pointer-events:none;text-shadow:0 0 6px var(--stage),0 0 2px var(--stage)}
+.run{position:absolute;left:16px;bottom:16px;display:flex;gap:4px}
+.run span{height:40px;padding:0 16px;border-radius:12px;background:var(--card);font-size:14px;line-height:40px;cursor:pointer;white-space:nowrap}
+.run span:hover{background:#fff}
+.run span.play,.run span.play:hover{background:var(--green)}
+.run span[aria-disabled=true]{opacity:.6;cursor:default}
 .zoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:4px}
 .zoom button{width:40px;height:40px;min-height:0;padding:0;border-radius:12px;border:0;background:var(--card);font-size:20px;line-height:1}
 .zoom button:hover{background:#fff}
@@ -81,32 +86,10 @@ h1 i{font-style:normal;color:var(--green)}
 .graph svg{width:100%;height:100%;display:block}
 .pop footer{display:flex;justify-content:space-between;gap:12px;padding:10px 18px 12px;font-size:12px}
 .pop footer span{color:var(--mute);font-size:11px;white-space:nowrap}
-.steps{margin-top:16px}
-.steps{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:8px}
-.steps>*{grid-column:span 2}
-.steps>*,.steps>button{font:400 15px/24px Jost,sans-serif;padding:16px;gap:4px;border-radius:16px;min-height:96px}
-.steps small{line-height:16px;display:block}
 button{font:400 14px Jost,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:48px;padding:8px 14px;cursor:pointer;transition:border-color .2s,background .2s}
 button:hover:not(:disabled){border-color:var(--mute)}
 button:disabled{color:var(--mute);opacity:.5;cursor:default}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.steps button{text-align:left;display:flex;flex-direction:column;justify-content:flex-start;gap:4px;padding:16px;border-radius:16px;position:relative;overflow:hidden}
-.steps button small{font-size:11px;letter-spacing:.06em;color:var(--mute)}
-.steps button small::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--line);margin-right:6px;vertical-align:1px}
-.steps button.done small::before{background:var(--green);box-shadow:0 0 0 1px #8fd61f}
-.steps button.now{border-color:var(--ink);opacity:1}
-.steps button.now small::before{background:var(--ink)}
-.steps button.done:disabled{opacity:.75}
-.steps button::after{content:"";position:absolute;inset:0;background:var(--green);opacity:.55;transform:scaleX(var(--hold,0));transform-origin:left;pointer-events:none}
-.steps button>*{position:relative;z-index:1}
-.steps .cards{display:flex;flex-direction:column;gap:4px;margin-top:8px}
-.steps .cards span{flex:1;border:0;border-radius:8px;padding:4px 8px;font-size:13px;line-height:24px;background:var(--soft);white-space:nowrap;outline:0;transition:background .2s}
-.steps .cards span:focus-visible{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--mute)}
-.steps .cards span[aria-disabled=true]{opacity:.45;cursor:default}
-.steps .cards span:not([aria-disabled=true]){cursor:pointer}
-.steps .cards span:not([aria-disabled=true]):hover{background:var(--line)}
-.steps div.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:400}
-.steps div.step small{font-size:11px;letter-spacing:.06em;color:var(--mute);font-weight:300}
 
 .note{grid-column:1/9;margin:24px 0 48px;color:var(--mute);font-size:12px;line-height:16px}
 @media(max-width:900px){
@@ -119,8 +102,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .scr{grid-template-columns:112px minmax(0,1fr);height:360px}
   .bar{padding:16px 16px 4px}.sub{padding:0 16px 8px}.body{padding:8px 16px 16px}
   .pop{inset:16px 12px}
-  .steps>*{grid-column:span 2}.steps>#s1,.steps>.step{grid-column:1/-1}.steps>#s1{min-height:0}.steps .cards{flex-direction:row;gap:8px}.steps .cards span{text-align:center}
-  .say{font-size:16px;line-height:20px;left:16px;right:16px;top:44px}.state{left:16px;top:14px}
+  .say{font-size:16px;line-height:20px;left:16px;right:16px;top:68px}.state{left:16px;top:12px}.state+.state{top:36px}
   .note{grid-column:1/-1}
   .legend{margin-left:0}
 }
@@ -133,9 +115,10 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 <header class="top"><h1>notch<i>.</i></h1><p>A device for closing and reflecting on AI-assisted projects by punching a hole in a card</p></header>
 <main class="stage">
   <div class="view" id="view"><canvas id="c" aria-label="3D model of the notch. device"></canvas>
-    <div class="state" id="led"><i></i><span>No card</span></div>
+    <div class="state" id="led"><i></i><span></span></div><div class="state" id="led2"><i></i><span></span></div>
     <span class="tag l" id="tagTui">TUI assignment</span><span class="tag" id="tagPf">Portfolio</span>
     <p class="say" id="say" aria-live="polite"></p>
+    <div class="run"><span id="bFlow" class="play" role="button" tabindex="0">Play it through</span><span id="bReset" role="button" tabindex="0">Start over</span></div>
     <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&minus;</button></div></div>
   <div class="scr" id="scr">
     <aside class="nav"><div id="projs"></div><div id="sess"></div></aside>
@@ -149,16 +132,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
       <footer><b id="msum" style="font-weight:400"></b><span>Take the card off to close</span></footer></div>
   </div>
 </main>
-<nav class="steps" aria-label="Device actions">
-  <button id="s1"><small>01 / 05</small><span>Insert a card</span></button>
-  <button id="s2"><small>02 / 05</small><span>Short press to eject</span></button>
-  <button id="s3"><small>03 / 05</small><span>Press and hold to end</span></button>
-  <button id="s4"><small>04 / 05</small><span>Hang the punched card</span></button>
-  <button id="s5" disabled><small>05 / 05</small><span>Hang it on the shelf</span></button>
-  <div class="step lap"><small>Or just watch</small>The whole flow
-    <div class="cards"><span id="bFlow" class="play" role="button" tabindex="0">Play it through</span><span id="bReset" role="button" tabindex="0">Start over</span></div></div>
-</nav>
-<p class="note">Everything happens on the model: tap a card, tap or hold the green button. The row of steps shows where you are and works as buttons too. The chats are a shortened version of how this project actually went. The wall shelf is still being built, so step 05 is switched off for now.</p>
+<p class="note">Tap a card to put it in. Tap the green button to take it out, or hold the button to punch it. Tap a punched card to hang it on the bar, and tap it again to take it off. The chats are a shortened version of how this project actually went. The wall shelf is still being built.</p>
 </div>
 <script type="module">
 import * as THREE from 'three';
@@ -209,7 +183,7 @@ const M={
 const pick=n=>/fluo_green/.test(n)?M.green:/aluminum_bar/.test(n)?M.bar:/aluminum/.test(n)?M.alu:/plate/.test(n)?M.plate:/card/.test(n)?M.card:M.cable;
 
 /* ---------- parts ---------- */
-const P={},K={};let ready=false;
+const P={},K={},Hm={};let ready=false;
 // The front panel leans back; its normal and in-plane "up" come from the model.
 const PN=new THREE.Vector3(0,0.45,0.893).normalize(),PU=new THREE.Vector3(0,0.893,-0.45).normalize();
 // The button sits on the top-right corner and travels diagonally toward the middle of the panel.
@@ -229,7 +203,8 @@ new GLTFLoader().load('./notch_device.glb',g=>{
   // One mesh plays the punched card: it comes out flat, then swings up onto the bar.
   const h=P.cardhung,box=new THREE.Box3().setFromObject(h),c=box.getCenter(new THREE.Vector3());
   h.geometry=h.geometry.clone();h.geometry.translate(-c.x,-c.y,-c.z);h.position.copy(c);
-  h.userData.hang=c.clone();h.userData.y=0.0026;
+  h.userData.hang=c.clone();h.userData.y=0.0026;h.rotation.order='YXZ';
+  Hm.tui=h;Hm.pf=h.clone();Hm.pf.name='N_cardhung_pf';Hm.pf.userData={hang:c.clone(),y:0.0026};g.scene.add(Hm.pf);
   P.button.userData.p0=P.button.position.clone();
   // The button is a thin L around the corner. An unseen box over the whole corner makes it easy to hit with a finger.
   {const bx=new THREE.Box3().setFromObject(P.button).expandByScalar(0.003),sz=bx.getSize(new THREE.Vector3());
@@ -252,8 +227,9 @@ const pressTo=(to,ms)=>{const a=pressed;return tween(ms,k=>{pressed=a+(to-a)*k;p
 const camTo=(p,t,ms)=>{const p0=cam.position.clone(),t0=ctl.target.clone();return tween(ms,k=>{cam.position.lerpVectors(p0,p,k);ctl.target.lerpVectors(t0,t,k);});};
 const HOLE_CAM=[new THREE.Vector3(-0.16,0.34,0.40),new THREE.Vector3(0.0,0.035,0.03)];
 const toHome=(p)=>{const m=K[p],h=HOME[p];m.position.set(h.x,Y_DESK,h.z);m.rotation.set(0,h.r,0);};
-function setScene(){if(!ready)return;for(const p in K){toHome(p);K[p].visible=p==='tui';}P.cardhung.visible=false;pressed=0;press(0);}
-function led(on,text){$('led').classList.toggle('on',on);$('led').querySelector('span').textContent=text;}
+function setScene(){if(!ready)return;for(const p in K){toHome(p);K[p].visible=true;Hm[p].visible=false;}pressed=0;press(0);}
+function led(){const a=G.slot,b=G.bar;$('led').classList.toggle('on',!!a);$('led').querySelector('span').textContent=a?'In the slot: '+DATA[a].name:'Slot empty';
+  $('led2').classList.toggle('on',!!b);$('led2').querySelector('span').textContent=b?'On the bar: '+DATA[b].name:'Bar empty';}
 
 /* ---------- projects and chats ---------- */
 const DATA={
@@ -264,7 +240,7 @@ const DATA={
  pf:{name:'Portfolio',sessions:[
   {id:'p1',title:'First page',parent:null,ex:[['I can\'t decide what goes on the first page of my portfolio.','Open with the one project you\'re most sure of, shown large. Which ones are you choosing between?']],decision:'Open with one project'}]}};
 let G,sorted=false;
-function fresh(){sorted=false;{const w=document.getElementById('gwait');w&&w.remove();}G={slot:null,view:null,ended:null,ejected:false,hung:false,busy:false,log:[],card:{tui:'desk',pf:'away'},did:{},
+function fresh(){sorted=false;{const w=document.getElementById('gwait');w&&w.remove();}G={slot:null,mouth:null,bar:null,view:null,busy:false,log:[],card:{tui:'desk',pf:'desk'},
   st:{tui:'idle',pf:'idle'},cur:{tui:null,pf:null},ss:{}};for(const p in DATA)for(const x of DATA[p].sessions)G.ss[x.id]={step:0,started:false,dead:false,done:false};}
 fresh();
 const sess=id=>{for(const p in DATA)for(const x of DATA[p].sessions)if(x.id===id)return x;};
@@ -275,7 +251,7 @@ const STW={idle:'',open:'Open',paused:'Paused',closed:'Ended'};
 const body=$('body');
 function bar(name,pill,cls,st){$('pname').textContent=name||'';const p=$('pill');p.textContent=pill||'';p.className='pill '+(cls||'');p.hidden=!pill;$('st').textContent=st||'';}
 function drawNav(){
-  $('projs').innerHTML='<h4>Projects</h4>'+Object.keys(DATA).map(p=>{const w=G.hung&&G.ended===p?'Looking back':STW[G.st[p]];return `<div class="pj${G.view===p?' cur':''}"><span>${DATA[p].name}</span><em class="${G.st[p]}">${w}</em></div>`;}).join('');
+  $('projs').innerHTML='<h4>Projects</h4>'+Object.keys(DATA).map(p=>{const w=G.bar===p?'Looking back':STW[G.st[p]];return `<div class="pj${G.view===p?' cur':''}"><span>${DATA[p].name}</span><em class="${G.st[p]}">${w}</em></div>`;}).join('');
   const p=G.view;if(!p){$('sess').innerHTML='';return;}
   const list=DATA[p].sessions.filter(x=>G.ss[x.id].started);
   $('sess').innerHTML='<h4>Chats</h4>'+(list.length?list.map(x=>`<div class="ss${G.cur[p]===x.id?' cur':''}">${x.title}</div>`).join(''):'<div class="ss" style="color:var(--mute)">None yet</div>');
@@ -291,10 +267,10 @@ function drawChat(typing){
 }
 let ro=null;
 // Nothing is judged while the work is going on. Only when the card hangs on the bar are all the chats read at once and laid out.
-async function sortThenMap(p){sorted=true;const n=DATA[p].sessions.filter(x=>G.ss[x.id].started).length;
+async function sortThenMap(p){sorted=p;const n=DATA[p].sessions.filter(x=>G.ss[x.id].started).length;
   $('mname').textContent=DATA[p].name;$('msum').textContent='';ro&&ro.disconnect();
   $('gsv').innerHTML='';$('gsv').insertAdjacentHTML('beforebegin',`<p id="gwait">Reading ${n} chat${n>1?'s':''} from this project…</p>`);
-  await wait(1600);const w=$('gwait');w&&w.remove();if(G.hung&&G.ended===p)drawMap(p);refresh();}
+  await wait(1600);const w=$('gwait');w&&w.remove();if(G.bar===p)drawMap(p);refresh();}
 function drawMap(p){
   const evs=G.log.filter(e=>e.p===p),dead=id=>!!(id&&G.ss[id].dead);
   const root={label:DATA[p].name,sub:'Card inserted',kind:'root',kids:[]},by={};
@@ -336,24 +312,31 @@ function drawMap(p){
   draw();ro&&ro.disconnect();ro=new ResizeObserver(draw);ro.observe(sv);
 }
 function render(typing){drawNav();
-  const map=!!(G.hung&&G.ended);$('scr').classList.toggle('map',map);
+  const map=!!G.bar;$('scr').classList.toggle('map',map);if(map&&sorted!==G.bar)sortThenMap(G.bar);
   if(!G.view){bar('','','','Insert a card and that project\'s folder opens');body.innerHTML='<div class="empty">Slide a card into the slot</div>';return;}
   const p=G.view,st=G.st[p];
-  if(st==='closed'){bar(DATA[p].name,map?'Looking back':'Ended','',map?'':'Ended with a long press. This project is marked finished in AI\'s memory');
-    body.innerHTML='<div class="empty">This project has ended<br>Hang the punched card on the bar to look back</div>';if(map&&!sorted)sortThenMap(p);return;}
+  if(st==='closed'){bar(DATA[p].name,G.bar===p?'Looking back':'Ended','','Ended with a long press. This project is marked finished in AI\'s memory');
+    body.innerHTML='<div class="empty">This project has ended<br>Hang the punched card on the bar to look back</div>';return;}
   bar(DATA[p].name,STW[st],st==='open'?'open':'',st==='open'?(G.cur[p]?sess(G.cur[p]).title:'New folder'):'The card came out clean. The folder stays as it was');
   drawChat(typing);
 }
 
 /* ---------- actions ---------- */
+const arc=(o,a,b,k,lift)=>{o.position.lerpVectors(a,b,k);o.position.y+=Math.sin(k*Math.PI)*lift;};
+// a punched card lying flat somewhere → its place on the desk
+async function toDesk(p){const m=Hm[p],h=HOME[p],a=m.position.clone(),b=new THREE.Vector3(h.x,m.userData.y-Y_SLOT+Y_DESK+0.0004,h.z),rx=m.rotation.x,ry=m.rotation.y;
+  await tween(700,k=>{arc(m,a,b,k,0.014);m.rotation.x=rx+(FLAT-rx)*k;m.rotation.y=ry+(h.r-ry)*k;});G.card[p]='pdesk';}
 async function insert(p){
-  G.slot=p;G.card[p]='in';G.did.s1=true;G.busy=true;refresh();
+  if(G.busy||G.card[p]!=='desk')return;G.busy=true;
+  if(G.slot)await eject();                       // one slot: the card that is in comes out first
+  if(G.mouth){const q=G.mouth;G.mouth=null;camTo(cam0,tgt0,700);await toDesk(q);}
+  G.slot=p;G.card[p]='in';led();
   const o=K[p],a=o.position.clone(),r0=o.rotation.y,b=new THREE.Vector3(0,Y_SLOT,Z_OUT);
   // lift off the desk, line up with the slot, slide in, settle back a millimetre like a card reader
-  await tween(650,k=>{o.position.lerpVectors(a,b,k);o.position.y+=Math.sin(k*Math.PI)*0.012;o.rotation.y=r0*(1-k);});
+  await tween(650,k=>{arc(o,a,b,k,0.012);o.rotation.y=r0*(1-k);});
   await tween(700,k=>{o.position.z=Z_OUT+(Z_IN-0.001-Z_OUT)*k;});
   await tween(160,k=>{o.position.z=Z_IN-0.001+0.001*k;});
-  G.view=p;G.st[p]='open';led(true,DATA[p].name+', open');G.busy=false;render();refresh();work(p);
+  G.view=p;G.st[p]='open';G.busy=false;render();refresh();work(p);
 }
 // While a card is in, the chat on the laptop moves on by itself. Pull the card and it stops where it was.
 let run=0;
@@ -366,126 +349,106 @@ async function work(p){const my=++run,live=()=>my===run&&G.slot===p;
     s.step++;if(s.step>=x.ex.length){s.done=true;G.log.push({p,id,t:'dec'});if(x.kills)G.ss[x.kills].dead=true;}
     render();refresh();await wait(1300);}
 }
-async function shortPress(tap=true){
-  const p=G.slot;run++;G.st[p]='paused';G.slot=null;G.did.s2=true;G.busy=true;refresh();
-  if(tap){await pressTo(1,110);}await pressTo(0,180);
-  const o=K[p],h=HOME[p];render();led(false,'No card');
+// the card slides out and goes back to its place on the desk (the caller holds the busy flag)
+async function eject(){
+  const p=G.slot;run++;G.st[p]='paused';G.slot=null;led();render();
+  const o=K[p],h=HOME[p];
   await tween(600,k=>{o.position.z=Z_IN+(Z_OUT-Z_IN)*k;});
   const a=o.position.clone(),b=new THREE.Vector3(h.x,Y_DESK,h.z);
-  await tween(650,k=>{o.position.lerpVectors(a,b,k);o.position.y+=Math.sin(k*Math.PI)*0.012;o.rotation.y=h.r*k;});
+  await tween(650,k=>{arc(o,a,b,k,0.012);o.rotation.y=h.r*k;});
   G.card[p]='desk';
-  // the first time a card comes out, a second project's card turns up beside it
-  if(G.card.pf==='away'){G.card.pf='desk';const m=K.pf;toHome('pf');m.visible=true;const y0=0.03;await tween(450,k=>{m.position.y=y0+(Y_DESK-y0)*k;});}
-  G.busy=false;refresh();
+}
+async function shortPress(tap=true){
+  if(G.busy||!G.slot)return;G.busy=true;refresh();
+  if(tap){await pressTo(1,110);}await pressTo(0,180);
+  await eject();G.busy=false;refresh();
 }
 async function longPress(){
-  const p=G.slot;run++;G.ended=p;G.st[p]='closed';G.slot=null;G.card[p]='gone';G.did.s3=true;G.busy=true;refresh();
+  if(G.busy||!G.slot)return;const p=G.slot;run++;G.st[p]='closed';G.slot=null;G.card[p]='out';G.mouth=p;G.busy=true;led();refresh();
   // the punch works inside the body: the card dips once, then comes out with the hole on its far end
   const o=K[p];await tween(260,k=>{o.position.y=Y_SLOT-0.0005*Math.sin(k*Math.PI);});
-  o.visible=false;const h=P.cardhung;h.rotation.set(FLAT,0,0);h.position.set(0,h.userData.y,Z_IN);h.visible=true;
-  pressTo(0,220);led(false,'No card');render();
+  o.visible=false;const h=Hm[p];h.rotation.set(FLAT,0,0);h.position.set(0,h.userData.y,Z_IN);h.visible=true;
+  pressTo(0,220);render();
   camTo(HOLE_CAM[0],HOLE_CAM[1],1100);
   await tween(1100,k=>{h.position.z=Z_IN+(Z_PULLED-Z_IN)*k;});
-  G.ejected=true;G.busy=false;refresh();
+  G.busy=false;refresh();
 }
-async function hang(){
-  G.did.s4=true;G.busy=true;refresh();
-  const h=P.cardhung,a=h.position.clone(),b=h.userData.hang;camTo(cam0,tgt0,1700);
-  await tween(1700,k=>{h.position.lerpVectors(a,b,k);h.position.addScaledVector(PN,Math.sin(k*Math.PI)*0.035);h.rotation.x=FLAT*(1-k);});
-  G.hung=true;G.view=G.ended;led(true,DATA[G.ended].name+', looking back');G.busy=false;render();refresh();
+async function unhang(p){const m=Hm[p];G.bar=null;sorted=false;led();render();
+  const h=HOME[p],a=m.position.clone(),b=new THREE.Vector3(h.x,m.userData.y-Y_SLOT+Y_DESK+0.0004,h.z);
+  await tween(1200,k=>{m.position.lerpVectors(a,b,k);m.position.addScaledVector(PN,Math.sin(k*Math.PI)*0.03);m.rotation.x=FLAT*k;m.rotation.y=h.r*k;});G.card[p]='pdesk';}
+// a punched card: on the desk or at the slot → onto the bar; on the bar → back to the desk
+async function hang(p){
+  if(G.busy)return;const st=G.card[p];if(st!=='out'&&st!=='pdesk'&&st!=='hung')return;G.busy=true;refresh();
+  if(st==='hung'){await unhang(p);G.busy=false;refresh();return;}
+  if(G.bar)await unhang(G.bar);                  // one bar: the card that hangs there comes off first
+  if(G.mouth===p){G.mouth=null;camTo(cam0,tgt0,1500);}
+  const h=Hm[p],a=h.position.clone(),b=h.userData.hang,rx=h.rotation.x,ry=h.rotation.y;
+  await tween(1500,k=>{h.position.lerpVectors(a,b,k);h.position.addScaledVector(PN,Math.sin(k*Math.PI)*0.035);h.rotation.x=rx*(1-k);h.rotation.y=ry*(1-k);});
+  G.card[p]='hung';G.bar=p;led();G.busy=false;render();refresh();
 }
 
-/* ---------- controls: the model first, the row of steps as a second way in ---------- */
-const S={s1:$('s1'),s2:$('s2'),s3:$('s3'),s4:$('s4')},bFlow=$('bFlow'),bReset=$('bReset');
-let auto=false,flowCap='',holding=false;
-const started=p=>DATA[p].sessions.some(x=>G.ss[x.id].step>0);
-function can(){const p=G.slot,free=!G.busy&&ready,lying=G.ejected&&!G.hung;
-  const ins=q=>!p&&!lying&&G.card[q]==='desk'&&free;
-  return{tui:ins('tui'),pf:ins('pf'),s1:ins('tui')||ins('pf'),s2:!!p&&free,s3:!!p&&free&&started(p)&&!G.ended,s4:lying&&free};}
-// one line that says what to do now
-function say(){const c=can(),p=G.slot;
-  if(auto)return flowCap;
-  if(!ready)return '';
-  if(holding&&c.s3)return 'Keep holding.';
-  if(G.hung)return sorted&&!document.getElementById('gwait')?'Chosen and dropped, on one page. The card stays on the bar while you look back.':'Only now are the chats read through.';
-  if(G.ejected)return 'The card came out with a hole in it. Tap the card to hang it on the bar.';
-  if(p)return c.s3?'Tap the green button to take the card out. Hold it down to end the project.':'The folder is open. Work with AI now lands in it.';
-  if(G.busy)return '';
-  if(G.did.s2)return G.ended?'Put the other card in to go on with that project.':'The card came out clean and its folder waits. Tap either card to put it in.';
-  return 'Tap the card to slide it into the slot.';}
-function refresh(){const c=can();
-  for(const k in S){const el=S[k],on=!auto&&c[k];el.disabled=!on;el.classList.toggle('now',on);el.classList.toggle('done',!!G.did[k]&&!on);}
-  bFlow.setAttribute('aria-disabled',auto);bFlow.textContent=auto?'Playing':'Play it through';
-  $('say').textContent=say();}
-const ok=k=>!auto&&can()[k];
-S.s1.onclick=()=>{if(ok('tui'))insert('tui');else if(ok('pf'))insert('pf');};
-S.s2.onclick=()=>{if(ok('s2'))shortPress();};
-S.s4.onclick=()=>{if(ok('s4'))hang();};
+/* ---------- controls: no fixed order, every part does its one thing when touched ---------- */
+const bFlow=$('bFlow'),bReset=$('bReset');
+let auto=false,flowCap='';
+function refresh(){bFlow.setAttribute('aria-disabled',auto);bFlow.textContent=auto?'Playing':'Play it through';$('say').textContent=auto?flowCap:'';led();}
 // The green button: let go early and the card just comes out, keep holding and the project ends.
 const HOLD=1200,TAP=350;let hold=null;
-function holdStart(src){if(hold||auto||!can().s2)return false;
-  const canEnd=can().s3;hold={t0:performance.now(),src,canEnd};
+function holdStart(){if(hold||auto||G.busy||!G.slot)return false;
+  hold={t0:performance.now()};
   const tick=()=>{if(!hold)return;const dt=performance.now()-hold.t0,k=Math.min(1,dt/HOLD);
     pressed=Math.min(1,dt/110);press(pressed);
-    if(canEnd&&dt>TAP){S.s3.style.setProperty('--hold',k);if(!holding){holding=true;$('say').textContent=say();}}
-    if(canEnd&&k>=1){hold=null;holding=false;S.s3.style.setProperty('--hold',0);longPress();return;}
+    $('say').textContent=dt>TAP?'Keep holding to end this project.':'';
+    if(k>=1){hold=null;$('say').textContent='';longPress();return;}
     hold.raf=requestAnimationFrame(tick);};
   hold.raf=requestAnimationFrame(tick);return true;}
-function holdEnd(){if(!hold)return;const dt=performance.now()-hold.t0,src=hold.src;cancelAnimationFrame(hold.raf);hold=null;holding=false;S.s3.style.setProperty('--hold',0);
-  if(src==='model'&&dt<TAP)shortPress(false);else{pressTo(0,180);refresh();}}
-S.s3.addEventListener('pointerdown',()=>{if(!S.s3.disabled)holdStart('long');});
-['pointerup','pointerleave','pointercancel'].forEach(ev=>S.s3.addEventListener(ev,holdEnd));
-S.s3.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!S.s3.disabled&&!e.repeat){e.preventDefault();holdStart('long');}});
-S.s3.addEventListener('keyup',holdEnd);
-// the same things, done on the model
+function holdEnd(){if(!hold)return;const dt=performance.now()-hold.t0;cancelAnimationFrame(hold.raf);hold=null;$('say').textContent='';
+  if(dt<TAP)shortPress(false);else pressTo(0,180);}
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
-function hit(e){if(!ready)return null;const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
-  const list=[P.pad,P.button,P.plate,P.body,K.tui,K.pf,P.cardhung].filter(o=>o.visible),h=ray.intersectObjects(list,false)[0];if(!h)return null;
-  const o=h.object,c=can();
-  if(o===P.button||o===P.pad)return c.s2?'button':null;
-  if(o===K.tui)return c.tui?'tui':null;
-  if(o===K.pf)return c.pf?'pf':null;
-  if(o===P.cardhung)return c.s4?'hang':null;
+function hit(e){if(!ready||G.busy)return null;const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+  const list=[P.pad,P.button,P.plate,P.body,K.tui,K.pf,Hm.tui,Hm.pf].filter(o=>o.visible),h=ray.intersectObjects(list,false)[0];if(!h)return null;
+  const o=h.object;
+  if(o===P.button||o===P.pad)return G.slot?['button']:null;
+  for(const p in K){if(o===K[p])return G.card[p]==='desk'?['insert',p]:null;if(o===Hm[p])return ['hang',p];}
   return null;}
 let down=null;
 canvas.addEventListener('pointermove',e=>{if(!down)canvas.classList.toggle('btn',!auto&&!!hit(e));});
 canvas.addEventListener('pointerdown',e=>{if(auto)return;const h=hit(e);
-  if(h==='button'){if(holdStart('model')){ctl.enabled=false;canvas.setPointerCapture(e.pointerId);}return;}
+  if(h&&h[0]==='button'){if(holdStart()){ctl.enabled=false;canvas.setPointerCapture(e.pointerId);}return;}
   down=h?{h,x:e.clientX,y:e.clientY,t:performance.now()}:null;},true);
 ['pointerup','pointercancel'].forEach(ev=>canvas.addEventListener(ev,e=>{
-  if(hold&&hold.src==='model')holdEnd();ctl.enabled=true;
-  if(down&&ev==='pointerup'&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<8&&performance.now()-down.t<600){const h=down.h;
-    if((h==='tui'||h==='pf')&&ok(h))insert(h);else if(h==='hang'&&ok('s4'))hang();}
+  if(hold)holdEnd();ctl.enabled=true;
+  if(down&&ev==='pointerup'&&!auto&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<8&&performance.now()-down.t<600){const [k,p]=down.h;
+    if(k==='insert')insert(p);else if(k==='hang')hang(p);}
   down=null;}));
-function reset(){run++;resetView();fresh();setScene();led(false,'No card');flowCap='';render();refresh();}
+function reset(){run++;resetView();fresh();setScene();flowCap='';render();refresh();}
 const key2=(el,f)=>{el.onclick=f;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}};};
 key2(bReset,()=>{auto=false;anims.length=0;reset();});
 key2(bFlow,async()=>{
   if(auto)return;reset();auto=true;refresh();const cap=t=>{flowCap=t;$('say').textContent=t;};
-  const held=async()=>{await pressTo(1,110);await tween(HOLD,k=>S.s3.style.setProperty('--hold',k));S.s3.style.setProperty('--hold',0);await longPress();};
+  const held=async()=>{await pressTo(1,110);await wait(HOLD);await longPress();};
   const until=async f=>{while(auto&&!f())await wait(100);};
   const steps=[
    ['Insert a card and that project\'s folder opens. Work with AI now lands in it.',async()=>{await insert('tui');await until(()=>G.ss.s1.done);}],
    ['A new chat starts in the same project. Everything stays in this folder.',()=>until(()=>G.ss.s2.done)],
    ['To switch work, press the button once. The card comes out clean and the folder waits.',()=>shortPress()],
    ['Insert the portfolio card. Nothing from the TUI assignment follows it in.',async()=>{await insert('pf');await until(()=>G.ss.p1.done);}],
-   ['Back to the TUI card. Its chats are where they were.',async()=>{await shortPress();await insert('tui');}],
+   ['Back to the TUI card. Its chats are where they were.',()=>insert('tui')],
    ['The work goes on, and changes direction along the way.',()=>until(()=>G.ss.s3.done)],
    ['Press and hold to end. A hole is punched inside, and AI\'s memory records the project as finished.',held],
-   ['Hang the punched card on the bar. Only now are the chats read through, and the laptop lays out what was chosen and what was dropped.',async()=>{await hang();await wait(2600);}]];
+   ['Hang the punched card on the bar. Only now are the chats read through, and the laptop lays out what was chosen and what was dropped.',async()=>{await hang('tui');await wait(3200);}]];
   for(const [t,f] of steps){if(!auto)return;cap(t);await f();await wait(800);}
-  auto=false;refresh();
+  auto=false;flowCap='';refresh();
 });
 reset();
 
 /* ---------- loop ---------- */
 const v3=new THREE.Vector3();
 function tags(){if(!ready)return;const W=view.clientWidth,H=view.clientHeight,px=(sx)=>{v3.project(cam);return [(v3.x+1)/2*W,(1-v3.y)/2*H];};
-  for(const [p,id] of [['tui','tagTui'],['pf','tagPf']]){const el=$(id),m=K[p],on=m.visible&&G.card[p]==='desk'&&!G.busy;
+  for(const [p,id] of [['tui','tagTui'],['pf','tagPf']]){const st=G.card[p],el=$(id),m=st==='pdesk'?Hm[p]:K[p],on=(st==='desk'||st==='pdesk')&&!G.busy,ey=st==='pdesk'?0:0.0004;
     if(!on){el.style.display='none';continue;}el.style.display='flex';const w=el.offsetWidth;
-    let left=p==='tui';v3.set(left?-0.0428:0.0428,0.0004,0);m.localToWorld(v3);let [x,y]=px();
+    let left=p==='tui';v3.set(left?-0.0428:0.0428,ey,0);m.localToWorld(v3);let [x,y]=px();
     // no room on the outer side: a lone card takes its label on the other side, otherwise the label is held inside the panel
-    if(left&&x-w<8){if(G.card.pf!=='desk'){left=false;v3.set(0.0428,0.0004,0);m.localToWorld(v3);[x,y]=px();}else x=w+8;}
+    if(left&&x-w<8){if(G.card.pf!=='desk'&&G.card.pf!=='pdesk'){left=false;v3.set(0.0428,ey,0);m.localToWorld(v3);[x,y]=px();}else x=w+8;}
     if(!left&&x+w>W-8)x=W-8-w;
     el.classList.toggle('l',left);el.style.left=x+'px';el.style.top=y+'px';}}
 function size(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?30:26;cam.updateProjectionMatrix();}
@@ -493,7 +456,7 @@ new ResizeObserver(size).observe(view);size();
 renderer.setAnimationLoop(()=>{const now=performance.now();
   for(let i=anims.length-1;i>=0;i--){const a=anims[i];const k=Math.min(1,(now-a.t0)/a.dur);a.fn(ease(k));if(k>=1){anims.splice(i,1);a.done();}}
   ctl.update();renderer.render(scene,cam);tags();});
-window.__notch={G:()=>G,insert,shortPress,longPress,hang,ready:()=>ready,say:()=>$('say').textContent,at:n=>{const o=n==='button'?P.pad:n==='hang'?P.cardhung:K[n],c=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()).project(cam),r=canvas.getBoundingClientRect();return [r.left+(c.x+1)/2*r.width,r.top+(1-c.y)/2*r.height];}};
+window.__notch={G:()=>G,insert,shortPress,longPress,hang,ready:()=>ready,say:()=>$('say').textContent,at:n=>{const o=n==='button'?P.pad:n.startsWith('h_')?Hm[n.slice(2)]:K[n],c=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()).project(cam),r=canvas.getBoundingClientRect();return [r.left+(c.x+1)/2*r.width,r.top+(1-c.y)/2*r.height];}};
 }
 </script>
 </body>
