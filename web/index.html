@@ -214,6 +214,7 @@ new GLTFLoader().load('./notch_device.glb',g=>{
   h.userData.hang=c.clone();h.userData.y=0.0026;h.rotation.order='YXZ';
   Hm.tui=h;Hm.pf=h.clone();Hm.pf.name='N_cardhung_pf';Hm.pf.userData={hang:c.clone(),y:0.0026};g.scene.add(Hm.pf);
   P.button.userData.p0=P.button.position.clone();
+  P.button.material=M.btn=M.green.clone();   // its own material, so pressing it leaves the green on the cable plug alone
   // The button is a thin L around the corner. An unseen box over the whole corner makes it easy to hit with a finger.
   {const bx=new THREE.Box3().setFromObject(P.button).expandByScalar(0.003),sz=bx.getSize(new THREE.Vector3());
    P.pad=new THREE.Mesh(new THREE.BoxGeometry(sz.x,sz.y,sz.z),new THREE.MeshBasicMaterial({visible:false}));P.pad.position.copy(bx.getCenter(new THREE.Vector3()));scene.add(P.pad);}
@@ -247,7 +248,7 @@ const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
 function tween(dur,fn){return new Promise(r=>anims.push({t0:performance.now(),dur,fn,done:r}));}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const G0=new THREE.Color(0xB0FF38),G1=new THREE.Color(0x86d11c);
-const press=k=>{if(P.button){P.button.position.copy(P.button.userData.p0).addScaledVector(PRESS,k);M.green.color.copy(G0).lerp(G1,k);}};
+const press=k=>{if(P.button){P.button.position.copy(P.button.userData.p0).addScaledVector(PRESS,k);M.btn&&M.btn.color.copy(G0).lerp(G1,k);}};
 let pressed=0;
 const pressTo=(to,ms)=>{const a=pressed;return tween(ms,k=>{pressed=a+(to-a)*k;press(pressed);});};
 const camTo=(p,t,ms)=>{const p0=cam.position.clone(),t0=ctl.target.clone();return tween(ms,k=>{cam.position.lerpVectors(p0,p,k);ctl.target.lerpVectors(t0,t,k);});};
