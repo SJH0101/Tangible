@@ -140,7 +140,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 <header class="top"><h1>notch<i>.</i></h1><p>A device for closing and reflecting on AI-assisted projects by punching a hole in a card</p></header>
 <main class="stage">
   <div class="view" id="view"><canvas id="c" aria-label="3D model of the notch. device"></canvas>
-    <span class="tag" id="tTui"></span><span class="tag" id="tPf"></span><span class="tag" id="tBtn"></span>
+    <span class="tag" id="tTui"></span><span class="tag" id="tPf"></span><span class="tag" id="tBtn"></span><span class="tag" id="tCab"></span>
     <svg class="ring" id="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="28" id="ringArc"/></svg>
     <p class="say" id="say" aria-live="polite"></p>
     <div class="run"><span id="bFlow" class="play" role="button" tabindex="0">Play it through</span><span id="bReset" role="button" tabindex="0">Start over</span></div>
@@ -158,7 +158,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
     </div>
   </div>
 </main>
-<p class="note">Tap a card to put it in. Tap the green button to take it out, or hold the button to punch it. Tap a punched card to hang it on the bar, and tap it again to take it off. The chats are a shortened version of how this project actually went. The wall shelf is still being built.</p>
+<p class="note">Tap a card to put it in. Tap the green button to take it out, or hold the button to punch it. Tap a punched card to hang it on the bar, and tap it again to take it off. Tap the cabinet to keep an ended card there. The chats are a shortened version of how this project actually went.</p>
 </div>
 <script type="module">
 import * as THREE from 'three';
@@ -191,7 +191,7 @@ canvas.addEventListener('dblclick',resetView);
 const zoomBy=f=>{const a=cam.position.clone().sub(ctl.target).length(),b=THREE.MathUtils.clamp(a*f,ctl.minDistance,ctl.maxDistance);tween(220,k=>dolly((a+(b-a)*k)/cam.position.clone().sub(ctl.target).length()));};
 $('zIn').onclick=()=>zoomBy(0.72);$('zOut').onclick=()=>zoomBy(1.38);
 const key=new THREE.DirectionalLight(0xffffff,3.0);key.position.set(-0.3,0.5,0.22);key.castShadow=true;
-key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-0.2,right:0.2,top:0.2,bottom:-0.2,near:0.05,far:2});key.shadow.radius=10;key.shadow.blurSamples=20;key.shadow.bias=-0.0003;key.shadow.normalBias=0.0006;
+key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-0.25,right:0.4,top:0.3,bottom:-0.25,near:0.05,far:2});key.shadow.radius=10;key.shadow.blurSamples=20;key.shadow.bias=-0.0003;key.shadow.normalBias=0.0006;
 scene.add(key);
 const fill=new THREE.DirectionalLight(0xffffff,0.5);fill.position.set(0.3,0.25,0.6);scene.add(fill);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(3,3),new THREE.ShadowMaterial({opacity:0.34}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
@@ -209,7 +209,9 @@ const M={
 const pick=n=>/fluo_green/.test(n)?M.green:/aluminum_bar/.test(n)?M.bar:/aluminum/.test(n)?M.alu:/plate/.test(n)?M.plate:/card/.test(n)?M.card:M.cable;
 
 /* ---------- parts ---------- */
-const P={},K={},Hm={};let ready=false;
+const P={},K={},Hm={};let ready=false,cab=null,CAB=[];
+// where the punched card sits on the cabinet's own bar (top right bay), in the cabinet's frame
+const SHELF=new THREE.Vector3(0.0505,0.0797,-0.0002),SHELF_RX=-0.792;
 // The front panel leans back; its normal and in-plane "up" come from the model.
 const PN=new THREE.Vector3(0,0.45,0.893).normalize(),PU=new THREE.Vector3(0,0.893,-0.45).normalize();
 // The button sits on the top-right corner and travels diagonally toward the middle of the panel.
@@ -241,7 +243,12 @@ new GLTFLoader().load('./notch_device.glb',g=>{
   {const a=new THREE.Vector3(0.0785,0.0062,-0.0983),t=new THREE.Vector3(0.953,0.14,0.268),r=0.00125;
    const pts=[a.clone().addScaledVector(t,-0.004),a,new THREE.Vector3(0.105,0.0048,-0.092),new THREE.Vector3(0.15,r,-0.088),new THREE.Vector3(0.26,r,-0.10),new THREE.Vector3(0.5,r,-0.16),new THREE.Vector3(1.4,r,-0.42)];
    const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),160,CABLE_R,10),M.cable);m.castShadow=true;m.receiveShadow=true;scene.add(m);}
-  ready=true;setScene();refresh();
+  // the cabinet for finished projects stands to the right of the device
+  new GLTFLoader().load('./notch_cabinet.glb',c=>{cab=c.scene;
+    cab.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=pick(o.material.name);CAB.push(o);}});
+    const spare=cab.getObjectByName('C_Card_on_shelf');spare.visible=false;CAB.splice(CAB.indexOf(spare),1);   // that place is for the card you end
+    cab.position.set(0.185,0,-0.05);cab.rotation.y=-0.22;scene.add(cab);cab.updateMatrixWorld(true);
+    ready=true;setScene();refresh();},undefined,e=>console.error(e));
 },undefined,e=>console.error(e));
 
 /* ---------- sound and touch: small, dry, mechanical ---------- */
@@ -271,6 +278,7 @@ const press=k=>{if(P.button){P.button.position.copy(P.button.userData.p0).addSca
 let pressed=0;
 const pressTo=(to,ms)=>{const a=pressed;return tween(ms,k=>{pressed=a+(to-a)*k;press(pressed);});};
 const camTo=(p,t,ms)=>{const p0=cam.position.clone(),t0=ctl.target.clone();return tween(ms,k=>{cam.position.lerpVectors(p0,p,k);ctl.target.lerpVectors(t0,t,k);});};
+const CAB_CAM=[new THREE.Vector3(-0.06,0.33,0.52),new THREE.Vector3(0.15,0.03,0.0)];
 const HOLE_CAM=[new THREE.Vector3(-0.16,0.34,0.40),new THREE.Vector3(0.0,0.035,0.03)];
 const toHome=(p)=>{const m=K[p],h=HOME[p];m.position.set(h.x,Y_DESK+h.dy,h.z);m.rotation.set(0,h.r,0);};
 function setScene(){if(!ready)return;for(const p in K){toHome(p);K[p].visible=true;Hm[p].visible=false;}pressed=0;press(0);}
@@ -285,7 +293,7 @@ const DATA={
  pf:{name:'Portfolio',sessions:[
   {id:'p1',title:'First page',parent:null,ex:[['I can\'t decide what goes on the first page of my portfolio.','Open with the one project you\'re most sure of, shown large. Which ones are you choosing between?']],decision:'Open with one project'}]}};
 let G,sorted=false;
-function fresh(){sorted=false;{const w=document.getElementById('gwait');w&&w.remove();}G={slot:null,mouth:null,bar:null,view:null,busy:false,log:[],card:{tui:'desk',pf:'desk'},
+function fresh(){sorted=false;{const w=document.getElementById('gwait');w&&w.remove();}G={slot:null,mouth:null,bar:null,shelf:null,view:null,busy:false,log:[],card:{tui:'desk',pf:'desk'},
   st:{tui:'idle',pf:'idle'},cur:{tui:null,pf:null},ss:{}};for(const p in DATA)for(const x of DATA[p].sessions)G.ss[x.id]={step:0,started:false,dead:false,done:false};}
 fresh();
 const sess=id=>{for(const p in DATA)for(const x of DATA[p].sessions)if(x.id===id)return x;};
@@ -393,9 +401,9 @@ function render(typing){
 const arc=(o,a,b,k,lift)=>{o.position.lerpVectors(a,b,k);o.position.y+=Math.sin(k*Math.PI)*lift;};
 // a punched card lying flat somewhere → its place on the desk
 async function toDesk(p){const m=Hm[p],h=HOME[p],a=m.position.clone(),b=new THREE.Vector3(h.x,m.userData.y-Y_SLOT+Y_DESK+0.0004+h.dy,h.z),rx=m.rotation.x,ry=m.rotation.y;
-  await tween(700,k=>{arc(m,a,b,k,0.014);m.rotation.x=rx+(FLAT-rx)*k;m.rotation.y=ry+(h.r-ry)*k;});G.card[p]='pdesk';}
+  const far=a.distanceTo(b)>0.12;await tween(far?1200:700,k=>{arc(m,a,b,k,far?0.05:0.014);m.rotation.x=rx+(FLAT-rx)*k;m.rotation.y=ry+(h.r-ry)*k;});G.card[p]='pdesk';}
 async function insert(p){
-  if(G.busy||G.card[p]!=='desk')return;G.busy=true;
+  if(G.busy||G.card[p]!=='desk')return;G.busy=true;home(700);
   if(G.slot)await eject();                       // one slot: the card that is in comes out first
   if(G.bar)await unhang(G.bar);                  // slot and bar are never in use together: the hung card comes off
   if(G.mouth){const q=G.mouth;G.mouth=null;camTo(cam0,tgt0,700);await toDesk(q);}
@@ -445,9 +453,25 @@ async function longPress(){
 async function unhang(p){const m=Hm[p];G.bar=null;sorted=false;msg('The card is off the bar, and the map is put away.');render();
   const h=HOME[p],a=m.position.clone(),b=new THREE.Vector3(h.x,m.userData.y-Y_SLOT+Y_DESK+0.0004+h.dy,h.z);
   await tween(1200,k=>{m.position.lerpVectors(a,b,k);m.position.addScaledVector(PN,Math.sin(k*Math.PI)*0.03);m.rotation.x=FLAT*k;m.rotation.y=h.r*k;});G.card[p]='pdesk';}
+// the ended card that the cabinet would take: the one on the bar, else the one at the slot, else one on the desk
+let atCab=false;const home=ms=>{if(atCab){atCab=false;camTo(cam0,tgt0,ms);}};
+const spareCard=()=>G.bar||G.mouth||Object.keys(Hm).find(p=>G.card[p]==='pdesk')||null;
+// 05: the ended card goes onto the cabinet's bar, next to the projects finished before
+async function shelve(){
+  const p=spareCard();if(G.busy||!p)return;G.busy=true;refresh();
+  if(G.shelf){const q=G.shelf;G.shelf=null;await toDesk(q);}            // one bar on the cabinet too
+  if(G.bar===p){G.bar=null;sorted=false;render();}
+  if(G.mouth===p)G.mouth=null;
+  camTo(CAB_CAM[0],CAB_CAM[1],1400);atCab=true;
+  const m=Hm[p],a=m.position.clone(),b=cab.localToWorld(SHELF.clone()),rx=m.rotation.x,ry=m.rotation.y;
+  await tween(1400,k=>{arc(m,a,b,k,0.05);m.rotation.x=rx+(SHELF_RX-rx)*k;m.rotation.y=ry+(cab.rotation.y-ry)*k;});
+  snd('hang');G.card[p]='shelf';G.shelf=p;msg(`${DATA[p].name} is kept in the cabinet, next to the projects you finished before.`);G.busy=false;render();refresh();
+}
+async function unshelve(p){if(G.busy||G.card[p]!=='shelf')return;G.busy=true;refresh();G.shelf=null;home(1200);await toDesk(p);msg('The card is back on the desk.');G.busy=false;refresh();}
 // a punched card: on the desk or at the slot → onto the bar; on the bar → back to the desk
 async function hang(p){
-  if(G.busy)return;const st=G.card[p];if(st!=='out'&&st!=='pdesk'&&st!=='hung')return;G.busy=true;refresh();
+  if(G.busy)return;const st=G.card[p];if(st!=='out'&&st!=='pdesk'&&st!=='hung'&&st!=='shelf')return;G.busy=true;refresh();
+  if(st==='shelf')G.shelf=null;home(1500);
   if(st==='hung'){await unhang(p);G.busy=false;refresh();return;}
   if(G.bar)await unhang(G.bar);                  // one bar: the card that hangs there comes off first
   if(G.slot)await eject();                       // slot and bar are never in use together: the card in the slot comes out
@@ -477,10 +501,11 @@ function holdEnd(){if(!hold)return;const dt=performance.now()-hold.t0;cancelAnim
   if(dt<TAP)shortPress(false);else{snd('up');pressTo(0,160);}}
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
 function hit(e){if(!ready||G.busy)return null;const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
-  const list=[P.pad,P.button,P.plate,P.body,K.tui,K.pf,Hm.tui,Hm.pf].filter(o=>o.visible),h=ray.intersectObjects(list,false)[0];if(!h)return null;
+  const list=[P.pad,P.button,P.plate,P.body,K.tui,K.pf,Hm.tui,Hm.pf,...CAB].filter(o=>o.visible),h=ray.intersectObjects(list,false)[0];if(!h)return null;
   const o=h.object;
+  if(CAB.includes(o))return spareCard()?['shelve']:null;
   if(o===P.button||o===P.pad)return G.slot?['button']:null;
-  for(const p in K){if(o===K[p])return G.card[p]==='desk'?['insert',p]:null;if(o===Hm[p])return ['hang',p];}
+  for(const p in K){if(o===K[p])return G.card[p]==='desk'?['insert',p]:null;if(o===Hm[p])return G.card[p]==='shelf'?['unshelve',p]:['hang',p];}
   return null;}
 let down=null;
 canvas.addEventListener('pointermove',e=>{if(!down)canvas.classList.toggle('btn',!auto&&!!hit(e));});
@@ -490,9 +515,9 @@ canvas.addEventListener('pointerdown',e=>{if(auto)return;const h=hit(e);
 ['pointerup','pointercancel'].forEach(ev=>canvas.addEventListener(ev,e=>{
   if(hold)holdEnd();ctl.enabled=true;
   if(down&&ev==='pointerup'&&!auto&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<8&&performance.now()-down.t<600){const [k,p]=down.h;
-    if(k==='insert')insert(p);else if(k==='hang')hang(p);}
+    if(k==='insert')insert(p);else if(k==='hang')hang(p);else if(k==='shelve')shelve();else if(k==='unshelve')unshelve(p);}
   down=null;}));
-function reset(){run++;resetView();fresh();setScene();flowCap='';note=INTRO;render();refresh();}
+function reset(){run++;atCab=false;resetView();fresh();setScene();flowCap='';note=INTRO;render();refresh();}
 const key2=(el,f)=>{el.onclick=f;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}};};
 key2(bReset,()=>{auto=false;anims.length=0;reset();});
 key2(bFlow,async()=>{
@@ -507,7 +532,8 @@ key2(bFlow,async()=>{
    ['Back to the TUI card. Its chats are where they were.',()=>insert('tui')],
    ['The work goes on, and changes direction along the way.',()=>until(()=>G.ss.s3.done)],
    ['Press and hold to end. A hole is punched inside, and AI\'s memory records the project as finished.',held],
-   ['Hang the punched card on the bar. Only now are the chats read through, and the laptop lays out what was chosen and what was dropped.',async()=>{await hang('tui');await wait(3200);}]];
+   ['Hang the punched card on the bar. Only now are the chats read through, and the laptop lays out what was chosen and what was dropped.',async()=>{await hang('tui');await wait(3600);}],
+   ['Keep the card in the cabinet, on its bar, next to the projects you finished before.',()=>shelve()]];
   for(const [t,f] of steps){if(!auto)return;cap(t);await f();await wait(800);}
   auto=false;flowCap='';refresh();
 });
@@ -519,18 +545,20 @@ const padC=new THREE.Vector3();
 function ring(k){const el=$('ring');if(k<0){el.style.display='none';return;}v3.copy(P.pad.position).project(cam);
   el.style.display='block';el.style.left=((v3.x+1)/2*view.clientWidth)+'px';el.style.top=((1-v3.y)/2*view.clientHeight)+'px';$('ringArc').style.strokeDashoffset=176*(1-k);}
 // every part you can touch says what touching it does
-function tags(){if(!ready)return;const W=view.clientWidth,H=view.clientHeight,show=!G.busy&&!auto&&!hold,items={tTui:null,tPf:null,tBtn:null};
+function tags(){if(!ready)return;const W=view.clientWidth,H=view.clientHeight,show=!G.busy&&!auto&&!hold,items={tTui:null,tPf:null,tBtn:null,tCab:null};
   if(show){for(const [p,id] of [['tui','tTui'],['pf','tPf']]){const st=G.card[p],n=DATA[p].name,out=p==='tui'?'l':'r';
       if(st==='desk')items[id]={o:K[p],ey:0.0004,side:out,a:n,b:'Tap to put it in'};
       else if(st==='pdesk')items[id]={o:Hm[p],ey:0,side:out,a:n+', ended',b:'Tap to hang it on the bar'};
       else if(st==='out')items[id]={o:Hm[p],ey:0,side:'r',a:n+', ended',b:'Tap to hang it on the bar'};
+      else if(st==='shelf')items[id]={o:Hm[p],ey:0,side:'r',a:n+', kept',b:'Tap to take it back'};
       else if(st==='hung')items[id]={o:Hm[p],ey:0,side:'l',a:n,b:'Tap to take it off',len:64,under:true};}
+    if(spareCard())items.tCab={o:cab,side:'r',a:'Cabinet',b:'Tap to keep the ended card here',cab:true};
     if(G.slot)items.tBtn={o:P.pad,ey:0,side:'r',a:'Tap: take the card out',b:'Hold: end this project',btn:true};}
   for(const id in items){const el=$(id),it=items[id];if(!it){el.style.display='none';continue;}
     const key=it.a+'|'+it.b;if(el.dataset.k!==key){el.dataset.k=key;el.innerHTML=`<div><b>${it.a}</b><small>${it.b}</small></div>`;}
     el.style.setProperty('--len',(it.len||28)+'px');el.style.display='flex';const w=el.offsetWidth,left=it.side==='l';
     const under=it.under&&W<440;
-    if(under)v3.set(0,0,0.03);else if(it.btn)v3.set(0.012,0.004,0).add(it.o.position);else{v3.set(left?-0.0428:0.0428,it.ey,0);it.o.localToWorld(v3);}
+    if(under)v3.set(0,0,0.03);else if(it.cab){v3.set(0.101,0.05,0.03);it.o.localToWorld(v3);}else if(it.btn)v3.set(0.012,0.004,0).add(it.o.position);else{v3.set(left?-0.0428:0.0428,it.ey,0);it.o.localToWorld(v3);}
     v3.project(cam);let x=(v3.x+1)/2*W,y=(1-v3.y)/2*H;el.classList.toggle('c',!!under);
     if(under){el.style.left=x+'px';el.style.top=(y+28)+'px';continue;}
     if(left&&x-w<8)x=w+8;if(!left&&x+w>W-8)x=W-8-w;
@@ -540,7 +568,7 @@ new ResizeObserver(size).observe(view);size();
 renderer.setAnimationLoop(()=>{const now=performance.now();
   for(let i=anims.length-1;i>=0;i--){const a=anims[i];const k=Math.min(1,(now-a.t0)/a.dur);a.fn(ease(k));if(k>=1){anims.splice(i,1);a.done();}}
   ctl.update();renderer.render(scene,cam);tags();});
-window.__notch={G:()=>G,insert,shortPress,longPress,hang,ready:()=>ready,say:()=>$('say').textContent,at:n=>{const o=n==='button'?P.pad:n.startsWith('h_')?Hm[n.slice(2)]:K[n],c=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()).project(cam),r=canvas.getBoundingClientRect();return [r.left+(c.x+1)/2*r.width,r.top+(1-c.y)/2*r.height];}};
+window.__notch={G:()=>G,insert,shortPress,longPress,hang,shelve,ready:()=>ready,say:()=>$('say').textContent,at:n=>{const o=n==='button'?P.pad:n==='cab'?cab.getObjectByName('C_Drawer_front_B'):n.startsWith('h_')?Hm[n.slice(2)]:K[n],c=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()).project(cam),r=canvas.getBoundingClientRect();return [r.left+(c.x+1)/2*r.width,r.top+(1-c.y)/2*r.height];}};
 }
 </script>
 </body>
