@@ -42,6 +42,8 @@ h1 i{font-style:normal;color:var(--green)}
 .zoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:4px}
 .zoom button{width:40px;height:40px;min-height:0;padding:0;border-radius:12px;border:0;background:var(--card);font-size:20px;line-height:1}
 .zoom button:hover{background:#fff}
+.navhint{position:absolute;left:16px;bottom:16px;padding:4px 8px;border-radius:8px;background:rgba(239,239,236,.88);font-size:12px;line-height:16px;color:var(--mute);pointer-events:none}
+.navhint .nt{display:none}@media (pointer:coarse){.navhint .nm{display:none}.navhint .nt{display:inline}}
 .tag{position:absolute;left:0;top:0;display:none;align-items:center;gap:8px;pointer-events:none;white-space:nowrap;transform:translate(0,-50%)}
 .tag div{display:flex;flex-direction:column;padding:4px 8px;border-radius:8px;background:rgba(239,239,236,.88)}
 .tag b{font-weight:400;font-size:13px;line-height:16px;color:var(--ink)}
@@ -142,7 +144,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
     <svg class="ring" id="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="28" id="ringArc"/></svg>
     <p class="say" id="say" aria-live="polite"></p>
     <div class="run"><span id="bFlow" class="play" role="button" tabindex="0">Play it through</span><span id="bReset" role="button" tabindex="0">Start over</span></div>
-    <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&minus;</button></div></div>
+    <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&minus;</button><button id="zFit" aria-label="Fit view (F)" style="font-size:15px">&#x2922;</button></div><div class="navhint"><span class="nm">Drag to orbit · Right-drag or Shift-drag to pan · Scroll to zoom · F to fit</span><span class="nt">One finger to orbit · Two fingers to pan and zoom</span></div></div>
   <div class="scr" id="scr">
     <aside class="nav"><div id="projs"></div><div id="sess"></div></aside>
     <section class="main"><div class="bar"><span class="name" id="pname"></span><span class="pill" id="pill"></span></div>
@@ -175,7 +177,13 @@ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironme
 scene.environmentIntensity=0.5;
 const cam=new THREE.PerspectiveCamera(26,1,0.01,10);
 cam.position.set(0.22,0.335,0.81);
-const ctl=new OrbitControls(cam,canvas);ctl.target.set(0.28,0.055,-0.025);ctl.enableDamping=true;ctl.minDistance=0.12;ctl.maxDistance=2;ctl.maxPolarAngle=Math.PI*0.49;ctl.enablePan=false;
+const ctl=new OrbitControls(cam,canvas);ctl.target.set(0.28,0.055,-0.025);ctl.enableDamping=true;ctl.minDistance=0.12;ctl.maxDistance=2;ctl.maxPolarAngle=Math.PI*0.49;
+// CAD-style navigation: left or middle drag orbits, right drag or Shift / Ctrl + drag pans, the wheel zooms toward the cursor, F fits
+ctl.enablePan=true;ctl.screenSpacePanning=true;ctl.zoomToCursor=true;ctl.panSpeed=1;
+ctl.mouseButtons={LEFT:THREE.MOUSE.ROTATE,MIDDLE:THREE.MOUSE.ROTATE,RIGHT:THREE.MOUSE.PAN};ctl.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
+const TB=new THREE.Box3(new THREE.Vector3(-0.25,-0.02,-0.3),new THREE.Vector3(0.85,0.35,0.35));   // panning never loses the desk
+ctl.addEventListener('change',()=>{const c=ctl.target.clone().clamp(TB.min,TB.max);if(!c.equals(ctl.target)){const d=c.sub(ctl.target);ctl.target.add(d);cam.position.add(d);}});
+canvas.addEventListener('auxclick',e=>e.preventDefault());canvas.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault();});
 view.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
 // zoom: wheel and two-finger pinch come from OrbitControls; Safari's trackpad pinch and the + / − buttons go through dolly()
 function dolly(f){const o=cam.position.clone().sub(ctl.target),d=THREE.MathUtils.clamp(o.length()*f,ctl.minDistance,ctl.maxDistance);cam.position.copy(ctl.target).add(o.setLength(d));ctl.update();}
@@ -187,8 +195,10 @@ const cam0=cam.position.clone(),tgt0=ctl.target.clone();
 if(view.clientWidth<view.clientHeight*1.1){cam0.set(-0.2,0.28,0.5);tgt0.set(0.02,0.03,0.03);cam.position.copy(cam0);ctl.target.copy(tgt0);}
 const resetView=()=>{cam.position.copy(cam0);ctl.target.copy(tgt0);ctl.update();};
 canvas.addEventListener('dblclick',resetView);
+const fit=()=>{const a=cam.position.clone(),b=ctl.target.clone();tween(500,k=>{cam.position.lerpVectors(a,cam0,k);ctl.target.lerpVectors(b,tgt0,k);ctl.update();});};
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='f'||e.key==='F'){fit();}});
 const zoomBy=f=>{const a=cam.position.clone().sub(ctl.target).length(),b=THREE.MathUtils.clamp(a*f,ctl.minDistance,ctl.maxDistance);tween(220,k=>dolly((a+(b-a)*k)/cam.position.clone().sub(ctl.target).length()));};
-$('zIn').onclick=()=>zoomBy(0.72);$('zOut').onclick=()=>zoomBy(1.38);
+$('zIn').onclick=()=>zoomBy(0.72);$('zOut').onclick=()=>zoomBy(1.38);$('zFit').onclick=fit;
 const key=new THREE.DirectionalLight(0xffffff,3.0);key.position.set(-0.3,0.6,0.4);key.castShadow=true;
 key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-0.35,right:0.6,top:0.45,bottom:-0.3,near:0.05,far:2.5});key.shadow.radius=10;key.shadow.blurSamples=20;key.shadow.bias=-0.0003;key.shadow.normalBias=0.0006;
 scene.add(key);
@@ -545,7 +555,8 @@ async function shelve(){
   await wait(400);home(1300);G.busy=false;render();refresh();
 }
 // the hung card moves from the device's bar to the bar on the cabinet top, and the view closes in on the cabinet
-const SHELF_C=new THREE.Vector3(0.0505,0.0803,-0.0040),SHELF_RX=FLAT+Math.atan2(0.309,0.951);
+// the hole sits on the cabinet bar, the same way the hung card's hole sits on the device bar
+const SHELF_C=new THREE.Vector3(0.0505,0.07894,-0.00026),SHELF_RX=FLAT+Math.atan2(0.309,0.951);
 async function toCab(p){const m=Hm[p];G.bar=null;sorted=false;render();
   camTo(SHELF_CAM[0],SHELF_CAM[1],1600);atCab=true;
   const a=m.position.clone(),b=cab.localToWorld(SHELF_C.clone()),rx=m.rotation.x,ry=m.rotation.y;
@@ -592,7 +603,7 @@ function hit(e){if(!ready||G.busy)return null;const r=canvas.getBoundingClientRe
   return null;}
 let down=null;
 canvas.addEventListener('pointermove',e=>{if(!down)canvas.classList.toggle('btn',!auto&&!!hit(e));});
-canvas.addEventListener('pointerdown',e=>{if(auto)return;const h=hit(e);
+canvas.addEventListener('pointerdown',e=>{if(auto||e.button!==0||e.shiftKey||e.ctrlKey||e.metaKey){down=null;return;}const h=hit(e);
   if(h&&h[0]==='button'){if(holdStart()){ctl.enabled=false;canvas.setPointerCapture(e.pointerId);}return;}
   down=h?{h,x:e.clientX,y:e.clientY,t:performance.now()}:null;},true);
 ['pointerup','pointercancel'].forEach(ev=>canvas.addEventListener(ev,e=>{
@@ -654,7 +665,7 @@ new ResizeObserver(size).observe(view);size();
 renderer.setAnimationLoop(()=>{const now=performance.now();
   for(let i=anims.length-1;i>=0;i--){const a=anims[i];const k=Math.min(1,(now-a.t0)/a.dur);a.fn(ease(k));if(k>=1){anims.splice(i,1);a.done();}}
   ctl.update();renderer.render(scene,cam);tags();});
-window.__notch={probe:(x,y)=>{const r=canvas.getBoundingClientRect();ndc.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(scene.children,true)[0];return [h&&h.object.name,G.busy,G.slot,JSON.stringify(hit({clientX:x,clientY:y}))];},look:(p,t)=>{cam.position.set(...p);ctl.target.set(...t);ctl.update();},G:()=>G,insert,shortPress,longPress,hang,shelve,take,ready:()=>ready,say:()=>$('say').textContent,at:n=>{const o=n==='button'?P.pad:n==='cab'?cab.getObjectByName('C_Drawer_front'):n==='cabL'?cab.getObjectByName('C_Drawer_front_B'):n.startsWith('h_')?Hm[n.slice(2)]:K[n],c=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()).project(cam),r=canvas.getBoundingClientRect();return [r.left+(c.x+1)/2*r.width,r.top+(1-c.y)/2*r.height];}};
+window.__notch={P,Hm,get cab(){return cab},THREE,probe:(x,y)=>{const r=canvas.getBoundingClientRect();ndc.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(scene.children,true)[0];return [h&&h.object.name,G.busy,G.slot,JSON.stringify(hit({clientX:x,clientY:y}))];},look:(p,t)=>{cam.position.set(...p);ctl.target.set(...t);ctl.update();},G:()=>G,insert,shortPress,longPress,hang,shelve,take,ready:()=>ready,say:()=>$('say').textContent,at:n=>{const o=n==='button'?P.pad:n==='cab'?cab.getObjectByName('C_Drawer_front'):n==='cabL'?cab.getObjectByName('C_Drawer_front_B'):n.startsWith('h_')?Hm[n.slice(2)]:K[n],c=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()).project(cam),r=canvas.getBoundingClientRect();return [r.left+(c.x+1)/2*r.width,r.top+(1-c.y)/2*r.height];}};
 }
 </script>
 </body>
