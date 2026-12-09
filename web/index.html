@@ -194,7 +194,7 @@ const P={},K={},Hm={};let ready=false;
 // The front panel leans back; its normal and in-plane "up" come from the model.
 const PN=new THREE.Vector3(0,0.45,0.893).normalize(),PU=new THREE.Vector3(0,0.893,-0.45).normalize();
 // The button sits on the top-right corner and travels diagonally toward the middle of the panel.
-const PRESS=new THREE.Vector3(-1,0,0).addScaledVector(PU,-1).normalize().multiplyScalar(0.0030);
+const PRESS=new THREE.Vector3(-1,0,0).addScaledVector(PU,-1).normalize().multiplyScalar(0.0020);   // button travel is fixed at 2 mm
 const CABLE_R=0.00129;
 const Z_IN=0.0086,Z_OUT=0.058,Z_PULLED=0.0548;   // card centre along the slot, metres
 const Y_SLOT=0.00217,Y_DESK=0.0002;
