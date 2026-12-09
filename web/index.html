@@ -34,7 +34,9 @@ h1 i{font-style:normal;color:var(--green)}
 .zoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:4px}
 .zoom button{width:40px;height:40px;min-height:0;padding:0;border-radius:12px;border:0;background:var(--card);font-size:20px;line-height:1}
 .zoom button:hover{background:#fff}
-.tag{position:absolute;left:0;top:0;font-size:11px;line-height:16px;color:var(--mute);pointer-events:none;white-space:nowrap;transform:translate(-50%,-50%);display:none}
+.tag{position:absolute;left:0;top:0;display:none;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--ink);pointer-events:none;white-space:nowrap;transform:translate(0,-50%)}
+.tag::before{content:"";width:24px;height:1px;background:var(--mute)}
+.tag.l{flex-direction:row-reverse;transform:translate(-100%,-50%)}
 .scr{display:grid;grid-template-columns:168px minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
 .nav{background:#ebebe8;padding:20px 8px;overflow:auto;font-size:12px}
 .nav h4{margin:0 8px 6px;font-size:10px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
@@ -132,7 +134,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 <main class="stage">
   <div class="view" id="view"><canvas id="c" aria-label="3D model of the notch. device"></canvas>
     <div class="state" id="led"><i></i><span>No card</span></div>
-    <span class="tag" id="tagTui">TUI assignment</span><span class="tag" id="tagPf">Portfolio</span>
+    <span class="tag l" id="tagTui">TUI assignment</span><span class="tag" id="tagPf">Portfolio</span>
     <p class="say" id="say" aria-live="polite"></p>
     <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&minus;</button></div></div>
   <div class="scr" id="scr">
@@ -174,8 +176,8 @@ const scene=new THREE.Scene();
 scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.03).texture;
 scene.environmentIntensity=0.5;
 const cam=new THREE.PerspectiveCamera(26,1,0.01,10);
-cam.position.set(-0.25,0.27,0.52);
-const ctl=new OrbitControls(cam,canvas);ctl.target.set(0.0,0.012,0.045);ctl.enableDamping=true;ctl.minDistance=0.12;ctl.maxDistance=1.1;ctl.maxPolarAngle=Math.PI*0.49;ctl.enablePan=false;
+cam.position.set(-0.26,0.3,0.575);
+const ctl=new OrbitControls(cam,canvas);ctl.target.set(0.012,0.012,0.045);ctl.enableDamping=true;ctl.minDistance=0.12;ctl.maxDistance=1.1;ctl.maxPolarAngle=Math.PI*0.49;ctl.enablePan=false;
 view.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
 // zoom: wheel and two-finger pinch come from OrbitControls; Safari's trackpad pinch and the + / − buttons go through dolly()
 function dolly(f){const o=cam.position.clone().sub(ctl.target),d=THREE.MathUtils.clamp(o.length()*f,ctl.minDistance,ctl.maxDistance);cam.position.copy(ctl.target).add(o.setLength(d));ctl.update();}
@@ -200,7 +202,7 @@ const M={
   alu:new THREE.MeshStandardMaterial({color:lin(0.80,0.81,0.82),metalness:1,roughness:0.4}),
   bar:new THREE.MeshStandardMaterial({color:lin(0.80,0.81,0.82),metalness:1,roughness:0.24}),
   plate:new THREE.MeshStandardMaterial({color:lin(0.92,0.92,0.915),roughness:0.5}),
-  card:new THREE.MeshPhysicalMaterial({color:lin(0.92,0.92,0.915),roughness:0.5,clearcoat:0.08,clearcoatRoughness:0.5}),
+  card:new THREE.MeshStandardMaterial({color:lin(0.95,0.95,0.945),roughness:0.85,metalness:0,envMapIntensity:0.25}),
   green:new THREE.MeshStandardMaterial({color:0xB0FF38,roughness:0.38}),
   cable:new THREE.MeshStandardMaterial({color:0xf2f2f0,roughness:0.85})
 };
@@ -216,7 +218,7 @@ const CABLE_R=0.00129;
 const Z_IN=0.0086,Z_OUT=0.058,Z_PULLED=0.0548;   // card centre along the slot, metres
 const Y_SLOT=0.00217,Y_DESK=0.0002;
 // where each card lies on the desk when it is out of the device
-const HOME={tui:{x:-0.062,z:0.114,r:0.07},pf:{x:0.064,z:0.116,r:-0.09}};
+const HOME={tui:{x:-0.05,z:0.112,r:0.05},pf:{x:0.046,z:0.122,r:-0.06}};
 const FLAT=-Math.acos(PN.y);                      // turns the hanging card flat on the desk
 new GLTFLoader().load('./notch_device.glb',g=>{
   g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=pick(o.material.name);}});
@@ -478,8 +480,14 @@ reset();
 
 /* ---------- loop ---------- */
 const v3=new THREE.Vector3();
-function tags(){if(!ready)return;for(const [p,id] of [['tui','tagTui'],['pf','tagPf']]){const el=$(id),m=K[p],on=m.visible&&G.card[p]==='desk'&&!G.busy;
-  if(!on){el.style.display='none';continue;}v3.copy(m.position).project(cam);el.style.display='block';el.style.left=((v3.x+1)/2*view.clientWidth)+'px';el.style.top=((1-v3.y)/2*view.clientHeight)+'px';}}
+function tags(){if(!ready)return;const W=view.clientWidth,H=view.clientHeight,px=(sx)=>{v3.project(cam);return [(v3.x+1)/2*W,(1-v3.y)/2*H];};
+  for(const [p,id] of [['tui','tagTui'],['pf','tagPf']]){const el=$(id),m=K[p],on=m.visible&&G.card[p]==='desk'&&!G.busy;
+    if(!on){el.style.display='none';continue;}el.style.display='flex';const w=el.offsetWidth;
+    let left=p==='tui';v3.set(left?-0.0428:0.0428,0.0004,0);m.localToWorld(v3);let [x,y]=px();
+    // no room on the outer side: a lone card takes its label on the other side, otherwise the label is held inside the panel
+    if(left&&x-w<8){if(G.card.pf!=='desk'){left=false;v3.set(0.0428,0.0004,0);m.localToWorld(v3);[x,y]=px();}else x=w+8;}
+    if(!left&&x+w>W-8)x=W-8-w;
+    el.classList.toggle('l',left);el.style.left=x+'px';el.style.top=y+'px';}}
 function size(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?30:26;cam.updateProjectionMatrix();}
 new ResizeObserver(size).observe(view);size();
 renderer.setAnimationLoop(()=>{const now=performance.now();
