@@ -26,11 +26,15 @@ h1 i{font-style:normal;color:var(--green)}
 .view{background:var(--stage)}
 .view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .view canvas.btn{cursor:pointer}
-.state{position:absolute;left:24px;top:20px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.state{position:absolute;left:24px;top:20px;display:flex;align-items:center;gap:8px;font-size:13px;line-height:24px;color:var(--mute)}
 .state i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s}
 .state.on i{background:var(--green)}
 .state.on{color:var(--ink)}
-.hint{position:absolute;left:24px;right:24px;bottom:20px;color:var(--mute);font-size:12px}
+.say{position:absolute;left:24px;right:24px;top:52px;margin:0;font-size:18px;line-height:24px;max-width:24em;pointer-events:none;text-shadow:0 0 6px var(--stage),0 0 2px var(--stage)}
+.zoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:4px}
+.zoom button{width:40px;height:40px;min-height:0;padding:0;border-radius:12px;border:0;background:var(--card);font-size:20px;line-height:1}
+.zoom button:hover{background:#fff}
+.tag{position:absolute;left:0;top:0;font-size:11px;line-height:16px;color:var(--mute);pointer-events:none;white-space:nowrap;transform:translate(-50%,-50%);display:none}
 .scr{display:grid;grid-template-columns:168px minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
 .nav{background:#ebebe8;padding:20px 8px;overflow:auto;font-size:12px}
 .nav h4{margin:0 8px 6px;font-size:10px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
@@ -75,7 +79,7 @@ h1 i{font-style:normal;color:var(--green)}
 .graph svg{width:100%;height:100%;display:block}
 .pop footer{display:flex;justify-content:space-between;gap:12px;padding:10px 18px 12px;font-size:12px}
 .pop footer span{color:var(--mute);font-size:11px;white-space:nowrap}
-.cap{grid-column:1/-1;min-height:24px;margin:16px 0;font-size:16px;line-height:24px}
+.steps{margin-top:16px}
 .steps{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:8px}
 .steps>*{grid-column:span 2}
 .steps>*,.steps>button{font:400 15px/24px Jost,sans-serif;padding:16px;gap:4px;border-radius:16px;min-height:96px}
@@ -86,7 +90,11 @@ button:disabled{color:var(--mute);opacity:.5;cursor:default}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .steps button{text-align:left;display:flex;flex-direction:column;justify-content:flex-start;gap:4px;padding:16px;border-radius:16px;position:relative;overflow:hidden}
 .steps button small{font-size:11px;letter-spacing:.06em;color:var(--mute)}
-.steps button small::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
+.steps button small::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--line);margin-right:6px;vertical-align:1px}
+.steps button.done small::before{background:var(--green);box-shadow:0 0 0 1px #8fd61f}
+.steps button.now{border-color:var(--ink);opacity:1}
+.steps button.now small::before{background:var(--ink)}
+.steps button.done:disabled{opacity:.75}
 .steps button::after{content:"";position:absolute;inset:0;background:var(--green);opacity:.55;transform:scaleX(var(--hold,0));transform-origin:left;pointer-events:none}
 .steps button>*{position:relative;z-index:1}
 .steps .cards{display:flex;flex-direction:column;gap:4px;margin-top:8px}
@@ -97,8 +105,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .steps .cards span:not([aria-disabled=true]):hover{background:var(--line)}
 .steps div.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:400}
 .steps div.step small{font-size:11px;letter-spacing:.06em;color:var(--mute);font-weight:300}
-.steps div.step small::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
-.steps div.lap small::before{background:var(--line)}
+
 .note{grid-column:1/9;margin:24px 0 48px;color:var(--mute);font-size:12px;line-height:16px}
 @media(max-width:900px){
   /* 4 columns on a phone: panels take all four, action cells two each */
@@ -110,7 +117,8 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .scr{grid-template-columns:112px minmax(0,1fr);height:360px}
   .bar{padding:16px 16px 4px}.sub{padding:0 16px 8px}.body{padding:8px 16px 16px}
   .pop{inset:16px 12px}
-  .steps>*{grid-column:span 2}.steps>.step{grid-column:1/-1}.steps .cards{flex-direction:row;gap:8px}.steps .cards span{text-align:center}
+  .steps>*{grid-column:span 2}.steps>#s1,.steps>.step{grid-column:1/-1}.steps>#s1{min-height:0}.steps .cards{flex-direction:row;gap:8px}.steps .cards span{text-align:center}
+  .say{font-size:16px;line-height:20px;left:16px;right:16px;top:44px}.state{left:16px;top:14px}
   .note{grid-column:1/-1}
   .legend{margin-left:0}
 }
@@ -124,7 +132,9 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 <main class="stage">
   <div class="view" id="view"><canvas id="c" aria-label="3D model of the notch. device"></canvas>
     <div class="state" id="led"><i></i><span>No card</span></div>
-    <div class="hint">Drag to turn. Tap or hold the green button.</div></div>
+    <span class="tag" id="tagTui">TUI assignment</span><span class="tag" id="tagPf">Portfolio</span>
+    <p class="say" id="say" aria-live="polite"></p>
+    <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&minus;</button></div></div>
   <div class="scr" id="scr">
     <aside class="nav"><div id="projs"></div><div id="sess"></div></aside>
     <section class="main"><div class="bar"><span class="name" id="pname"></span><span class="pill" id="pill"></span></div>
@@ -137,18 +147,16 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
       <footer><b id="msum" style="font-weight:400"></b><span>Take the card off to close</span></footer></div>
   </div>
 </main>
-<p class="cap" id="cap" aria-live="polite"></p>
 <nav class="steps" aria-label="Device actions">
-  <div class="step"><small>01 / 05</small>Insert a card
-    <div class="cards"><span id="bTui" role="button" tabindex="0">TUI assignment</span><span id="bPf" role="button" tabindex="0">Portfolio</span></div></div>
-  <button id="bShort"><small>02 / 05</small><span>Short press to eject</span></button>
-  <button id="bLong"><small>03 / 05</small><span>Press and hold to end</span></button>
-  <button id="bHang"><small>04 / 05</small><span>Hang the punched card</span></button>
-  <button id="bStore" disabled><small>05 / 05</small><span>Hang it on the shelf</span></button>
+  <button id="s1"><small>01 / 05</small><span>Insert a card</span></button>
+  <button id="s2"><small>02 / 05</small><span>Short press to eject</span></button>
+  <button id="s3"><small>03 / 05</small><span>Press and hold to end</span></button>
+  <button id="s4"><small>04 / 05</small><span>Hang the punched card</span></button>
+  <button id="s5" disabled><small>05 / 05</small><span>Hang it on the shelf</span></button>
   <div class="step lap"><small>Or just watch</small>The whole flow
     <div class="cards"><span id="bFlow" class="play" role="button" tabindex="0">Play it through</span><span id="bReset" role="button" tabindex="0">Start over</span></div></div>
 </nav>
-<p class="note">The chats play by themselves while a card is in. They are a shortened version of how this project actually went. The wall shelf is still being built, so step 05 is switched off for now.</p>
+<p class="note">Everything happens on the model: tap a card, tap or hold the green button. The row of steps shows where you are and works as buttons too. The chats are a shortened version of how this project actually went. The wall shelf is still being built, so step 05 is switched off for now.</p>
 </div>
 <script type="module">
 import * as THREE from 'three';
@@ -166,13 +174,20 @@ const scene=new THREE.Scene();
 scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.03).texture;
 scene.environmentIntensity=0.5;
 const cam=new THREE.PerspectiveCamera(26,1,0.01,10);
-cam.position.set(-0.18,0.13,0.32);
-const ctl=new OrbitControls(cam,canvas);ctl.target.set(0.004,0.03,0.016);ctl.enableDamping=true;ctl.minDistance=0.14;ctl.maxDistance=0.8;ctl.maxPolarAngle=Math.PI*0.49;ctl.enablePan=false;
+cam.position.set(-0.25,0.27,0.52);
+const ctl=new OrbitControls(cam,canvas);ctl.target.set(0.0,0.012,0.045);ctl.enableDamping=true;ctl.minDistance=0.12;ctl.maxDistance=1.1;ctl.maxPolarAngle=Math.PI*0.49;ctl.enablePan=false;
 view.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
-['gesturestart','gesturechange','gestureend'].forEach(t=>view.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+// zoom: wheel and two-finger pinch come from OrbitControls; Safari's trackpad pinch and the + / − buttons go through dolly()
+function dolly(f){const o=cam.position.clone().sub(ctl.target),d=THREE.MathUtils.clamp(o.length()*f,ctl.minDistance,ctl.maxDistance);cam.position.copy(ctl.target).add(o.setLength(d));ctl.update();}
+let gs=1;view.addEventListener('gesturestart',e=>{e.preventDefault();gs=e.scale;},{passive:false});
+view.addEventListener('gesturechange',e=>{e.preventDefault();dolly(gs/e.scale);gs=e.scale;},{passive:false});
+view.addEventListener('gestureend',e=>e.preventDefault(),{passive:false});
+ctl.zoomSpeed=1.4;
 const cam0=cam.position.clone(),tgt0=ctl.target.clone();
 const resetView=()=>{cam.position.copy(cam0);ctl.target.copy(tgt0);ctl.update();};
 canvas.addEventListener('dblclick',resetView);
+const zoomBy=f=>{const a=cam.position.clone().sub(ctl.target).length(),b=THREE.MathUtils.clamp(a*f,ctl.minDistance,ctl.maxDistance);tween(220,k=>dolly((a+(b-a)*k)/cam.position.clone().sub(ctl.target).length()));};
+$('zIn').onclick=()=>zoomBy(0.72);$('zOut').onclick=()=>zoomBy(1.38);
 const key=new THREE.DirectionalLight(0xffffff,3.0);key.position.set(-0.3,0.5,0.22);key.castShadow=true;
 key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-0.2,right:0.2,top:0.2,bottom:-0.2,near:0.05,far:2});key.shadow.radius=10;key.shadow.blurSamples=20;key.shadow.bias=-0.0003;key.shadow.normalBias=0.0006;
 scene.add(key);
@@ -185,31 +200,38 @@ const M={
   alu:new THREE.MeshStandardMaterial({color:lin(0.80,0.81,0.82),metalness:1,roughness:0.4}),
   bar:new THREE.MeshStandardMaterial({color:lin(0.80,0.81,0.82),metalness:1,roughness:0.24}),
   plate:new THREE.MeshStandardMaterial({color:lin(0.92,0.92,0.915),roughness:0.5}),
-  card:new THREE.MeshPhysicalMaterial({color:lin(0.92,0.92,0.915),roughness:0.32,clearcoat:0.25,clearcoatRoughness:0.3}),
+  card:new THREE.MeshPhysicalMaterial({color:lin(0.92,0.92,0.915),roughness:0.5,clearcoat:0.08,clearcoatRoughness:0.5}),
   green:new THREE.MeshStandardMaterial({color:0xB0FF38,roughness:0.38}),
   cable:new THREE.MeshStandardMaterial({color:0xf2f2f0,roughness:0.85})
 };
 const pick=n=>/fluo_green/.test(n)?M.green:/aluminum_bar/.test(n)?M.bar:/aluminum/.test(n)?M.alu:/plate/.test(n)?M.plate:/card/.test(n)?M.card:M.cable;
 
 /* ---------- parts ---------- */
-const P={};let ready=false;
+const P={},K={};let ready=false;
 // The front panel leans back; its normal and in-plane "up" come from the model.
 const PN=new THREE.Vector3(0,0.45,0.893).normalize(),PU=new THREE.Vector3(0,0.893,-0.45).normalize();
 // The button sits on the top-right corner and travels diagonally toward the middle of the panel.
 const PRESS=new THREE.Vector3(-1,0,0).addScaledVector(PU,-1).normalize().multiplyScalar(0.0014);
 const CABLE_R=0.00129;
-const Z_IN=0.0086,Z_OUT=0.075,Z_PULLED=0.0548;   // card centre along the slot, metres
+const Z_IN=0.0086,Z_OUT=0.058,Z_PULLED=0.0548;   // card centre along the slot, metres
+const Y_SLOT=0.00217,Y_DESK=0.0002;
+// where each card lies on the desk when it is out of the device
+const HOME={tui:{x:-0.062,z:0.114,r:0.07},pf:{x:0.064,z:0.116,r:-0.09}};
 const FLAT=-Math.acos(PN.y);                      // turns the hanging card flat on the desk
 new GLTFLoader().load('./notch_device.glb',g=>{
   g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=pick(o.material.name);}});
   for(const n of ['body','plate','button','bar','card','cardpunched','cardhung','cable','boot'])P[n]=g.scene.getObjectByName('N_'+n);
   scene.add(g.scene);
   P.cardpunched.visible=false;
+  K.tui=P.card;K.pf=P.card.clone();K.pf.name='N_card_pf';g.scene.add(K.pf);
   // One mesh plays the punched card: it comes out flat, then swings up onto the bar.
   const h=P.cardhung,box=new THREE.Box3().setFromObject(h),c=box.getCenter(new THREE.Vector3());
   h.geometry=h.geometry.clone();h.geometry.translate(-c.x,-c.y,-c.z);h.position.copy(c);
   h.userData.hang=c.clone();h.userData.y=0.0026;
   P.button.userData.p0=P.button.position.clone();
+  // The button is a thin L around the corner. An unseen box over the whole corner makes it easy to hit with a finger.
+  {const bx=new THREE.Box3().setFromObject(P.button).expandByScalar(0.003),sz=bx.getSize(new THREE.Vector3());
+   P.pad=new THREE.Mesh(new THREE.BoxGeometry(sz.x,sz.y,sz.z),new THREE.MeshBasicMaterial({visible:false}));P.pad.position.copy(bx.getCenter(new THREE.Vector3()));scene.add(P.pad);}
   // The modelled cable stops where the laptop used to be. Carry it on along the desk and out of frame.
   {const a=new THREE.Vector3(0.0785,0.0062,-0.0983),t=new THREE.Vector3(0.953,0.14,0.268),r=0.00125;
    const pts=[a.clone().addScaledVector(t,-0.004),a,new THREE.Vector3(0.105,0.0048,-0.092),new THREE.Vector3(0.15,r,-0.088),new THREE.Vector3(0.26,r,-0.10),new THREE.Vector3(0.5,r,-0.16),new THREE.Vector3(1.4,r,-0.42)];
@@ -226,8 +248,9 @@ const press=k=>{if(P.button)P.button.position.copy(P.button.userData.p0).addScal
 let pressed=0;
 const pressTo=(to,ms)=>{const a=pressed;return tween(ms,k=>{pressed=a+(to-a)*k;press(pressed);});};
 const camTo=(p,t,ms)=>{const p0=cam.position.clone(),t0=ctl.target.clone();return tween(ms,k=>{cam.position.lerpVectors(p0,p,k);ctl.target.lerpVectors(t0,t,k);});};
-const HOLE_CAM=[new THREE.Vector3(-0.12,0.2,0.27),new THREE.Vector3(0.004,0.012,0.03)];
-function setScene(){if(!ready)return;P.card.visible=false;P.card.position.z=Z_IN;P.cardhung.visible=false;pressed=0;press(0);}
+const HOLE_CAM=[new THREE.Vector3(-0.16,0.34,0.40),new THREE.Vector3(0.0,0.035,0.03)];
+const toHome=(p)=>{const m=K[p],h=HOME[p];m.position.set(h.x,Y_DESK,h.z);m.rotation.set(0,h.r,0);};
+function setScene(){if(!ready)return;for(const p in K){toHome(p);K[p].visible=p==='tui';}P.cardhung.visible=false;pressed=0;press(0);}
 function led(on,text){$('led').classList.toggle('on',on);$('led').querySelector('span').textContent=text;}
 
 /* ---------- projects and chats ---------- */
@@ -239,7 +262,7 @@ const DATA={
  pf:{name:'Portfolio',sessions:[
   {id:'p1',title:'First page',parent:null,ex:[['I can\'t decide what goes on the first page of my portfolio.','Open with the one project you\'re most sure of, shown large. Which ones are you choosing between?']],decision:'Open with one project'}]}};
 let G,sorted=false;
-function fresh(){sorted=false;{const w=document.getElementById('gwait');w&&w.remove();}G={slot:null,view:null,ended:null,ejected:false,hung:false,busy:false,log:[],
+function fresh(){sorted=false;{const w=document.getElementById('gwait');w&&w.remove();}G={slot:null,view:null,ended:null,ejected:false,hung:false,busy:false,log:[],card:{tui:'desk',pf:'away'},did:{},
   st:{tui:'idle',pf:'idle'},cur:{tui:null,pf:null},ss:{}};for(const p in DATA)for(const x of DATA[p].sessions)G.ss[x.id]={step:0,started:false,dead:false,done:false};}
 fresh();
 const sess=id=>{for(const p in DATA)for(const x of DATA[p].sessions)if(x.id===id)return x;};
@@ -269,7 +292,7 @@ let ro=null;
 async function sortThenMap(p){sorted=true;const n=DATA[p].sessions.filter(x=>G.ss[x.id].started).length;
   $('mname').textContent=DATA[p].name;$('msum').textContent='';ro&&ro.disconnect();
   $('gsv').innerHTML='';$('gsv').insertAdjacentHTML('beforebegin',`<p id="gwait">Reading ${n} chat${n>1?'s':''} from this project…</p>`);
-  await wait(1600);const w=$('gwait');w&&w.remove();if(G.hung&&G.ended===p)drawMap(p);}
+  await wait(1600);const w=$('gwait');w&&w.remove();if(G.hung&&G.ended===p)drawMap(p);refresh();}
 function drawMap(p){
   const evs=G.log.filter(e=>e.p===p),dead=id=>!!(id&&G.ss[id].dead);
   const root={label:DATA[p].name,sub:'Card inserted',kind:'root',kids:[]},by={};
@@ -322,10 +345,12 @@ function render(typing){drawNav();
 
 /* ---------- actions ---------- */
 async function insert(p){
-  G.slot=p;G.busy=true;refresh();
-  const o=P.card;o.visible=true;
-  await tween(900,k=>{o.position.z=Z_OUT+(Z_IN-0.001-Z_OUT)*k;});
-  await tween(160,k=>{o.position.z=Z_IN-0.001+0.001*k;});      // settles back a millimetre, like a card reader
+  G.slot=p;G.card[p]='in';G.did.s1=true;G.busy=true;refresh();
+  const o=K[p],a=o.position.clone(),r0=o.rotation.y,b=new THREE.Vector3(0,Y_SLOT,Z_OUT);
+  // lift off the desk, line up with the slot, slide in, settle back a millimetre like a card reader
+  await tween(650,k=>{o.position.lerpVectors(a,b,k);o.position.y+=Math.sin(k*Math.PI)*0.012;o.rotation.y=r0*(1-k);});
+  await tween(700,k=>{o.position.z=Z_OUT+(Z_IN-0.001-Z_OUT)*k;});
+  await tween(160,k=>{o.position.z=Z_IN-0.001+0.001*k;});
   G.view=p;G.st[p]='open';led(true,DATA[p].name+', open');G.busy=false;render();refresh();work(p);
 }
 // While a card is in, the chat on the laptop moves on by itself. Pull the card and it stops where it was.
@@ -340,16 +365,21 @@ async function work(p){const my=++run,live=()=>my===run&&G.slot===p;
     render();refresh();await wait(1300);}
 }
 async function shortPress(tap=true){
-  const p=G.slot;run++;G.st[p]='paused';G.slot=null;G.busy=true;refresh();
+  const p=G.slot;run++;G.st[p]='paused';G.slot=null;G.did.s2=true;G.busy=true;refresh();
   if(tap){await pressTo(1,110);}await pressTo(0,180);
-  const o=P.card;render();led(false,'No card');
-  await tween(700,k=>{o.position.z=Z_IN+(Z_OUT-Z_IN)*k;});await wait(350);
-  o.visible=false;G.busy=false;refresh();
+  const o=K[p],h=HOME[p];render();led(false,'No card');
+  await tween(600,k=>{o.position.z=Z_IN+(Z_OUT-Z_IN)*k;});
+  const a=o.position.clone(),b=new THREE.Vector3(h.x,Y_DESK,h.z);
+  await tween(650,k=>{o.position.lerpVectors(a,b,k);o.position.y+=Math.sin(k*Math.PI)*0.012;o.rotation.y=h.r*k;});
+  G.card[p]='desk';
+  // the first time a card comes out, a second project's card turns up beside it
+  if(G.card.pf==='away'){G.card.pf='desk';const m=K.pf;toHome('pf');m.visible=true;const y0=0.03;await tween(450,k=>{m.position.y=y0+(Y_DESK-y0)*k;});}
+  G.busy=false;refresh();
 }
 async function longPress(){
-  const p=G.slot;run++;G.ended=p;G.st[p]='closed';G.slot=null;G.busy=true;refresh();
+  const p=G.slot;run++;G.ended=p;G.st[p]='closed';G.slot=null;G.card[p]='gone';G.did.s3=true;G.busy=true;refresh();
   // the punch works inside the body: the card dips once, then comes out with the hole on its far end
-  const o=P.card;await tween(260,k=>{o.position.y=0.00217-0.0005*Math.sin(k*Math.PI);});
+  const o=K[p];await tween(260,k=>{o.position.y=Y_SLOT-0.0005*Math.sin(k*Math.PI);});
   o.visible=false;const h=P.cardhung;h.rotation.set(FLAT,0,0);h.position.set(0,h.userData.y,Z_IN);h.visible=true;
   pressTo(0,220);led(false,'No card');render();
   camTo(HOLE_CAM[0],HOLE_CAM[1],1100);
@@ -357,75 +387,105 @@ async function longPress(){
   G.ejected=true;G.busy=false;refresh();
 }
 async function hang(){
-  G.busy=true;refresh();
+  G.did.s4=true;G.busy=true;refresh();
   const h=P.cardhung,a=h.position.clone(),b=h.userData.hang;camTo(cam0,tgt0,1700);
   await tween(1700,k=>{h.position.lerpVectors(a,b,k);h.position.addScaledVector(PN,Math.sin(k*Math.PI)*0.035);h.rotation.x=FLAT*(1-k);});
   G.hung=true;G.view=G.ended;led(true,DATA[G.ended].name+', looking back');G.busy=false;render();refresh();
 }
 
-/* ---------- controls ---------- */
-const B=['bTui','bPf','bShort','bLong','bHang','bFlow','bReset'].reduce((a,k)=>(a[k]=$(k),a),{});
-let auto=false;
-function can(){const p=G.slot,c=p&&G.cur[p],s=c&&G.ss[c],free=!G.busy&&ready;
-  return{bTui:!p&&!G.ejected&&G.st.tui!=='closed'&&free,bPf:!p&&!G.ejected&&G.st.pf!=='closed'&&free,
-    bShort:!!p&&free,bLong:!!p&&free&&DATA[p].sessions.some(x=>G.ss[x.id].step>0)&&!G.ended,
-    bHang:G.ejected&&!G.hung&&free};}
-function refresh(){const c=can();for(const k in c){const on=!auto&&c[k];if(B[k].tagName==='BUTTON')B[k].disabled=!on;else B[k].setAttribute('aria-disabled',!on);}
-  B.bFlow.setAttribute('aria-disabled',auto);B.bFlow.textContent=auto?'Playing':'Play it through';}
+/* ---------- controls: the model first, the row of steps as a second way in ---------- */
+const S={s1:$('s1'),s2:$('s2'),s3:$('s3'),s4:$('s4')},bFlow=$('bFlow'),bReset=$('bReset');
+let auto=false,flowCap='',holding=false;
+const started=p=>DATA[p].sessions.some(x=>G.ss[x.id].step>0);
+function can(){const p=G.slot,free=!G.busy&&ready,lying=G.ejected&&!G.hung;
+  const ins=q=>!p&&!lying&&G.card[q]==='desk'&&free;
+  return{tui:ins('tui'),pf:ins('pf'),s1:ins('tui')||ins('pf'),s2:!!p&&free,s3:!!p&&free&&started(p)&&!G.ended,s4:lying&&free};}
+// one line that says what to do now
+function say(){const c=can(),p=G.slot;
+  if(auto)return flowCap;
+  if(!ready)return '';
+  if(holding&&c.s3)return 'Keep holding.';
+  if(G.hung)return sorted&&!document.getElementById('gwait')?'Chosen and dropped, on one page. The card stays on the bar while you look back.':'Only now are the chats read through.';
+  if(G.ejected)return 'The card came out with a hole in it. Tap the card to hang it on the bar.';
+  if(p)return c.s3?'Tap the green button to take the card out. Hold it down to end the project.':'The folder is open. Work with AI now lands in it.';
+  if(G.busy)return '';
+  if(G.did.s2)return G.ended?'Put the other card in to go on with that project.':'The card came out clean and its folder waits. Tap either card to put it in.';
+  return 'Tap the card to slide it into the slot.';}
+function refresh(){const c=can();
+  for(const k in S){const el=S[k],on=!auto&&c[k];el.disabled=!on;el.classList.toggle('now',on);el.classList.toggle('done',!!G.did[k]&&!on);}
+  bFlow.setAttribute('aria-disabled',auto);bFlow.textContent=auto?'Playing':'Play it through';
+  $('say').textContent=say();}
 const ok=k=>!auto&&can()[k];
-for(const [k,f] of [['bTui',()=>insert('tui')],['bPf',()=>insert('pf')]]){const go=()=>{if(ok(k))f();};B[k].onclick=go;B[k].onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};}
-B.bShort.onclick=()=>shortPress();B.bHang.onclick=hang;
+S.s1.onclick=()=>{if(ok('tui'))insert('tui');else if(ok('pf'))insert('pf');};
+S.s2.onclick=()=>{if(ok('s2'))shortPress();};
+S.s4.onclick=()=>{if(ok('s4'))hang();};
 // The green button: let go early and the card just comes out, keep holding and the project ends.
 const HOLD=1200,TAP=350;let hold=null;
-function holdStart(src){if(hold||auto||!can().bShort)return false;
-  const canEnd=can().bLong;hold={t0:performance.now(),src,canEnd};
+function holdStart(src){if(hold||auto||!can().s2)return false;
+  const canEnd=can().s3;hold={t0:performance.now(),src,canEnd};
   const tick=()=>{if(!hold)return;const dt=performance.now()-hold.t0,k=Math.min(1,dt/HOLD);
     pressed=Math.min(1,dt/110);press(pressed);
-    if(canEnd&&dt>TAP)B.bLong.style.setProperty('--hold',k);
-    if(canEnd&&k>=1){hold=null;B.bLong.style.setProperty('--hold',0);longPress();return;}
+    if(canEnd&&dt>TAP){S.s3.style.setProperty('--hold',k);if(!holding){holding=true;$('say').textContent=say();}}
+    if(canEnd&&k>=1){hold=null;holding=false;S.s3.style.setProperty('--hold',0);longPress();return;}
     hold.raf=requestAnimationFrame(tick);};
   hold.raf=requestAnimationFrame(tick);return true;}
-function holdEnd(){if(!hold)return;const dt=performance.now()-hold.t0,src=hold.src;cancelAnimationFrame(hold.raf);hold=null;B.bLong.style.setProperty('--hold',0);
-  if(src==='model'&&dt<TAP)shortPress(false);else pressTo(0,180);}
-B.bLong.addEventListener('pointerdown',()=>{if(!B.bLong.disabled)holdStart('long');});
-['pointerup','pointerleave','pointercancel'].forEach(ev=>B.bLong.addEventListener(ev,holdEnd));
-B.bLong.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!B.bLong.disabled&&!e.repeat){e.preventDefault();holdStart('long');}});
-B.bLong.addEventListener('keyup',holdEnd);
-// same thing directly on the model
+function holdEnd(){if(!hold)return;const dt=performance.now()-hold.t0,src=hold.src;cancelAnimationFrame(hold.raf);hold=null;holding=false;S.s3.style.setProperty('--hold',0);
+  if(src==='model'&&dt<TAP)shortPress(false);else{pressTo(0,180);refresh();}}
+S.s3.addEventListener('pointerdown',()=>{if(!S.s3.disabled)holdStart('long');});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>S.s3.addEventListener(ev,holdEnd));
+S.s3.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!S.s3.disabled&&!e.repeat){e.preventDefault();holdStart('long');}});
+S.s3.addEventListener('keyup',holdEnd);
+// the same things, done on the model
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
-const onBtn=e=>{if(!P.button)return false;const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
-  const hit=ray.intersectObjects([P.button,P.plate,P.body],false)[0];return !!hit&&hit.object===P.button;};
-canvas.addEventListener('pointermove',e=>{canvas.classList.toggle('btn',onBtn(e));});
-canvas.addEventListener('pointerdown',e=>{if(onBtn(e)&&holdStart('model')){ctl.enabled=false;canvas.setPointerCapture(e.pointerId);}},true);
-['pointerup','pointercancel'].forEach(ev=>canvas.addEventListener(ev,()=>{if(hold&&hold.src==='model')holdEnd();ctl.enabled=true;}));
-function reset(){run++;resetView();fresh();setScene();led(false,'No card');$('cap').textContent='';render();refresh();}
+function hit(e){if(!ready)return null;const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+  const list=[P.pad,P.button,P.plate,P.body,K.tui,K.pf,P.cardhung].filter(o=>o.visible),h=ray.intersectObjects(list,false)[0];if(!h)return null;
+  const o=h.object,c=can();
+  if(o===P.button||o===P.pad)return c.s2?'button':null;
+  if(o===K.tui)return c.tui?'tui':null;
+  if(o===K.pf)return c.pf?'pf':null;
+  if(o===P.cardhung)return c.s4?'hang':null;
+  return null;}
+let down=null;
+canvas.addEventListener('pointermove',e=>{if(!down)canvas.classList.toggle('btn',!auto&&!!hit(e));});
+canvas.addEventListener('pointerdown',e=>{if(auto)return;const h=hit(e);
+  if(h==='button'){if(holdStart('model')){ctl.enabled=false;canvas.setPointerCapture(e.pointerId);}return;}
+  down=h?{h,x:e.clientX,y:e.clientY,t:performance.now()}:null;},true);
+['pointerup','pointercancel'].forEach(ev=>canvas.addEventListener(ev,e=>{
+  if(hold&&hold.src==='model')holdEnd();ctl.enabled=true;
+  if(down&&ev==='pointerup'&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<8&&performance.now()-down.t<600){const h=down.h;
+    if((h==='tui'||h==='pf')&&ok(h))insert(h);else if(h==='hang'&&ok('s4'))hang();}
+  down=null;}));
+function reset(){run++;resetView();fresh();setScene();led(false,'No card');flowCap='';render();refresh();}
 const key2=(el,f)=>{el.onclick=f;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}};};
-key2(B.bReset,()=>{auto=false;anims.length=0;reset();});
-key2(B.bFlow,async()=>{
-  if(auto)return;reset();auto=true;refresh();const cap=t=>{$('cap').textContent=t;};
-  const held=async()=>{await pressTo(1,110);await tween(HOLD,k=>B.bLong.style.setProperty('--hold',k));B.bLong.style.setProperty('--hold',0);await longPress();};
+key2(bReset,()=>{auto=false;anims.length=0;reset();});
+key2(bFlow,async()=>{
+  if(auto)return;reset();auto=true;refresh();const cap=t=>{flowCap=t;$('say').textContent=t;};
+  const held=async()=>{await pressTo(1,110);await tween(HOLD,k=>S.s3.style.setProperty('--hold',k));S.s3.style.setProperty('--hold',0);await longPress();};
   const until=async f=>{while(auto&&!f())await wait(100);};
   const steps=[
-   ['Insert a card and that project\'s folder opens. The work on the laptop now lands in that folder.',async()=>{await insert('tui');await until(()=>G.ss.s1.done);}],
+   ['Insert a card and that project\'s folder opens. Work with AI now lands in it.',async()=>{await insert('tui');await until(()=>G.ss.s1.done);}],
    ['A new chat starts in the same project. Everything stays in this folder.',()=>until(()=>G.ss.s2.done)],
    ['To switch work, press the button once. The card comes out clean and the folder waits.',()=>shortPress()],
    ['Insert the portfolio card. Nothing from the TUI assignment follows it in.',async()=>{await insert('pf');await until(()=>G.ss.p1.done);}],
    ['Back to the TUI card. Its chats are where they were.',async()=>{await shortPress();await insert('tui');}],
    ['The work goes on, and changes direction along the way.',()=>until(()=>G.ss.s3.done)],
    ['Press and hold to end. A hole is punched inside, and AI\'s memory records the project as finished.',held],
-   ['Hang the punched card on the bar. Only now are the chats read through, and the laptop lays out what was chosen and what was dropped.',()=>hang()]];
+   ['Hang the punched card on the bar. Only now are the chats read through, and the laptop lays out what was chosen and what was dropped.',async()=>{await hang();await wait(2600);}]];
   for(const [t,f] of steps){if(!auto)return;cap(t);await f();await wait(800);}
   auto=false;refresh();
 });
 reset();
 
 /* ---------- loop ---------- */
-function size(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?34:26;cam.updateProjectionMatrix();}
+const v3=new THREE.Vector3();
+function tags(){if(!ready)return;for(const [p,id] of [['tui','tagTui'],['pf','tagPf']]){const el=$(id),m=K[p],on=m.visible&&G.card[p]==='desk'&&!G.busy;
+  if(!on){el.style.display='none';continue;}v3.copy(m.position).project(cam);el.style.display='block';el.style.left=((v3.x+1)/2*view.clientWidth)+'px';el.style.top=((1-v3.y)/2*view.clientHeight)+'px';}}
+function size(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?30:26;cam.updateProjectionMatrix();}
 new ResizeObserver(size).observe(view);size();
 renderer.setAnimationLoop(()=>{const now=performance.now();
   for(let i=anims.length-1;i>=0;i--){const a=anims[i];const k=Math.min(1,(now-a.t0)/a.dur);a.fn(ease(k));if(k>=1){anims.splice(i,1);a.done();}}
-  ctl.update();renderer.render(scene,cam);});
-window.__notch={G:()=>G,insert,shortPress,longPress,hang,ready:()=>ready};
+  ctl.update();renderer.render(scene,cam);tags();});
+window.__notch={G:()=>G,insert,shortPress,longPress,hang,ready:()=>ready,say:()=>$('say').textContent,at:n=>{const o=n==='button'?P.pad:n==='hang'?P.cardhung:K[n],c=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()).project(cam),r=canvas.getBoundingClientRect();return [r.left+(c.x+1)/2*r.width,r.top+(1-c.y)/2*r.height];}};
 }
 </script>
 </body>
