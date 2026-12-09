@@ -355,6 +355,7 @@ async function toDesk(p){const m=Hm[p],h=HOME[p],a=m.position.clone(),b=new THRE
 async function insert(p){
   if(G.busy||G.card[p]!=='desk')return;G.busy=true;
   if(G.slot)await eject();                       // one slot: the card that is in comes out first
+  if(G.bar)await unhang(G.bar);                  // slot and bar are never in use together: the hung card comes off
   if(G.mouth){const q=G.mouth;G.mouth=null;camTo(cam0,tgt0,700);await toDesk(q);}
   G.slot=p;G.card[p]='in';led();
   const o=K[p],a=o.position.clone(),r0=o.rotation.y,b=new THREE.Vector3(0,Y_SLOT,Z_OUT);
@@ -407,6 +408,7 @@ async function hang(p){
   if(G.busy)return;const st=G.card[p];if(st!=='out'&&st!=='pdesk'&&st!=='hung')return;G.busy=true;refresh();
   if(st==='hung'){await unhang(p);G.busy=false;refresh();return;}
   if(G.bar)await unhang(G.bar);                  // one bar: the card that hangs there comes off first
+  if(G.slot)await eject();                       // slot and bar are never in use together: the card in the slot comes out
   if(G.mouth===p){G.mouth=null;camTo(cam0,tgt0,1500);}
   const h=Hm[p],a=h.position.clone(),b=h.userData.hang,rx=h.rotation.x,ry=h.rotation.y;
   await tween(1500,k=>{h.position.lerpVectors(a,b,k);h.position.addScaledVector(PN,Math.sin(k*Math.PI)*0.035);h.rotation.x=rx*(1-k);h.rotation.y=ry*(1-k);});
