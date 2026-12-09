@@ -306,7 +306,7 @@ new GLTFLoader().load('./notch_device.glb',g=>{
    b.rotation.y=Math.PI/2;b.position.copy(PORT);scene.add(b);}
   // the cabinet for finished projects stands to the right of the device
   new GLTFLoader().load('./notch_cabinet.glb',c=>{cab=c.scene;
-    cab.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=pick(o.material.name);CAB.push(o);}});
+    cab.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=pick(o.name==='Body009_1'?'N_plate_matte_pc':o.material.name);CAB.push(o);}});   // the top tray is white like the body, not aluminium
     const spare=cab.getObjectByName('C_Card_on_shelf');spare.visible=false;CAB.splice(CAB.indexOf(spare),1);   // that place is for the card you end
     cab.position.set(0.605,0,WALL_Z+0.03);scene.add(cab);       // right of the MacBook, its back against the wall
     // left drawer holds new cards, right drawer files the ended ones. Both start closed.
